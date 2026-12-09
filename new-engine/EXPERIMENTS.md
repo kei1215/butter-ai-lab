@@ -231,3 +231,58 @@ from the raw per-game records, as in phase 3.
 | — | **Correctness: miss 4 in row 46** | 100 | — | — | — | — | — | — | First nonzero miss of the phase (all rows 42–45: miss 0). 4 misses in 3 games — seed 80 (2, 156 pieces) and seed 96 both games (1 each, 111 pieces) — all long games, all candidate losses, ≈ 1 per 5,850 moves. Fits the phase-1 mechanism (a hold route invalidated when garbage tanks between the hold and the placement) and appeared only in the cashW run, whose lookahead plausibly raises hold usage in dangerous spots; the endpoint's 100-seed run had 0. Treated as a **correctness bug to investigate** (needs move-level logging), not noise. cashW is rejected on wins anyway; noted here so the bug is on record regardless of which config ships. |
 | 47 | Fresh-block baseline (endpoint defaults), blocks 3–4 | 20 + 20 (41–80) | 0.9 / 4.4 | 0.300 / 0.375 | 0.583 / 0.586 | 1.95 / 1.40 | 1.51 / 1.30 | 89.3 / 89.5 | miss 0. Combined **0.338** — the fresh blocks confirm the row-46 split: seeds 41–80 are ~12 points harsher than seeds 1–40 for this engine. Butter's break level on these blocks: 5.9. This is the paired reference for rows 48+. |
 | 48 | WS1 `followW` 15: follow-up setup credit on B2B clears | 20 + 20 (41–80) | 5.2 / 4.2 | 0.450 / 0.250 | 0.615 / 0.590 | 1.95 / 1.40 | 1.40 / 1.26 | 89.7 / 89.8 | miss 0. Combined **0.350 vs 0.338** — one game in 80. The volume signature moves again (quad 44.2 / 37.1 vs 38.6 / 34.5 per game, tfull up, survival 144 / 125 vs 132 / 119 pieces) but the mechanism's target metric does not: **break avg level and topB2B are identical to baseline** — the credit buys more cash-ins, not longer streaks. Not a keeper at 15; `followW` shelved at 0 (code kept). |
+| 49 | WS2 `nearSlotW` 15: near-slot credit on post-clear boards (one coverable cell short of a T-slot, cover piece before the T) | 20 + 20 (41–80) | ~4.4 / 4.4 | 0.325 / 0.325 | 0.582 / 0.574 | 1.75 / 1.45 | 1.45 / 1.32 | 89.4 / 89.5 | miss 0. Combined **0.325 vs 0.338**. Not even a volume signature: APP and tfull flat, survival *down* (116 / 114 vs 132 / 119 pieces), break level unmoved. Near-slots on post-clear boards inside the horizon are too rare, and a 15-point credit on that subset too weak, to steer play. Rejected; `nearSlotW` shelved at 0 (code + `nearSlotInfo` kept, unit-checked on constructed boards). |
+
+## Where it stands (2026-12-10, end of phase 4)
+
+- **Best configuration is unchanged**: the phase-2 endpoint defaults
+  (`{depth:7, beamWidth:48, budgetMs:90, maxNodes:80000, tetrisPotW:45,
+  singlePenalty:35, digW:18}`). Its confirmed level is **0.405 at 100
+  seeds** (phase 3, row 41); phase 4's clean 40-seed readings are 0.463
+  on seeds 1–40 and 0.338 on seeds 41–80. No phase-4 config reached
+  ≥ 0.50 over 40 clean seeds on unbiased blocks, so no new confirmation
+  was triggered (the one confirmation run, cashW's, is row 46).
+- **Phase 4's real yield is methodological.** (1) The clean protocol
+  (parallel 4, load logged per run; all runs here at load 0.9–5.2 on 10
+  cores) bounds the load effect that clouded phase 3. (2) **Seed-block
+  bias**: seeds 1–40 flatter this engine by roughly +0.12–0.19 over
+  seeds 41–100 (row 46's split: 0.500 vs 0.308 inside one run). Both
+  historical 40→100-seed collapses are mostly this effect, not load.
+  Screening on a single fixed seed block is unsound for this engine;
+  blocks must rotate.
+- **Re-screen verdicts**: `cashW` 0.5 was *not* a load false negative in
+  the win column — its attack-volume effect is real and durable at 100
+  seeds (APP 0.604, tfull 14.4/game) but its confirmed win rate (0.385)
+  sits below the endpoint's (0.405), so it stays shelved. The mild
+  chain-asset pair is a true negative (0.438, hoarding signature
+  intact). Phase 3's rejections all stand, now on clean numbers.
+- **WS1/WS2 (the transition mechanisms)**: pricing the clear → re-setup
+  transition (row 48) and near-slot setups (row 49) joined the pattern —
+  volume or nothing, never sustainment. Across phases 3–4, **six**
+  distinct credit mechanisms (slot quality, partial tetris credit,
+  cash-in lookahead, chain asset, transition credit, near-slot credit)
+  have failed to move break avg level off 1.3–1.5 (Butter: 5.6–6.6).
+  The binding constraint is probably not eval credit: at depth 7 /
+  beam 48, multi-piece setup sequences (form slot → cover → spin) are
+  pruned before any credit can act on them, and the credits that do act
+  mostly re-rank immediate cash-ins.
+- **Correctness flag**: miss 4 in row 46 (cashW's 100-seed run) is the
+  phase's only nonzero miss and is on record as a bug to root-cause
+  with move-level logging (phase-1 hold-route mechanism is the prime
+  suspect; every other phase-4 run, 720 games, had miss 0). msPerPiece
+  held ≈ 89–90 avg in every run — the 10 PPS budget is not the issue.
+
+## Phase-5 directions
+
+1. **Search, not credit**: setup sequences need to survive the beam —
+   e.g. setup-aware move ordering, a wider beam on post-clear plies, or
+   the WASM port for depth 8–9 — so that form → cover → spin lines
+   exist in the tree for any eval to price.
+2. **Root-cause the miss bug** with the phase-1 move-level logging
+   harness before the next long run; a 1-per-5,850-moves leak is small
+   but it is a correctness defect, and it clustered in long games.
+3. **Protocol**: rotating seed blocks (e.g. 41–80, 81–120, …) as the
+   standard screen, paired baselines on the same blocks, parallel 4
+   with load logged — as established in this phase.
+4. Surge timing (phase-3 direction 3) stays parked: it presupposes
+   chains reaching 4+, which no mechanism has yet produced.
