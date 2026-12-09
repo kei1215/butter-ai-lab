@@ -147,7 +147,7 @@ export function attackFor(st, move) {
 // flat shape credit), bestLines, bestCells } where bestLines is the number of
 // rows the best slot's simulated T placement would complete right now — the
 // slot is judged by the spin it actually enables, not just its shape.
-export function tSlotInfo(rows, heights) {
+export function tSlotInfo(rows, heights, quality = true) {
   let count = 0, bestLines = -1, bestCells = null;
   const filled = (x, y) => x < 0 || x >= 10 || y < 0 || (rows[y] >> x & 1) === 1;
   const empty = (x, y) => y >= 0 && y < 40 && !((rows[y] >> x & 1) === 1);
@@ -165,6 +165,10 @@ export function tSlotInfo(rows, heights) {
         // at least one back corner filled (the slot has a floor side)
         if (!filled(cx - dx + px, cy - dy + py) && !filled(cx - dx - px, cy - dy - py)) continue;
         if (count < 2) count++;
+        // With no quality consumer (all of tspinPotW / chainAssetW /
+        // cash-in off), keep the phase-2 cost profile: stop at 2 slots
+        // without simulating any of them.
+        if (!quality && count >= 2) return { count, bestLines: 0, bestCells: null };
         // Simulate the spin: how many of the touched rows complete?
         const cells = [[cx, cy], [cx + px, cy + py], [cx - px, cy - py], [cx + dx, cy + dy]];
         let lines = 0;
@@ -268,7 +272,8 @@ export function evaluate(rows, w, dangerExtra, iSoon, tSoon, preHeights, chain) 
   score += w.idep * parity;
   // T-slot info and tetris potential are computed once and shared between
   // their own terms and the chain-asset continuation factor below.
-  const ts = (w.tslot || w.tspinPotW || w.chainAssetW) ? tSlotInfo(rows, heights) : null;
+  const ts = (w.tslot || w.tspinPotW || w.chainAssetW)
+    ? tSlotInfo(rows, heights, !!(w.tspinPotW || w.chainAssetW)) : null;
   const pot = (w.tetrisPotW || w.chainAssetW) ? tetrisPot(rows, heights) : 0;
   if (ts) {
     if (w.tslot) score += w.tslot * ts.count;
