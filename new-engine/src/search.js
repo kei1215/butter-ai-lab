@@ -1,7 +1,7 @@
 // Time-boxed beam search over placements.
-import { boardFromInput, applyCells, garbageHole, tankRows } from "./board.js";
+import { boardFromInput, applyCells, garbageHole, tankRows, columnHeights } from "./board.js";
 import { placements } from "./movegen.js";
-import { attackFor, evaluate, moveReward } from "./eval.js";
+import { attackFor, evaluate, moveReward, tetrisPot, tSlotInfo } from "./eval.js";
 import { SHAPES, SPAWN_X } from "./pieces.js";
 
 // Expand one node by one piece. Returns child nodes (unsorted).
@@ -53,6 +53,38 @@ function expand(node, piece, cfg, isRoot) {
     // T-availability, same shape (gates the T-spin potential leaf term).
     const tSoon = (seq[depth - 1] === "t" || seq[depth] === "t" || (node.ctx && node.ctx.holdT))
       ? 1 : (seq[depth + 1] === "t" ? 0.5 : 0);
+    // Leaf cash-in lookahead: the best move reward the NEXT piece (or a held
+    // I/T) could already score on this child's board, priced with the real
+    // attack accounting and discounted by cashW. Added to the score only
+    // (never to rewardSum — it is a horizon estimate, not a played move), so
+    // a cashable tetris/T-spin sitting at the horizon pulls every ancestor
+    // toward the line that enables it, instead of being pruned unseen.
+    let cashBonus = 0, preHeights = null;
+    if (cfg.cashW) {
+      const nextP = seq[depth - 1];
+      const wantI = nextP === "i" || (node.ctx && node.ctx.holdI);
+      const wantT = nextP === "t" || (node.ctx && node.ctx.holdT);
+      if (wantI || wantT) {
+        preHeights = columnHeights(childRows);
+        const cst = { b2b: res.b2b, combo: res.combo, incomingTotal: 0, rules: node.rules };
+        let best = 0;
+        if (wantI) {
+          const k = tetrisPot(childRows, preHeights.heights);
+          if (k > 0) {
+            const mv = { lines: k, spin: 0, pc: false };
+            best = Math.max(best, moveReward(cfg, cst, mv, attackFor(cst, mv)));
+          }
+        }
+        if (wantT) {
+          const ts = tSlotInfo(childRows, preHeights.heights);
+          if (ts.bestLines > 0) {
+            const mv = { lines: ts.bestLines, spin: 2, pc: false };
+            best = Math.max(best, moveReward(cfg, cst, mv, attackFor(cst, mv)));
+          }
+        }
+        cashBonus = cfg.cashW * best;
+      }
+    }
     out.push({
       rows: childRows,
       b2b: res.b2b,
@@ -62,8 +94,8 @@ function expand(node, piece, cfg, isRoot) {
       depth,
       ctx: node.ctx,
       rewardSum: node.rewardSum + reward,
-      score: node.rewardSum + reward + evaluate(evalRows, cfg, dangerExtra, iSoon, tSoon)
-        + (deathExtra ? cfg.deathW * deathExtra : 0),
+      score: node.rewardSum + reward + evaluate(evalRows, cfg, dangerExtra, iSoon, tSoon, preHeights)
+        + cashBonus + (deathExtra ? cfg.deathW * deathExtra : 0),
       root: node.root || { piece, usedHold: node.usedHold, cells: pl.cells, spin: pl.spin },
     });
   }

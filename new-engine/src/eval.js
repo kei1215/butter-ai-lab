@@ -64,6 +64,11 @@ export const DEFAULT_CONFIG = {
                        // right now (0-4), credited only when an I is available soon
                        // (next two pieces or hold) — fights the horizon trap where
                        // the beam prunes well-building lines before the payoff ply
+  cashW: 0.5,          // leaf cash-in lookahead (search.js): weight on the best
+                       // next-piece move reward (real attackFor/moveReward
+                       // accounting for an I tetris or a T-spin the leaf board
+                       // already enables), added to the leaf score so cashable
+                       // attack at the horizon is credited at every depth
   potFloor: 0,         // floor on the tetrisPot gate (standing credit for a
                        // ready well before an I is visible). Phase 3: 0.35
                        // made the engine cling to wells and cost ~8 points of
@@ -120,7 +125,7 @@ export function attackFor(st, move) {
 // flat shape credit), bestLines, bestCells } where bestLines is the number of
 // rows the best slot's simulated T placement would complete right now — the
 // slot is judged by the spin it actually enables, not just its shape.
-function tSlotInfo(rows, heights) {
+export function tSlotInfo(rows, heights) {
   let count = 0, bestLines = -1, bestCells = null;
   const filled = (x, y) => x < 0 || x >= 10 || y < 0 || (rows[y] >> x & 1) === 1;
   const empty = (x, y) => y >= 0 && y < 40 && !((rows[y] >> x & 1) === 1);
@@ -182,8 +187,8 @@ export function tetrisPot(rows, heights) {
 // iSoon: 1 when an I is placeable within the next two plies (or from hold),
 // 0.5 when it is the third piece out, 0 otherwise — gates tetrisPotW.
 // tSoon: same shape for the T piece — gates tspinPotW.
-export function evaluate(rows, w, dangerExtra, iSoon, tSoon) {
-  const { heights, max, agg } = columnHeights(rows);
+export function evaluate(rows, w, dangerExtra, iSoon, tSoon, preHeights) {
+  const { heights, max, agg } = preHeights || columnHeights(rows);
   const gTop = garbageTop(rows);
   const { holes, coverDepth } = holeStats(rows, heights, gTop);
   // Wells: depth of each column below the lower of its neighbours.
