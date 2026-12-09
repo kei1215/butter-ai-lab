@@ -47,6 +47,8 @@ pub mod p {
     pub const DANGER_H: usize = 135; pub const DANGER_T: usize = 136; pub const DANGER_HEIGHT: usize = 137;
     // garbage well (2026-12-07, user: 4w中開け / RENquad; same as ai-tree-planner.js boardValue): off unless set
     pub const G_WELL_OPEN: usize = 138; pub const G_WELL_COV: usize = 139;
+    // B2B break cost by level / lines / height (2026-12-09)
+    pub const BREAK_LOW: usize = 140; pub const BREAK_SINGLE: usize = 141; pub const BREAK_EASE: usize = 142; pub const CASH_AT: usize = 143;
     pub const N: usize = 160;
 }
 pub static mut PF: [f64; p::N] = [f64::NAN; p::N];
@@ -301,7 +303,8 @@ fn board_value(rows0: &[i32; H], b2b: i32, hold: i32, t_ahead: bool, pend: f64, 
             let mut top = 0;
             if tr(pv(p::B2B_BREAK)) { let hh = heights_of(&rows); for x in 0..10 { if hh[x] > top { top = hh[x]; } } }
             let opp = pv(p::OPP_ROOM);
-            if !(!opp.is_nan() && s >= opp) && !(tr(pv(p::B2B_BREAK)) && top as f64 + pend >= pv(p::BREAK_SAFE)) { v += pv(p::SURGE_KEEP) * pv(p::ATK_W) * s; }
+            let cash = if tr(pv(p::CASH_AT)) { b2b as f64 >= pv(p::CASH_AT) } else { !opp.is_nan() && s >= opp };
+            if !cash && !(tr(pv(p::B2B_BREAK)) && top as f64 + pend >= pv(p::BREAK_SAFE)) { v += pv(p::SURGE_KEEP) * pv(p::ATK_W) * s; }
         }
     }
     let mut h = heights_of(&rows);
@@ -543,14 +546,23 @@ impl Tree {
             if tr(pv(p::B2B_BREAK)) {
                 let special = spin != 0 || lines == 4;
                 let opp = pv(p::OPP_ROOM);
-                let kills = !opp.is_nan() && tr(pv(p::CHARGING)) && node.b2b as f64 > pv(p::CHARGE_AT) && node.b2b as f64 - pv(p::CHARGE_AT) + pv(p::CHARGE_BASE) >= opp;
+                let kills = if tr(pv(p::CASH_AT)) { tr(pv(p::CHARGING)) && node.b2b as f64 > pv(p::CHARGE_AT) && node.b2b as f64 >= pv(p::CASH_AT) } else { !opp.is_nan() && tr(pv(p::CHARGING)) && node.b2b as f64 > pv(p::CHARGE_AT) && node.b2b as f64 - pv(p::CHARGE_AT) + pv(p::CHARGE_BASE) >= opp };
                 let t0 = { let nd = &self.nodes[ni as usize]; if nd.top >= 0 { nd.top } else { let h0 = heights_of(&nd.rows); let mut m = 0; for x in 0..10 { if h0[x] > m { m = h0[x]; } } m } };
                 self.nodes[ni as usize].top = t0;
                 let node = &self.nodes[ni as usize];
                 let danger = t0 as f64 + node.pend >= pv(p::BREAK_SAFE);
                 if (kills || danger) && !special && node.b2b as f64 > pv(p::CHARGE_AT) && tr(pv(p::CHARGING)) { rew += 3000.0 * (1.0 - 0.3 * node.depth as f64).max(0.0); }
-                if !special && node.b2b > 0 && !kills && !danger { rew -= pv(p::B2B_BREAK); brk = true; }
-                if brk && (combo as f64 >= pv(p::BREAK_REN) || (lines == 4 && combo >= 2)) { rew += pv(p::B2B_BREAK); brk = false; }
+                // 2026-12-09 (owner: B2Bの切り方もため方も下手): same as ai-tree-planner.js (breakLow / breakSingle / breakEase)
+                let mut bp = 0.0;
+                if !special && node.b2b > 0 && !kills && !danger {
+                    bp = pv(p::B2B_BREAK);
+                    if tr(pv(p::BREAK_LOW)) && tr(pv(p::CHARGING)) && node.b2b as f64 <= pv(p::CHARGE_AT) { bp += pv(p::BREAK_LOW); }
+                    if tr(pv(p::BREAK_SINGLE)) && lines == 1 { bp += pv(p::BREAK_SINGLE); }
+                    let hp = t0 as f64 + node.pend;
+                    if tr(pv(p::BREAK_EASE)) && hp > pv(p::BREAK_EASE) { bp *= ((pv(p::BREAK_SAFE) - hp) / (pv(p::BREAK_SAFE) - pv(p::BREAK_EASE))).max(0.0); }
+                    rew -= bp; brk = true;
+                }
+                if brk && (combo as f64 >= pv(p::BREAK_REN) || (lines == 4 && combo >= 2)) { rew += bp; brk = false; }
             }
             let node = &self.nodes[ni as usize];
             if tr(pv(p::TANK)) && pend > 0.0 && atk > 0.0 && !(tr(pv(p::TANK_MIN)) && node.combo >= 2) {

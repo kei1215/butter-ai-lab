@@ -1,5 +1,28 @@
 # Tasks
 
+## 0. Owner's B2B rule (2026-12-09, this wins over everything below)
+
+- **Keep charging B2B until breaking is truly unavoidable** ("どうしても切らなきゃいけないってなるまで").
+  Even when the chain is 4+ (a break would surge), do not break while there is room.
+- **Never cash the chain because the opponent looks killable** ("倒せそうだからっていうので送るのやめてほしい").
+  Today Butter does this: `oppRoom` (rows the opponent can still take) makes a kill-sized surge free / rewarded.
+- Charging until danger is fine ("危険になるまでB2Bをずっとためててもいい"). If Butter ever cashes on purpose, only with a
+  very large chain (20-30), never at small levels.
+- Judge by the bench as usual (win rate > 55% over 100+ seeds), and report the break-level / break-height numbers.
+
+Starting point already in the code (all **off by default**, so the default build plays exactly like the baseline;
+JS and WASM checked to give the same moves):
+
+| Weight | What it does |
+|---|---|
+| `cashAt` | When set, the "cash because it kills" rule (`oppRoom`) is replaced by "cash only from `cashAt` B2B". `cashAt: 999` = never cash on purpose, break only in danger (`breakSafe`). |
+| `breakLow` | Extra break cost when the chain is too short to surge (B2B <= `chargeAt`). |
+| `breakSingle` | Extra break cost when the break is a single-line clear. |
+| `breakEase` | From this height (stack + waiting garbage) the break cost fades to 0 at `breakSafe`, instead of one step. |
+
+Try them with `TREE_A='{"cashAt":999,"b2bBreak":3000}' node bench/match.mjs 100`. The tuned `b2bBreak` today is about 368
+and `breakSafe` about 19 rows. Better ways are welcome; only the result counts.
+
 ## 1. B2B: charging and breaking (owner, 2026-12-09: "B2Bの切り方もため方も下手")
 
 Measured on Butter's own games (Butter vs Cold Clear 1 / MisaMino / Butter, 6 games each, plus ~280 games from helpers):
@@ -32,7 +55,7 @@ sending), a bonus for breaking with 2-3 lines instead of 1, keeping more height 
 
 ## Owner rules for Butter (keep these)
 
-- No B2B cap. Break only when in danger, or when the released charge wins the game.
+- No B2B cap. Break only when it is truly unavoidable (see 0). Never cash just because the opponent looks killable.
 - At least 5 PPS in the game: the search stops at the PPS clock.
 - Butter may read up to 13 NEXT pieces.
 - The solo terrain is good; keep it while fixing B2B.

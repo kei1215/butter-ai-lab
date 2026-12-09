@@ -41,7 +41,7 @@ node bench/match.mjs 20     # 20 seeds x 2 = 40 games, prints the win rate and B
 2. Keep JS (`ai-tree-planner.js`) and Rust (`tree.rs`) the same. A change in one is a change in both.
 3. Speed: Butter must place at **5 PPS or faster** in the game. Do not make the search much slower per iteration.
 4. Do not copy code from other Tetris AIs (Cold Clear, MisaMino, etc.) or from the TETR.IO client. Ideas are fine; write your own code.
-5. B2B has no cap. Butter keeps the chain and breaks it only when in danger or when the released charge wins (see `TASKS.md`).
+5. B2B has no cap. Butter keeps charging and breaks only when it truly has to (see `TASKS.md` section 0).
 6. Keep the good things: the solo terrain (flat, clean stacks) is liked by the owner; do not trade it away.
 7. Explain each change with a comment saying why (`// <date> (<reason>)`), like the existing code.
 

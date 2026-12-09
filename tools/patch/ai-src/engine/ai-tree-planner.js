@@ -121,7 +121,9 @@
    if(P.charging&&P.surgeKeep&&node.b2b>P.chargeAt){const s=Math.min(node.b2b,P.chargeMax||1e9)-P.chargeAt+P.chargeBase;
     // in danger (stack + waiting garbage at breakSafe) the kept charge is worth nothing either: break it and send it
     let top=0;if(P.b2bBreak){const hh=heightsOf(rows);for(let x=0;x<W;x++)if(hh[x]>top)top=hh[x]}
-    if(!(P.oppRoom!=null&&s>=P.oppRoom)&&!(P.b2bBreak&&top+(node.pend||0)>=P.breakSafe))v+=P.surgeKeep*P.atkW*s}if(F){F.backToBack=1;F.b2bStep=Math.min(node.b2b,P.b2bCap)}}
+    // cashAt (2026-12-09, owner: 倒せそうだからっていうので送るのやめてほしい / 送るとしたら20~30溜まってる時): when set, the
+    // chain is cashed only from cashAt B2B (or in danger), never because the opponent looks killable (oppRoom)
+    if(!(P.cashAt?node.b2b>=P.cashAt:(P.oppRoom!=null&&s>=P.oppRoom))&&!(P.b2bBreak&&top+(node.pend||0)>=P.breakSafe))v+=P.surgeKeep*P.atkW*s}if(F){F.backToBack=1;F.b2bStep=Math.min(node.b2b,P.b2bCap)}}
   let h=heightsOf(rows);let hp=0;for(let x=0;x<W;x++)if(h[x]>hp)hp=h[x];
   const eff=hp+(node.pend||0);
   // b2bRoom (user 2026-11-28: ガベージの上にスピンの形を作ってから掘る): while a B2B chain is on, the height alarms start
@@ -383,7 +385,7 @@
   ['pcAttack',44],['pcB2B',45],['tssNoDig',47],['tMiniAny',52],['tMini2',53],['tMiniSolo',54],['spinLink',55],['allSpin',61],['b2bClear',62],['spinKeep',63],['comboW',64],['clear1',65],['clear2',66],['clear3',67],['renQuad',68],
   ['digOnlySpecial',69],['digW',70],['digSpecial',71],['followW',73],['banW',91],['breakRen',101],['tank',102],['tankMin',103],['cancelSpin',104],['tankSafe',105],['tankNeed',106],['tankW',107],['renSwitch',108],['simGarbage',109],
   ['garbageCap',110],['wastedT',111],['renT',112],['renTPlain',113],['renHoldT',114],['tStack',115],['wastedI',116],['coverGarb',117],['merge',118],['spinLook',124],['openW',125],['tplW',126],['tplDone',127],['maxTail',128],
-  ['speculate',129],['maxNodes',130],['maxIters',131],['seed',132],['dangerH',135],['dangerT',136],['dangerHeight',137],['gWellOpen',138],['gWellCov',139]];
+  ['speculate',129],['maxNodes',130],['maxIters',131],['seed',132],['dangerH',135],['dangerT',136],['dangerHeight',137],['gWellOpen',138],['gWellCov',139],['breakLow',140],['breakSingle',141],['breakEase',142],['cashAt',143]];
  const WSLOT=new Map();let WTAB=null;
  const numOf=v=>v==null?NaN:typeof v==='boolean'?(v?1:0):typeof v==='number'?v:(typeof v==='object'?1:Number(v));
  function wasmOk(){const m=root.__butterWasm;return !!(m&&m.tree_begin)}
@@ -540,12 +542,16 @@
     // it is paid back when this REN reaches breakRen clears or ends in a Quad
     if(P.b2bBreak&&r.lines){const special=p.spin||r.lines===4;
      // free to break when in danger (stack + waiting garbage at breakSafe) or when the released charge kills (oppRoom)
-     const kills=P.oppRoom!=null&&P.charging&&node.b2b>P.chargeAt&&node.b2b-P.chargeAt+P.chargeBase>=P.oppRoom;
+     const kills=P.cashAt?(P.charging&&node.b2b>P.chargeAt&&node.b2b>=P.cashAt):(P.oppRoom!=null&&P.charging&&node.b2b>P.chargeAt&&node.b2b-P.chargeAt+P.chargeBase>=P.oppRoom);
      let t0=node._top;if(t0===undefined){t0=0;const h0=heightsOf(node.rows);for(let x=0;x<W;x++)if(h0[x]>t0)t0=h0[x];node._top=t0}const danger=t0+node.pend>=P.breakSafe;
      // and cash it now, not later (the search has no discount, so waiting looked as good)
      if((kills||danger)&&!special&&node.b2b>P.chargeAt&&P.charging)rew+=3000*Math.max(0,1-.3*node.depth);
-     if(!special&&node.b2b>0&&!kills&&!danger){rew-=P.b2bBreak;brk=true}
-     if(brk&&(combo>=P.breakRen||(r.lines===4&&combo>=2))){rew+=P.b2bBreak;brk=false}}
+     // 2026-12-09 (owner: B2Bの切り方もため方も下手): the break cost depends on how it breaks. breakLow more when the chain
+     // is too short to surge (B2B <= chargeAt: the chain is lost for no extra attack), breakSingle more for a single-line
+     // break, and from breakEase rows (stack + waiting garbage) the cost fades to 0 at breakSafe instead of one step
+     let bp=0;if(!special&&node.b2b>0&&!kills&&!danger){bp=P.b2bBreak;if(P.breakLow&&P.charging&&node.b2b<=P.chargeAt)bp+=P.breakLow;if(P.breakSingle&&r.lines===1)bp+=P.breakSingle;
+      if(P.breakEase&&t0+node.pend>P.breakEase)bp*=Math.max(0,(P.breakSafe-(t0+node.pend))/(P.breakSafe-P.breakEase));rew-=bp;brk=true}
+     if(brk&&(combo>=P.breakRen||(r.lines===4&&combo>=2))){rew+=bp;brk=false}}
     // not while in a REN (user 2026-11-28: RENしてる時はしなくていい)
     if(P.tank&&pend>0&&atk>0&&!(P.tankMin&&node.combo>=2)){const h=heightsOf(rows);let top=0;for(let x=0;x<W;x++)if(h[x]>top)top=h[x];
      if(P.tankMin&&pend<P.tankMin){if(P.cancelSpin&&p.spin&&type!=='t')rew+=P.cancelSpin*Math.min(pend,atk)}
