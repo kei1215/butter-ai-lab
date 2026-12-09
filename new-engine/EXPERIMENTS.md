@@ -144,21 +144,35 @@ identical (0.190 vs 0.191).
 | 35 | WS3 variant: `cashW` 0.3 | 20 + 20 | 0.350 / 0.200 | 0.554 / 0.581 | 1.32 / 1.35 | 90.8 / 90.6 | Combined 0.275 — worse than 0.5 despite equal-or-better volume (block-2 quad 38.4/game, pieces 121). Rejected; `cashW` shelved at 0 (code kept). Phase-3 pattern so far: every volume lever moves APP without moving wins — the deficit is *when* attack lands and how chains are managed, not how much is produced. |
 | 36 | WS4: chain-asset leaf term (`chainAssetW` 8, `chainSurgeW` 20, continuation-scaled by tetrisPot + T-slot) | 20 (1–20) | 0.325 | 0.562 | 1.50 | 90.8 | Direction right, dose invisible: break avg level 1.29 → 1.37, topB2B 1.35 → 1.50, pieces 118 — but typical chains are level 1–3, where the asset is worth only a few points against ~100-point move rewards. Win rate flat. |
 | 37 | WS4 variant: strong dose (`chainAssetW` 20, `chainSurgeW` 40) | 20 (1–20) | 0.350 | 0.527 | 1.20 | 91.0 | Same win rate as the endpoint with a worse profile: the engine protects chains by *not clearing* (breaks/game 2.2 → 1.4, quad 33.7 → 26.2/game, APP down). Rejected at both doses; both knobs shelved at 0 (code kept). |
+| 38 | **Load investigation** — identical default config, parallel 10, sampled three times across the session | 20 ×3 | 0.350 / 0.275 / 0.200 | 0.567 / 0.539 / 0.487 | — | 90.7 | The Mac is the owner's active desktop: load average 12–14 on 10 cores during phase 3. The candidate's search is **wall-clock budgeted**, so contention shrinks its search, while Butter's fixed ITERS=400 is load-invariant. msPerPiece stays pinned at ~91 (it is the budget, not a measurement) while playing strength collapses. **All parallel-10 numbers on a busy desktop are lower bounds** — including phase 2's 0.363 reference and every phase-3 screen above. |
+| 39 | Endpoint defaults at parallel 4, block 1 | 20 (1–20) | 0.525 | 0.616 | 1.52 | 89.9 | Same config as row 38's samples — the only change is contention. tfull 12.5/game, pieces 111. |
+| 40 | Endpoint defaults at parallel 4, block 2 | 20 (21–40) | 0.450 | 0.570 | 1.45 | 90.0 | 40-seed combined **0.488 ≥ 0.45** — the milestone triggers the 100-seed confirmation. |
+| 41 | **100-seed confirmation** (endpoint defaults, parallel 4, load ~5–7) | 100 | **0.405** | 0.593 | 1.59 | 89.9 | 200/200 decided, miss 0. quad 35.0, tfull 11.0 lines/game, break avg level 1.39. The 40-seed 0.488 was a favourable sample; the 100-seed level of the phase-2 endpoint is ≈ 0.40 under moderate load — still the engine's best confirmed number, and well above what the load-depressed parallel-10 runs suggested. |
 
 ## Where it stands (2026-12-09, end of phase 3)
 
-- **No phase-3 workstream beat the phase-2 endpoint.** Best configuration
-  remains the phase-2 defaults (`{depth:7, beamWidth:48, budgetMs:90,
-  maxNodes:80000, tetrisPotW:45, singlePenalty:35, digW:18}`), win rate
-  **0.363 over 40 seeds**. The 0.45-over-40-seeds milestone was not met, so
-  no 100-seed confirmation was run. All four phase-3 terms
-  (`tspinPotW`, partial-credit `tetrisPot`/`potFloor`, `cashW`,
+- **No phase-3 workstream change beat the phase-2 endpoint** in the
+  parallel-10 screens. Best configuration remains the phase-2 defaults
+  (`{depth:7, beamWidth:48, budgetMs:90, maxNodes:80000, tetrisPotW:45,
+  singlePenalty:35, digW:18}`). All four phase-3 terms (`tspinPotW`,
+  partial-credit `tetrisPot`/`potFloor`, `cashW`,
   `chainAssetW`/`chainSurgeW`) are shelved at 0 with their code kept
   behind the config knobs.
+- **The phase's biggest finding is methodological** (rows 38–41): the
+  candidate's wall-clock budget makes its measured strength a function of
+  machine load, while Butter's iteration-counted search is load-invariant.
+  On the owner's busy desktop (load 12–14 / 10 cores) the endpoint
+  sampled 0.200–0.350 at parallel 10; at parallel 4 it measured **0.488
+  over 40 seeds**, and the 100-seed confirmation came in at **0.405**
+  (row 41). Every absolute number in phases 2–3 is a lower bound, and the
+  workstream rejections — comparative screens under shared adverse load —
+  should be read as "no large consistent gain", with small true effects
+  possibly masked. Future comparisons need an idle machine, low
+  parallelism, or a node-count budget for measurement.
 - Every lever moved its *target metric* — WS3 raised APP and T-spin
   attack on both blocks; WS4 nudged topB2B and break level — and none
-  moved win rate beyond noise. Producing more attack, or valuing chains
-  more, is not the binding constraint.
+  moved win rate beyond noise in the screens. Producing more attack, or
+  valuing chains more, does not look like the binding constraint.
 - The sharpest contrast with Butter is **chain sustainment**: baseline
   breaks its chains at average level **6.5** (mature chains, real surges),
   the candidate at **1.3**. The candidate's chains die at level 1–2 not
@@ -173,6 +187,12 @@ identical (0.190 vs 0.191).
 
 ## Phase-4 directions
 
+0. **Measurement integrity first**: re-baseline on an idle machine or at
+   low parallelism (parallel 4 changed the endpoint's reading from ~0.28
+   to ~0.49 over the same seeds), and re-screen the two most promising
+   shelved terms (`cashW` 0.5, mild chain-asset) under clean conditions
+   before concluding they are dead. Consider a node-count budget mode
+   for A/B measurement, keeping the wall-clock budget for deployment.
 1. **Follow-up setup credit**: after a B2B clear inside the search, the
    resulting board should be scored on its *next* B2B-clear potential
    (tetrisPot / T-slot of the post-clear board, chain-level-scaled) —
