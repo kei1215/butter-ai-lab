@@ -47,6 +47,17 @@ node bench/match.mjs 20     # 20 seeds x 2 = 40 games, prints the win rate and B
 
 Send work as a pull request with the bench numbers (before / after) in the description.
 
+## How work and data move (all through GitHub)
+
+Everything goes through this repository. No files by chat, upload or mail.
+
+- **Reports / analyses / problem definitions** → a Markdown file in `reports/` named `YYYY-MM-DD-<topic>-<who>.md`, by pull request.
+- **Bench results** → in the pull request description (before / after, same format as `reports/2026-12-09-problem-definition-muse.md` asks),
+  and the raw `node bench/match.mjs` JSON in `reports/` if it is long.
+- **Code changes** → a pull request from a branch (`<who>/<topic>`), one idea per pull request.
+- **Questions to the owner** → a GitHub issue.
+- The owner (kei1215) and Claude Code read and answer only here.
+
 ---
 
 ## 日本語
@@ -56,4 +67,5 @@ Butter は TETR.IO のテトラリーグのルールで戦う AI です。この
 
 - 直してほしいこと: `TASKS.md`
 - 動かし方: 上の「Run」。`node bench/match.mjs 20` で、今の Butter(baseline)と勝率・B2B の数字を比べます。
+- やり取りはすべて GitHub で行います(報告は `reports/`、変更は PR、質問は Issue)。チャットやアップロードでは受け渡ししません。
 - 決まり: 上の「Rules for changes」(JS と Rust を同じにする、5 PPS 以上、ほかの AI や TETR.IO のコードを写さない、B2B に上限なし)。
