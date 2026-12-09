@@ -85,6 +85,24 @@ function expand(node, piece, cfg, isRoot) {
         cashBonus = cfg.cashW * best;
       }
     }
+    // Follow-up setup credit: a B2B clear is worth more when the board it
+    // leaves can cash AGAIN — the streak survives on follow-up setups, not
+    // on the clear itself. Credit the post-clear board's own cash-in
+    // potential (tetris rows an I would clear now, gated by I availability
+    // in the following pieces; the lines a formed T-slot would complete,
+    // gated by T availability), scaled by the chain level this clear
+    // reaches, mirroring chainKeep's scale. Added to reward (not just the
+    // node score): it is a property of this played transition, earned once
+    // at the clear, and must accumulate into ancestors' rewardSum like the
+    // clear's own chainKeep does.
+    if (cfg.followW && res.isB2BClear) {
+      if (!preHeights) preHeights = columnHeights(childRows);
+      const potF = tetrisPot(childRows, preHeights.heights);
+      let spinF = 0;
+      if (tSoon > 0) spinF = tSlotInfo(childRows, preHeights.heights).bestLines;
+      const followPot = potF * (iSoon || 0) + spinF * (tSoon || 0);
+      if (followPot > 0) reward += cfg.followW * followPot * (1 + 0.12 * res.b2b);
+    }
     out.push({
       rows: childRows,
       b2b: res.b2b,

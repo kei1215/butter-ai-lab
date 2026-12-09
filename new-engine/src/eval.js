@@ -91,6 +91,17 @@ export const DEFAULT_CONFIG = {
                        // (quad 33.7 -> 26.2/game) for the same win rate.
                        // Shelved at 0 — valuing chains does not create the
                        // follow-up setups that sustain them.
+  followW: 0,          // follow-up setup credit (search.js): when a move is a
+                       // B2B clear, the board it leaves is the start of the
+                       // next link of the streak — credit that board's own
+                       // cash-in potential (tetrisPot rows gated by I
+                       // availability + formed T-slot lines gated by T
+                       // availability), scaled by the chain level the clear
+                       // reaches. Prices the clear -> re-setup transition,
+                       // which leaf terms cannot see: phase 3 priced states
+                       // (slot bonuses, chain asset) and volume (cash-in
+                       // lookahead), never the transition, and chains kept
+                       // dying at level 1-3 for lack of a ready follow-up.
   potFloor: 0,         // floor on the tetrisPot gate (standing credit for a
                        // ready well before an I is visible). Phase 3: 0.35
                        // made the engine cling to wells and cost ~8 points of
