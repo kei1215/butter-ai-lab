@@ -1,0 +1,1 @@
+{"baseline":{"build":"bench/baseline.js","tree":{}},"candidate":{"build":"dist/butter.js","tree":{}},"firstSeed":1,"iters":400,"maxf":108000,"name":"muse-smoke-20","note":"パイプラインの煙テスト: 現行 Butter と baseline のブラウザ環境での基準点","pps":4,"requestedBy":"muse","seeds":20}
