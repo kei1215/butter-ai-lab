@@ -353,6 +353,42 @@ for (const [ID, LABEL, EXTRA, TPLS] of VARIANTS) LocalExternalAI.register({
             if (mv.spin) { if (v3open) { fireLeft = Math.max(0, (v3open.then || []).length - 1); if (v3open.pc) pcChase = true; v3open = null; } else fireLeft = Math.max(0, fireLeft - 1); } }
           else { if (globalThis.__V3DBG) console.log("v3 opener stops", v3open && v3open.name, QUIZ.WHY.w, known.join(""), input.hold); v3open = null; fireLeft = 0; }
         }
+        // emergency fallback (2026-12-10, miss/noMove investigation): the tree search can come back with no move at
+        // all (its placement generation starts from a fixed spawn that a high stack covers, or a kept template
+        // target leaves the WASM search with no root move). The harness then hard-drops the piece where it spawns,
+        // which is almost always worse than any legal placement. Only when the normal result is null, take the
+        // best plain placement the spin planner can reach from a spawn height that is not covered (the search's
+        // own spawn first, then higher), current piece first, then hold. Never used otherwise.
+        const emergency = () => {
+          try {
+            SP.setTables(TABLES); SP.useRules({ allow180: true, slam: SLAM });
+            const rowsT = board.map((r) => r.reduce((m, c, x) => (c ? m | 1 << x : m), 0)), HH = rowsT.length;
+            const bb = board.map((r) => r.map(Boolean)).reverse();
+            const cur = String(input.current || "").toLowerCase(), hp = input.hold ? String(input.hold).toLowerCase() : (input.queue || [])[0] ? String(input.queue[0]).toLowerCase() : null;
+            for (const [t, uh] of [[cur, false], [hp, true]]) {
+              if (!t || (uh && hp === cur)) continue;
+              let best = null;
+              for (const sy of [19, 18, 17, 16, 15, 14, 12, 10]) {
+                for (const p of SP.placements(rowsT, t, 4, sy, 8)) {
+                  const cs = TABLES.shapes[t][p.r].map(([cx, cy]) => [p.x + cx, HH - 1 - (p.y + cy)]);
+                  const nb = bb.map((r) => r.slice()); let bad = false;
+                  for (const [x, y] of cs) { if (!nb[y] || nb[y][x]) { bad = true; break; } nb[y][x] = true; }
+                  if (bad) continue;
+                  const lines = nb.filter((r) => r.filter(Boolean).length >= BW).length;
+                  const left = nb.filter((r) => r.filter(Boolean).length < BW);
+                  let holes = 0, mx = 0, sum = 0, bump = 0; const hs = [];
+                  for (let x = 0; x < BW; x++) { let h = 0; for (let y = left.length - 1; y >= 0; y--) if (left[y][x]) { h = y + 1; break; } hs.push(h); mx = Math.max(mx, h); sum += h; for (let y = 0; y < h; y++) if (!left[y][x]) holes++; }
+                  for (let x = 0; x < BW - 1; x++) bump += Math.abs(hs[x] - hs[x + 1]);
+                  const sc = lines * 1000 - holes * 60 - mx * 12 - sum * 2 - bump * 5;
+                  if (!best || sc > best.sc) best = { cs, sc, spin: p.spin | 0 };
+                }
+                if (best) break;
+              }
+              if (best) return { piece: t, usedHold: uh, cells: best.cs.map(([x, y]) => [x, y + solid]), spin: Math.max(0, Math.min(2, best.spin)), tpl: "緊急: 探索が手なし" };
+            }
+          } catch {}
+          return null;
+        };
         const job = fixed ? null : TP.create(null, { board, falling: input.current, hold: input.hold || null, queue: (input.queue || []).slice(0, 13), holdAllowed: true, b2b: Math.max(0, input.b2b | 0), combo: Math.max(0, input.combo | 0) },
           { ...opts, ...like, ...fol0, ...fol, ...(fol0.followKind || fol.followBias ? { maxTail: 5 } : {}), ...(keepTpl ? { tplKeep: keepTpl } : {}), openers: openersNow(), openLive: live && !!openersNow(), ...(midKeep && !tplDanger ? (() => { const K = Number(globalThis.__MIDK) || 2, nm = midKeep.replace(/ \(反転\)$/, ""); return { tplOnly: [nm], tplKeep: nm, tplMin: 0, tplW: (opts.tplW || 30) * K, tplDone: (opts.tplDone || 300) * K }; })() : {}),...(tplDanger ? { tplW: 0, tplDone: 0, tplKeep: null } : {}), ...(input.human ? { maxTail: 2, pickBeta: 0 } : {}), ...(input.rules || {}), ...(opts.pcLoop ? { pcAttack: Math.max(10, Number(input.rules && input.rules.pcAttack) || 0) } : {}), ...(opts.noPC ? { pcAttack: 0, pcB2B: 0 } : {}), ...(input.opponent ? { oppRoom: Math.max(0, 20 - (Number(input.opponent.height) || 0) - (Number(input.opponent.incoming) || 0)) } : {}), ...(input.mode === "40l" ? { ...SPRINT, ...(input.linesLeft > 0 && (input.linesLeft <= 4 || (() => { let t = 0; for (let y = 0; y < H; y++) if (board[y] && board[y].some(Boolean)) { t = H - y; break; } return t >= input.linesLeft; })()) ? SPRINT_END : {}), ...(globalThis.__SPRINT_OVR || {}) } : {}), slam: SLAM, holeSlot: !!globalThis.__holeSlot, holeK: Number(globalThis.__HOLEK) || 1, ms: 1e9, maxIters: input.human ? itersHuman : SLAM ? Math.min(itersOf(input), Number(globalThis.__SLAMITERS) || 400) : itersOf(input), incoming: inc, gRows: g, seed: (Date.now() & 0xffff) + 1 });
         const conv = (p) => {
@@ -365,7 +401,7 @@ for (const [ID, LABEL, EXTRA, TPLS] of VARIANTS) LocalExternalAI.register({
           get done() { return !job || job.done; }, get spent() { return spent; },
           step(ms = 4) { if (!job) return true; const t0 = performance.now(); const d = job.step(ms); spent += performance.now() - t0; return d; },
           stop() { if (job) job.stop(); },
-          result() { if (fixed) return fixed; const r = job ? conv(job.result()) : null; if (r && job.tpl) r.tpl = job.tpl; if (r && midKeep && !fixed) r.tpl = "途中: " + midKeep; if (r && live && v3open) r.tpl = "開幕: " + v3open.name; keepTpl = job ? job.tpl || null : null; return r; },   // tpl: the template v3 aims at (shown in vAR)
+          result() { if (fixed) return fixed; const r = job ? conv(job.result()) : null; if (r && job.tpl) r.tpl = job.tpl; if (r && midKeep && !fixed) r.tpl = "途中: " + midKeep; if (r && live && v3open) r.tpl = "開幕: " + v3open.name; keepTpl = job ? job.tpl || null : null; return r || emergency(); },   // tpl: the template v3 aims at (shown in vAR)
         };
       },
     };
