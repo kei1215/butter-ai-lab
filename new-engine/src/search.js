@@ -195,8 +195,16 @@ function expand(node, piece, cfg, isRoot) {
 
 // Choose a move for one begin() input. cfg is the merged config.
 // Returns { piece, usedHold, cells, spin }.
-export function chooseMove(input, cfg) {
+export function chooseMove(input, cfg, layer) {
   const rows = boardFromInput(input.board);
+  // Opening template layer: while a book is active it supplies the move;
+  // the search plays everything else (and takes over on any abort).
+  if (cfg.openers && layer) {
+    try {
+      const tm = layer.move(input, rows, cfg);
+      if (tm) return tm;
+    } catch { /* a template-layer fault must never cost the move */ }
+  }
   const queue = (input.queue || []).map((q) => String(q).toLowerCase());
   const current = String(input.current || "t").toLowerCase();
   const hold = input.hold ? String(input.hold).toLowerCase() : null;

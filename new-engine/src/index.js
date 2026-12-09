@@ -5,6 +5,7 @@
 // step() after that returns true immediately.
 import { DEFAULT_CONFIG } from "./eval.js";
 import { chooseMove } from "./search.js";
+import { createTemplateLayer } from "./templates.js";
 import { SHAPES, SPAWN_X } from "./pieces.js";
 
 function makeConfig() {
@@ -29,6 +30,7 @@ function fallbackMove(input) {
 
 export async function create() {
   const cfg = makeConfig();
+  const layer = createTemplateLayer();
   return {
     begin(input) {
       let result = null;
@@ -38,7 +40,7 @@ export async function create() {
           if (result) return true;
           const t0 = performance.now();
           try {
-            result = chooseMove(input, cfg);
+            result = chooseMove(input, cfg, layer);
           } catch {
             result = fallbackMove(input);
           }

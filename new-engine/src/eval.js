@@ -22,6 +22,11 @@ export const DEFAULT_CONFIG = {
                        // (formed T-slot / tetris-ready well) are expanded
                        // this wide for extendDepth more plies
   extendDepth: 2,      // extra plies for (c)
+  // opening template layer (templates.js; owner request 2026-12-10):
+  openers: 0,          // 1 = play Butter's opener book (data reused, own
+                       // logic) before falling back to the search
+  tstat: 0,            // 1 = emit one TSTAT JSON line per game (template
+                       // completion / abort metrics) on console.log
   // move rewards (1 attack line ~ 100 points)
   atk: 100,            // per net attack line actually sent
   atkCancel: 35,       // per incoming line cancelled (defensive value)
