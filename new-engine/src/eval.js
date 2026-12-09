@@ -1,7 +1,7 @@
 // Attack accounting (TETRA LEAGUE) and board evaluation.
 // All weights are this engine's own, hand-set starting points; every one can
 // be overridden per-bench through the config (see index.js).
-import { columnHeights, holeStats, garbageTop, applyCells, FULL } from "./board.js";
+import { columnHeights, holeStats, garbageTop, applyCells, popcount, FULL } from "./board.js";
 
 export const DEFAULT_CONFIG = {
   // search — phase-2 best (2026-12-09, EXPERIMENTS.md): depth 7 / beam 48
@@ -60,6 +60,10 @@ export const DEFAULT_CONFIG = {
                        // right now (0-4), credited only when an I is available soon
                        // (next two pieces or hold) — fights the horizon trap where
                        // the beam prunes well-building lines before the payoff ply
+  potFloor: 0.35,      // floor on the tetrisPot gate: an I is never more than a
+                       // bag away (7-bag), so a ready well keeps this fraction
+                       // of its credit even when no I is visible yet — building
+                       // a clean 9-1 stack pays before the I shows up
   idep: -5,            // per surface parity break
   dangerW: -1.6,       // quadratic danger term: dangerW * max(0, danger - dangerAt)^2
   dangerAt: 18,
@@ -149,17 +153,24 @@ function tSlotInfo(rows, heights) {
   return { count, bestLines: Math.max(0, bestLines), bestCells };
 }
 
-// How many lines an I piece dropped into column c right now would clear:
-// the consecutive rows from the top of column c's stack whose only gap is
-// column c itself. Max over columns = the board's tetris potential (0-4).
+// Tetris potential of the board, with partial credit (phase 3): for the best
+// well column c, look at the 4 rows an I dropped into c would occupy (from
+// the top of c's stack up). A row the I would complete scores 1; a row
+// missing 1 other cell scores 0.5, missing 2 scores 0.25 — so a nearly-ready
+// well already pays, and the credit steepens as the last gaps fill. (The old
+// version counted only consecutive perfect rows from the bottom of the
+// window, which made the gradient flat until the setup was already done.)
 export function tetrisPot(rows, heights) {
   let best = 0;
   for (let c = 0; c < 10; c++) {
-    const target = FULL ^ (1 << c);
     let k = 0;
-    for (let y = heights[c]; y < 40 && k < 4; y++) {
-      if (rows[y] === target) k++;
-      else break;
+    for (let i = 0; i < 4; i++) {
+      const y = heights[c] + i;
+      if (y >= 40) break;
+      // missing cells in this row other than column c itself (empty by
+      // construction at y >= heights[c], so it is exactly one of the gaps)
+      const missing = popcount(FULL ^ rows[y]) - 1;
+      k += missing === 0 ? 1 : missing === 1 ? 0.5 : missing === 2 ? 0.25 : 0;
     }
     if (k > best) best = k;
   }
@@ -250,7 +261,10 @@ export function evaluate(rows, w, dangerExtra, iSoon, tSoon) {
       score += credit * tSoon;
     }
   }
-  if (w.tetrisPotW && iSoon) score += w.tetrisPotW * tetrisPot(rows, heights) * iSoon;
+  if (w.tetrisPotW) {
+    const gate = Math.max(iSoon || 0, w.potFloor || 0);
+    if (gate > 0) score += w.tetrisPotW * tetrisPot(rows, heights) * gate;
+  }
   const danger = max + (dangerExtra || 0);
   score += w.dangerW * Math.pow(Math.max(0, danger - w.dangerAt), 2);
   if (w.digW && gTop >= 0) {
