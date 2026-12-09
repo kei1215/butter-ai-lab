@@ -87,13 +87,20 @@ const QUIZ = (() => {
     return best;
   }
   // a not-needed piece: somewhere it can drop that covers none of the protected cells (the template's cells still to
-  // come, its slots and every cell above them), lowest first
+  // come, its slots and every cell above them); among those, the one that buries the fewest empty cells under its own
+  // cells (user 2026-12-10: lowest-only sealed empties for good — ADT opener mirrored, the J and O put at rows 3-4 on
+  // the left while waiting for L and Z covered 2 empty cells under them), lowest first on ties
   function filler(B, t, prot) {
     let best = null;
     for (const sh of ROT[t]) for (let x = 0; x < W; x++) { let c = sh.map(([a, b]) => [a + x, b + H - 3]); if (!fits(B, c)) continue;
       while (fits(B, c.map(([a, b]) => [a, b - 1]))) c = c.map(([a, b]) => [a, b - 1]);
-      if (c.some(([a, b]) => b >= 20 || prot.has(a + "," + b)) || !pathTo(B, t, c)) continue; const top = Math.max(...c.map((p) => p[1]));
-      if (!best || top < best.top) best = { c, top }; }
+      if (c.some(([a, b]) => b >= 20 || prot.has(a + "," + b)) || !pathTo(B, t, c)) continue;
+      // the empties this placement would bury: under each of its cells, the empty cells down to the stack (a cell
+      // resting on one of the piece's own cells is not counted here; the lower cell counts what is under it)
+      const own = new Set(c.map(([a, b]) => a + "," + b)); let holes = 0;
+      for (const [a, b] of c) { if (own.has(a + "," + (b - 1))) continue; for (let y = b - 1; y >= 0 && B[y][a] === null; y--) holes++; }
+      const top = Math.max(...c.map((p) => p[1]));
+      if (!best || holes < best.holes || (holes === best.holes && top < best.top)) best = { c, top, holes }; }
     return best && best.c;
   }
   // one seed: the steps [{t, cells, hold, lines, spin}] or null when this order can not build it
