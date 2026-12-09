@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Butter bench in the browser (demo)</title>
+<!-- Serve the repository root (e.g. `python3 -m http.server` after `sh build.sh`) and open /bench/browser/demo.html.
+     Plays one game: dist/butter.js (A, TREE_A) vs bench/baseline.js (B), the same as bench/vs.mjs in Node. -->
+<p>seed <input id="seed" value="3" size="4"> TREE_A <input id="ta" value='{"cashAt":999}' size="30"> <button id="go">play 1 game</button></p>
+<pre id="out"></pre>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const txt = async (u) => { const r = await fetch(u, { cache: "no-store" }); if (!r.ok) throw Error(u + " " + r.status); return r.text(); };
+$("go").onclick = async () => {
+  $("out").textContent = "loading...";
+  const files = { "butter.js": await txt("../../dist/butter.js"), "baseline.js": await txt("../baseline.js"), "room.json": await txt("../room.json") };
+  const bundle = new URL("vs-browser.js", location.href).href;
+  const env = { BUTTER_JS_A: "/x/butter.js", BUTTER_JS_B: "/x/baseline.js", ITERS: "400", PPS: "4", MAXF: "108000", TREE_A: $("ta").value || "{}", TREE_B: "{}" };
+  const argv = ["node", "vs", "/x/room.json", "butter", "butter", "1", $("seed").value];
+  const t0 = performance.now(), w = new Worker("runner.js", { type: "module" });
+  $("out").textContent = "playing...";
+  w.onmessage = (e) => { w.terminate(); const s = ((performance.now() - t0) / 1000).toFixed(1) + " s\n";
+    $("out").textContent = s + (e.data.ok ? e.data.lines.join("\n") : "error: " + e.data.error); };
+  w.onerror = (e) => { w.terminate(); $("out").textContent = "worker error: " + e.message; };
+  w.postMessage({ files, env, argv, bundle });
+};
+</script>
