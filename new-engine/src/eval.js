@@ -102,6 +102,15 @@ export const DEFAULT_CONFIG = {
                        // (slot bonuses, chain asset) and volume (cash-in
                        // lookahead), never the transition, and chains kept
                        // dying at level 1-3 for lack of a ready follow-up.
+  nearSlotW: 0,        // near-slot T-spin credit (search.js): on post-clear
+                       // boards (same transition point as followW), credit
+                       // a T-slot that is ONE coverable cell short of formed
+                       // (nearSlotInfo), per line the finished spin would
+                       // clear, gated by T availability AND by a non-T
+                       // cover piece arriving before the T. WS1's formed-
+                       // slot credit only pays for setups already finished;
+                       // Butter's streaks ride on slots that rebuild in
+                       // 1-2 pieces, i.e. on near-slots.
   potFloor: 0,         // floor on the tetrisPot gate (standing credit for a
                        // ready well before an I is visible). Phase 3: 0.35
                        // made the engine cling to wells and cost ~8 points of
@@ -197,6 +206,64 @@ export function tSlotInfo(rows, heights, quality = true) {
     }
   }
   return { count, bestLines: Math.max(0, bestLines), bestCells };
+}
+
+// Near T-spin slots: junctions that fail the formed-slot test by exactly
+// ONE filled cell — one front corner empty (with at least one back corner
+// filled), or both back corners empty with both front corners filled
+// (filling either back corner completes the shape). The missing cell must
+// be coverable: no filled cell above it in its column, so a piece played
+// onto the surface can fill it (a buried corner is a dig, not a setup).
+// Returns the lines the spin would complete once the missing cell is
+// filled (0 = no such near-slot, or the finished spin would clear
+// nothing — a near-slot whose spin clears nothing is not a setup).
+export function nearSlotInfo(rows, heights) {
+  let best = 0;
+  const bit = (x, y) => (rows[y] >> x & 1) === 1;
+  const filled = (x, y) => x < 0 || x >= 10 || y < 0 || bit(x, y);
+  const empty = (x, y) => y >= 0 && y < 40 && !bit(x, y);
+  const coverable = (x, y) => {
+    for (let yy = y + 1; yy < heights[x]; yy++) if (bit(x, yy)) return false;
+    return true;
+  };
+  const dirs = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+  for (let cx = 0; cx < 10; cx++) {
+    for (let cy = 0; cy <= heights[cx] + 1 && cy < 39; cy++) {
+      if (!empty(cx, cy)) continue;
+      for (const [dx, dy] of dirs) {
+        const px = -dy, py = dx; // perpendicular
+        if (!empty(cx + px, cy + py) || !empty(cx - px, cy - py) || !empty(cx + dx, cy + dy)) continue;
+        const f1 = [cx + dx + px, cy + dy + py], f2 = [cx + dx - px, cy + dy - py];
+        const b1 = [cx - dx + px, cy - dy + py], b2 = [cx - dx - px, cy - dy - py];
+        const f1F = filled(f1[0], f1[1]), f2F = filled(f2[0], f2[1]);
+        const b1F = filled(b1[0], b1[1]), b2F = filled(b2[0], b2[1]);
+        let missing = null;
+        if (f1F && f2F && !b1F && !b2F) {
+          if (coverable(b1[0], b1[1])) missing = b1;
+          else if (coverable(b2[0], b2[1])) missing = b2;
+        } else if ((f1F !== f2F) && (b1F || b2F)) {
+          const m = f1F ? f2 : f1;
+          if (coverable(m[0], m[1])) missing = m;
+        }
+        if (!missing) continue;
+        // Simulate: fill the missing cell, place the T, count full rows.
+        const cells = [[cx, cy], [cx + px, cy + py], [cx - px, cy - py], [cx + dx, cy + dy]];
+        let lines = 0;
+        const seen = [];
+        for (let i = 0; i < 4; i++) {
+          const y = cells[i][1];
+          if (seen.includes(y)) continue;
+          seen.push(y);
+          let m = rows[y];
+          if (missing[1] === y) m |= 1 << missing[0];
+          for (let j = 0; j < 4; j++) if (cells[j][1] === y) m |= 1 << cells[j][0];
+          if (m === FULL) lines++;
+        }
+        if (lines > best) best = lines;
+      }
+    }
+  }
+  return best;
 }
 
 // How many lines an I piece dropped into column c right now would clear:

@@ -1,7 +1,7 @@
 // Time-boxed beam search over placements.
 import { boardFromInput, applyCells, garbageHole, tankRows, columnHeights } from "./board.js";
 import { placements } from "./movegen.js";
-import { attackFor, evaluate, moveReward, tetrisPot, tSlotInfo } from "./eval.js";
+import { attackFor, evaluate, moveReward, tetrisPot, tSlotInfo, nearSlotInfo } from "./eval.js";
 import { SHAPES, SPAWN_X } from "./pieces.js";
 
 // Expand one node by one piece. Returns child nodes (unsorted).
@@ -95,13 +95,29 @@ function expand(node, piece, cfg, isRoot) {
     // node score): it is a property of this played transition, earned once
     // at the clear, and must accumulate into ancestors' rewardSum like the
     // clear's own chainKeep does.
-    if (cfg.followW && res.isB2BClear) {
+    if ((cfg.followW || cfg.nearSlotW) && res.isB2BClear) {
       if (!preHeights) preHeights = columnHeights(childRows);
-      const potF = tetrisPot(childRows, preHeights.heights);
-      let spinF = 0;
-      if (tSoon > 0) spinF = tSlotInfo(childRows, preHeights.heights).bestLines;
-      const followPot = potF * (iSoon || 0) + spinF * (tSoon || 0);
-      if (followPot > 0) reward += cfg.followW * followPot * (1 + 0.12 * res.b2b);
+      const chainScale = 1 + 0.12 * res.b2b;
+      if (cfg.followW) {
+        const potF = tetrisPot(childRows, preHeights.heights);
+        let spinF = 0;
+        if (tSoon > 0) spinF = tSlotInfo(childRows, preHeights.heights).bestLines;
+        const followPot = potF * (iSoon || 0) + spinF * (tSoon || 0);
+        if (followPot > 0) reward += cfg.followW * followPot * chainScale;
+      }
+      if (cfg.nearSlotW && tSoon > 0) {
+        // The cover must land before the T does: a non-T piece in hold,
+        // or the very next piece to be placed is a non-T piece. (If the
+        // next piece is the T itself, it has to be played or held before
+        // any cover can land — the near-slot cannot be finished in time.)
+        const nextP = seq[depth - 1];
+        const cover = !!((node.ctx && node.ctx.holdPiece && node.ctx.holdPiece !== "t")
+          || (nextP && nextP !== "t"));
+        if (cover) {
+          const nearLines = nearSlotInfo(childRows, preHeights.heights);
+          if (nearLines > 0) reward += cfg.nearSlotW * nearLines * (tSoon || 0) * chainScale;
+        }
+      }
     }
     out.push({
       rows: childRows,
@@ -162,6 +178,9 @@ export function chooseMove(input, cfg) {
         seq: br.seq,
         holdI: hold === "i" || (br.usedHold && current === "i"),
         holdT: hold === "t" || (br.usedHold && current === "t"),
+        // The piece sitting in hold for the whole line (the search never
+        // holds mid-line; only the root branches swap).
+        holdPiece: br.usedHold ? current : hold,
       },
     };
     let level = expand(rootNode, br.piece, cfg, true);
