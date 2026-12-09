@@ -1,0 +1,11 @@
+{
+  "name": "butter-ai-lab",
+  "private": true,
+  "scripts": {
+    "build": "sh build.sh",
+    "bench": "node bench/match.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
