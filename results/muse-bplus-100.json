@@ -1,0 +1,8855 @@
+{
+ "name": "muse-bplus-100",
+ "requestedBy": "muse",
+ "note": "B+ のブラウザ環境での 100 シード判定 (シードブロックを B とずらしてある)",
+ "jobFileHash": "5872664d7ebc",
+ "commit": "72d7d5aa5a660c34e4dcce5de4608ecb9224bcca",
+ "env": "browser (helpers' page)",
+ "bundles": {
+  "candidate": "e2c0e5cdb40b",
+  "baseline": "d1fa51eff310"
+ },
+ "iters": 400,
+ "pps": 4,
+ "maxf": 108000,
+ "devices": 2,
+ "games": [
+  {
+   "seed": 101,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1053,
+   "wall": 16794,
+   "dev": 1,
+   "A": {
+    "pieces": 67,
+    "app": 0.866,
+    "apm": 198.3,
+    "msPerPiece": 121.2,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 6,
+     "t": 8
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 67,
+    "app": 0.687,
+    "apm": 157.3,
+    "msPerPiece": 107.2,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 33,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 101,
+   "role": "cb",
+   "winner": "A",
+   "frames": 2062,
+   "wall": 24623,
+   "dev": 2,
+   "A": {
+    "pieces": 134,
+    "app": 0.873,
+    "apm": 204.3,
+    "msPerPiece": 91.9,
+    "topB2B": 16,
+    "big8": {
+     "n": 1,
+     "lines": 11,
+     "got": 7
+    },
+    "tank": {
+     "c": 36,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 134,
+    "app": 0.709,
+    "apm": 165.9,
+    "msPerPiece": 79.9,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 44,
+     "t": 38
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 102,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1789,
+   "wall": 18339,
+   "dev": 2,
+   "A": {
+    "pieces": 116,
+    "app": 0.914,
+    "apm": 213.3,
+    "msPerPiece": 67.5,
+    "topB2B": 6,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 0
+    },
+    "tank": {
+     "c": 40,
+     "t": 34
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 116,
+    "app": 1,
+    "apm": 233.4,
+    "msPerPiece": 76.4,
+    "topB2B": 11,
+    "big8": {
+     "n": 1,
+     "lines": 10,
+     "got": 10
+    },
+    "tank": {
+     "c": 41,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 102,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1789,
+   "wall": 18422,
+   "dev": 2,
+   "A": {
+    "pieces": 116,
+    "app": 1,
+    "apm": 233.4,
+    "msPerPiece": 76.3,
+    "topB2B": 11,
+    "big8": {
+     "n": 1,
+     "lines": 10,
+     "got": 10
+    },
+    "tank": {
+     "c": 41,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 116,
+    "app": 0.914,
+    "apm": 213.3,
+    "msPerPiece": 68.9,
+    "topB2B": 6,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 0
+    },
+    "tank": {
+     "c": 40,
+     "t": 34
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 103,
+   "role": "bc",
+   "winner": "B",
+   "frames": 526,
+   "wall": 7152,
+   "dev": 2,
+   "A": {
+    "pieces": 32,
+    "app": 0.688,
+    "apm": 150.6,
+    "msPerPiece": 86.3,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 2,
+     "t": 18
+    },
+    "miss": 1,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 32,
+    "app": 0.688,
+    "apm": 150.6,
+    "msPerPiece": 93.6,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 2,
+     "t": 18
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 103,
+   "role": "cb",
+   "winner": "A",
+   "frames": 526,
+   "wall": 7961,
+   "dev": 1,
+   "A": {
+    "pieces": 32,
+    "app": 0.688,
+    "apm": 150.6,
+    "msPerPiece": 99.5,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 2,
+     "t": 18
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 32,
+    "app": 0.688,
+    "apm": 150.6,
+    "msPerPiece": 100.6,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 2,
+     "t": 18
+    },
+    "miss": 1,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 104,
+   "role": "bc",
+   "winner": "A",
+   "frames": 977,
+   "wall": 10920,
+   "dev": 2,
+   "A": {
+    "pieces": 62,
+    "app": 0.839,
+    "apm": 191.6,
+    "msPerPiece": 78.8,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 16,
+     "t": 13
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 62,
+    "app": 0.661,
+    "apm": 151.1,
+    "msPerPiece": 72.8,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 12,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 104,
+   "role": "cb",
+   "winner": "B",
+   "frames": 977,
+   "wall": 10948,
+   "dev": 2,
+   "A": {
+    "pieces": 62,
+    "app": 0.661,
+    "apm": 151.1,
+    "msPerPiece": 71.6,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 12,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 62,
+    "app": 0.839,
+    "apm": 191.6,
+    "msPerPiece": 80,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 16,
+     "t": 13
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 105,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1051,
+   "wall": 14074,
+   "dev": 1,
+   "A": {
+    "pieces": 67,
+    "app": 0.97,
+    "apm": 222.6,
+    "msPerPiece": 91.9,
+    "topB2B": 4,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 5,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 67,
+    "app": 0.627,
+    "apm": 143.9,
+    "msPerPiece": 94,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 23,
+     "t": 33
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 105,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1051,
+   "wall": 11417,
+   "dev": 2,
+   "A": {
+    "pieces": 67,
+    "app": 0.627,
+    "apm": 143.9,
+    "msPerPiece": 72.3,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 23,
+     "t": 33
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 67,
+    "app": 0.97,
+    "apm": 222.6,
+    "msPerPiece": 73.1,
+    "topB2B": 4,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 5,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 106,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1536,
+   "wall": 21189,
+   "dev": 1,
+   "A": {
+    "pieces": 99,
+    "app": 1.192,
+    "apm": 276.6,
+    "msPerPiece": 107.2,
+    "topB2B": 6,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 0
+    },
+    "tank": {
+     "c": 21,
+     "t": 31
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 99,
+    "app": 1.01,
+    "apm": 234.4,
+    "msPerPiece": 91.1,
+    "topB2B": 4,
+    "big8": {
+     "n": 1,
+     "lines": 10,
+     "got": 3
+    },
+    "tank": {
+     "c": 48,
+     "t": 41
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 106,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1536,
+   "wall": 16732,
+   "dev": 2,
+   "A": {
+    "pieces": 99,
+    "app": 1.01,
+    "apm": 234.4,
+    "msPerPiece": 70.4,
+    "topB2B": 4,
+    "big8": {
+     "n": 1,
+     "lines": 10,
+     "got": 3
+    },
+    "tank": {
+     "c": 48,
+     "t": 41
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 99,
+    "app": 1.192,
+    "apm": 276.6,
+    "msPerPiece": 82.3,
+    "topB2B": 6,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 0
+    },
+    "tank": {
+     "c": 21,
+     "t": 31
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 107,
+   "role": "bc",
+   "winner": "B",
+   "frames": 950,
+   "wall": 11042,
+   "dev": 2,
+   "A": {
+    "pieces": 60,
+    "app": 0.833,
+    "apm": 189.5,
+    "msPerPiece": 71.6,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 12,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 60,
+    "app": 0.983,
+    "apm": 223.6,
+    "msPerPiece": 87.1,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 22,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 107,
+   "role": "cb",
+   "winner": "A",
+   "frames": 950,
+   "wall": 11052,
+   "dev": 2,
+   "A": {
+    "pieces": 60,
+    "app": 0.983,
+    "apm": 223.6,
+    "msPerPiece": 85.2,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 22,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 60,
+    "app": 0.833,
+    "apm": 189.5,
+    "msPerPiece": 73.3,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 12,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 108,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1685,
+   "wall": 24465,
+   "dev": 1,
+   "A": {
+    "pieces": 109,
+    "app": 1.083,
+    "apm": 252.1,
+    "msPerPiece": 107.4,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 28,
+     "t": 27
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 109,
+    "app": 0.972,
+    "apm": 226.5,
+    "msPerPiece": 102.3,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 51,
+     "t": 39
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 108,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1685,
+   "wall": 18138,
+   "dev": 2,
+   "A": {
+    "pieces": 109,
+    "app": 0.972,
+    "apm": 226.5,
+    "msPerPiece": 71.5,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 51,
+     "t": 39
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 109,
+    "app": 1.083,
+    "apm": 252.1,
+    "msPerPiece": 80,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 28,
+     "t": 27
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 109,
+   "role": "bc",
+   "winner": "B",
+   "frames": 2778,
+   "wall": 37180,
+   "dev": 2,
+   "A": {
+    "pieces": 182,
+    "app": 0.874,
+    "apm": 206,
+    "msPerPiece": 92.9,
+    "topB2B": 9,
+    "big8": {
+     "n": 1,
+     "lines": 10,
+     "got": 0
+    },
+    "tank": {
+     "c": 56,
+     "t": 35
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 182,
+    "app": 0.89,
+    "apm": 209.9,
+    "msPerPiece": 101.7,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 71,
+     "t": 32
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 109,
+   "role": "cb",
+   "winner": "A",
+   "frames": 2778,
+   "wall": 37211,
+   "dev": 2,
+   "A": {
+    "pieces": 182,
+    "app": 0.89,
+    "apm": 209.9,
+    "msPerPiece": 102.5,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 71,
+     "t": 32
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 182,
+    "app": 0.874,
+    "apm": 206,
+    "msPerPiece": 92.7,
+    "topB2B": 9,
+    "big8": {
+     "n": 1,
+     "lines": 10,
+     "got": 0
+    },
+    "tank": {
+     "c": 56,
+     "t": 35
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 110,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1726,
+   "wall": 26812,
+   "dev": 1,
+   "A": {
+    "pieces": 112,
+    "app": 0.732,
+    "apm": 171,
+    "msPerPiece": 109.2,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 35,
+     "t": 27
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 112,
+    "app": 0.839,
+    "apm": 196.1,
+    "msPerPiece": 113.8,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 32,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 110,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1726,
+   "wall": 19106,
+   "dev": 2,
+   "A": {
+    "pieces": 112,
+    "app": 0.839,
+    "apm": 196.1,
+    "msPerPiece": 80.7,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 32,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 112,
+    "app": 0.732,
+    "apm": 171,
+    "msPerPiece": 75.7,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 35,
+     "t": 27
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 111,
+   "role": "bc",
+   "winner": "A",
+   "frames": 871,
+   "wall": 15269,
+   "dev": 1,
+   "A": {
+    "pieces": 55,
+    "app": 1.2,
+    "apm": 272.8,
+    "msPerPiece": 130.6,
+    "topB2B": 8,
+    "big8": {
+     "n": 2,
+     "lines": 17,
+     "got": 10
+    },
+    "tank": {
+     "c": 7,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 55,
+    "app": 0.855,
+    "apm": 194.3,
+    "msPerPiece": 116.3,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 25,
+     "t": 34
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 111,
+   "role": "cb",
+   "winner": "B",
+   "frames": 871,
+   "wall": 15206,
+   "dev": 1,
+   "A": {
+    "pieces": 55,
+    "app": 0.855,
+    "apm": 194.3,
+    "msPerPiece": 118.1,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 25,
+     "t": 34
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 55,
+    "app": 1.2,
+    "apm": 272.8,
+    "msPerPiece": 125.2,
+    "topB2B": 8,
+    "big8": {
+     "n": 2,
+     "lines": 17,
+     "got": 10
+    },
+    "tank": {
+     "c": 7,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 112,
+   "role": "bc",
+   "winner": "A",
+   "frames": 844,
+   "wall": 15907,
+   "dev": 1,
+   "A": {
+    "pieces": 53,
+    "app": 0.906,
+    "apm": 204.7,
+    "msPerPiece": 141.8,
+    "topB2B": 7,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 1
+    },
+    "tank": {
+     "c": 6,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 53,
+    "app": 0.66,
+    "apm": 149.3,
+    "msPerPiece": 125.7,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 15,
+     "t": 27
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 112,
+   "role": "cb",
+   "winner": "B",
+   "frames": 844,
+   "wall": 11457,
+   "dev": 2,
+   "A": {
+    "pieces": 53,
+    "app": 0.66,
+    "apm": 149.3,
+    "msPerPiece": 87.4,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 15,
+     "t": 27
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 53,
+    "app": 0.906,
+    "apm": 204.7,
+    "msPerPiece": 102,
+    "topB2B": 7,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 1
+    },
+    "tank": {
+     "c": 6,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 113,
+   "role": "bc",
+   "winner": "A",
+   "frames": 842,
+   "wall": 12827,
+   "dev": 2,
+   "A": {
+    "pieces": 53,
+    "app": 0.585,
+    "apm": 132.5,
+    "msPerPiece": 117.3,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 12,
+     "t": 4
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 53,
+    "app": 0.377,
+    "apm": 85.5,
+    "msPerPiece": 96.9,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 4,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 113,
+   "role": "cb",
+   "winner": "B",
+   "frames": 842,
+   "wall": 16073,
+   "dev": 1,
+   "A": {
+    "pieces": 53,
+    "app": 0.377,
+    "apm": 85.5,
+    "msPerPiece": 127.5,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 4,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 53,
+    "app": 0.585,
+    "apm": 132.5,
+    "msPerPiece": 143,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 12,
+     "t": 4
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 114,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1441,
+   "wall": 26497,
+   "dev": 1,
+   "A": {
+    "pieces": 93,
+    "app": 1.075,
+    "apm": 249.8,
+    "msPerPiece": 161.3,
+    "topB2B": 13,
+    "big8": {
+     "n": 1,
+     "lines": 13,
+     "got": 8
+    },
+    "tank": {
+     "c": 33,
+     "t": 21
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 93,
+    "app": 0.946,
+    "apm": 219.8,
+    "msPerPiece": 102.5,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 5
+    },
+    "tank": {
+     "c": 34,
+     "t": 33
+    },
+    "miss": 1,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 114,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1441,
+   "wall": 21392,
+   "dev": 2,
+   "A": {
+    "pieces": 93,
+    "app": 0.946,
+    "apm": 219.8,
+    "msPerPiece": 75.8,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 5
+    },
+    "tank": {
+     "c": 34,
+     "t": 33
+    },
+    "miss": 1,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 93,
+    "app": 1.075,
+    "apm": 249.8,
+    "msPerPiece": 137.9,
+    "topB2B": 13,
+    "big8": {
+     "n": 1,
+     "lines": 13,
+     "got": 8
+    },
+    "tank": {
+     "c": 33,
+     "t": 21
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 115,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1324,
+   "wall": 21111,
+   "dev": 2,
+   "A": {
+    "pieces": 85,
+    "app": 0.882,
+    "apm": 203.9,
+    "msPerPiece": 150.6,
+    "topB2B": 8,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 5
+    },
+    "tank": {
+     "c": 21,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 85,
+    "app": 0.706,
+    "apm": 163.1,
+    "msPerPiece": 80.1,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 23,
+     "t": 31
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 115,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1324,
+   "wall": 24597,
+   "dev": 1,
+   "A": {
+    "pieces": 85,
+    "app": 0.706,
+    "apm": 163.1,
+    "msPerPiece": 108.2,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 23,
+     "t": 31
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 85,
+    "app": 0.882,
+    "apm": 203.9,
+    "msPerPiece": 162,
+    "topB2B": 8,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 5
+    },
+    "tank": {
+     "c": 21,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 116,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1731,
+   "wall": 27248,
+   "dev": 1,
+   "A": {
+    "pieces": 112,
+    "app": 0.929,
+    "apm": 216.3,
+    "msPerPiece": 113.4,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 33,
+     "t": 26
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 112,
+    "app": 0.866,
+    "apm": 201.7,
+    "msPerPiece": 113.2,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 38,
+     "t": 34
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 116,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1731,
+   "wall": 20649,
+   "dev": 2,
+   "A": {
+    "pieces": 112,
+    "app": 0.866,
+    "apm": 201.7,
+    "msPerPiece": 85.3,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 38,
+     "t": 34
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 112,
+    "app": 0.929,
+    "apm": 216.3,
+    "msPerPiece": 84.5,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 33,
+     "t": 26
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 117,
+   "role": "bc",
+   "winner": "A",
+   "frames": 934,
+   "wall": 9267,
+   "dev": 2,
+   "A": {
+    "pieces": 59,
+    "app": 1.254,
+    "apm": 285.2,
+    "msPerPiece": 64.4,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 8,
+     "t": 29
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 59,
+    "app": 0.949,
+    "apm": 215.8,
+    "msPerPiece": 65.3,
+    "topB2B": 4,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 19,
+     "t": 42
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 117,
+   "role": "cb",
+   "winner": "B",
+   "frames": 934,
+   "wall": 11966,
+   "dev": 1,
+   "A": {
+    "pieces": 59,
+    "app": 0.949,
+    "apm": 215.8,
+    "msPerPiece": 83.7,
+    "topB2B": 4,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 19,
+     "t": 42
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 59,
+    "app": 1.254,
+    "apm": 285.2,
+    "msPerPiece": 85.8,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 8,
+     "t": 29
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 118,
+   "role": "bc",
+   "winner": "A",
+   "frames": 602,
+   "wall": 7139,
+   "dev": 2,
+   "A": {
+    "pieces": 37,
+    "app": 0.946,
+    "apm": 209.3,
+    "msPerPiece": 81.4,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 4,
+     "t": 9
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 37,
+    "app": 0.622,
+    "apm": 137.5,
+    "msPerPiece": 71.3,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 10,
+     "t": 21
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 118,
+   "role": "cb",
+   "winner": "B",
+   "frames": 602,
+   "wall": 7072,
+   "dev": 2,
+   "A": {
+    "pieces": 37,
+    "app": 0.622,
+    "apm": 137.5,
+    "msPerPiece": 70.6,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 10,
+     "t": 21
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 37,
+    "app": 0.946,
+    "apm": 209.3,
+    "msPerPiece": 81.6,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 4,
+     "t": 9
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 119,
+   "role": "bc",
+   "winner": "draw",
+   "frames": 860,
+   "wall": 13603,
+   "dev": 1,
+   "A": {
+    "pieces": 54,
+    "app": 0.981,
+    "apm": 221.9,
+    "msPerPiece": 108.2,
+    "topB2B": 4,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 11,
+     "t": 31
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 54,
+    "app": 0.981,
+    "apm": 221.9,
+    "msPerPiece": 109.7,
+    "topB2B": 4,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 11,
+     "t": 31
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 119,
+   "role": "cb",
+   "winner": "draw",
+   "frames": 860,
+   "wall": 13592,
+   "dev": 1,
+   "A": {
+    "pieces": 54,
+    "app": 0.981,
+    "apm": 221.9,
+    "msPerPiece": 112.5,
+    "topB2B": 4,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 11,
+     "t": 31
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 54,
+    "app": 0.981,
+    "apm": 221.9,
+    "msPerPiece": 109.1,
+    "topB2B": 4,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 11,
+     "t": 31
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 120,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1309,
+   "wall": 25093,
+   "dev": 2,
+   "A": {
+    "pieces": 84,
+    "app": 0.917,
+    "apm": 211.8,
+    "msPerPiece": 96.7,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 22,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 84,
+    "app": 0.786,
+    "apm": 181.5,
+    "msPerPiece": 184,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 28,
+     "t": 27
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 120,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1309,
+   "wall": 25019,
+   "dev": 2,
+   "A": {
+    "pieces": 84,
+    "app": 0.786,
+    "apm": 181.5,
+    "msPerPiece": 184.5,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 28,
+     "t": 27
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 84,
+    "app": 0.917,
+    "apm": 211.8,
+    "msPerPiece": 95.5,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 22,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 121,
+   "role": "bc",
+   "winner": "A",
+   "frames": 3334,
+   "wall": 49735,
+   "dev": 1,
+   "A": {
+    "pieces": 219,
+    "app": 1.046,
+    "apm": 247.3,
+    "msPerPiece": 110.4,
+    "topB2B": 10,
+    "big8": {
+     "n": 2,
+     "lines": 21,
+     "got": 11
+    },
+    "tank": {
+     "c": 71,
+     "t": 51
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 219,
+    "app": 1,
+    "apm": 236.5,
+    "msPerPiece": 108.2,
+    "topB2B": 24,
+    "big8": {
+     "n": 2,
+     "lines": 29,
+     "got": 19
+    },
+    "tank": {
+     "c": 97,
+     "t": 61
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 121,
+   "role": "cb",
+   "winner": "B",
+   "frames": 3334,
+   "wall": 35928,
+   "dev": 2,
+   "A": {
+    "pieces": 219,
+    "app": 1,
+    "apm": 236.5,
+    "msPerPiece": 77.2,
+    "topB2B": 24,
+    "big8": {
+     "n": 2,
+     "lines": 29,
+     "got": 19
+    },
+    "tank": {
+     "c": 97,
+     "t": 61
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 219,
+    "app": 1.046,
+    "apm": 247.3,
+    "msPerPiece": 79,
+    "topB2B": 10,
+    "big8": {
+     "n": 2,
+     "lines": 21,
+     "got": 11
+    },
+    "tank": {
+     "c": 71,
+     "t": 51
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 122,
+   "role": "bc",
+   "winner": "B",
+   "frames": 546,
+   "wall": 7711,
+   "dev": 1,
+   "A": {
+    "pieces": 33,
+    "app": 0.545,
+    "apm": 118.7,
+    "msPerPiece": 89.6,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 7,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 33,
+    "app": 0.97,
+    "apm": 211,
+    "msPerPiece": 92.3,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 3,
+     "t": 8
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 122,
+   "role": "cb",
+   "winner": "A",
+   "frames": 546,
+   "wall": 5805,
+   "dev": 2,
+   "A": {
+    "pieces": 33,
+    "app": 0.97,
+    "apm": 211,
+    "msPerPiece": 63.2,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 3,
+     "t": 8
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 33,
+    "app": 0.545,
+    "apm": 118.7,
+    "msPerPiece": 67.3,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 7,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 123,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1850,
+   "wall": 31657,
+   "dev": 1,
+   "A": {
+    "pieces": 120,
+    "app": 0.883,
+    "apm": 206.3,
+    "msPerPiece": 127.1,
+    "topB2B": 10,
+    "big8": {
+     "n": 1,
+     "lines": 11,
+     "got": 9
+    },
+    "tank": {
+     "c": 29,
+     "t": 34
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 120,
+    "app": 0.925,
+    "apm": 216,
+    "msPerPiece": 120.4,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 48,
+     "t": 29
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 123,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1850,
+   "wall": 24510,
+   "dev": 2,
+   "A": {
+    "pieces": 120,
+    "app": 0.925,
+    "apm": 216,
+    "msPerPiece": 91.5,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 48,
+     "t": 29
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 120,
+    "app": 0.883,
+    "apm": 206.3,
+    "msPerPiece": 99.8,
+    "topB2B": 10,
+    "big8": {
+     "n": 1,
+     "lines": 11,
+     "got": 9
+    },
+    "tank": {
+     "c": 29,
+     "t": 34
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 124,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1160,
+   "wall": 17944,
+   "dev": 1,
+   "A": {
+    "pieces": 74,
+    "app": 0.797,
+    "apm": 183.1,
+    "msPerPiece": 110.5,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 12,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 74,
+    "app": 0.662,
+    "apm": 152.1,
+    "msPerPiece": 108,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 21,
+     "t": 26
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 124,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1160,
+   "wall": 19091,
+   "dev": 1,
+   "A": {
+    "pieces": 74,
+    "app": 0.662,
+    "apm": 152.1,
+    "msPerPiece": 112.8,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 21,
+     "t": 26
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 74,
+    "app": 0.797,
+    "apm": 183.1,
+    "msPerPiece": 118.3,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 12,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 125,
+   "role": "bc",
+   "winner": "A",
+   "frames": 978,
+   "wall": 12938,
+   "dev": 2,
+   "A": {
+    "pieces": 62,
+    "app": 1.065,
+    "apm": 242.9,
+    "msPerPiece": 95,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 19,
+     "t": 13
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 62,
+    "app": 0.871,
+    "apm": 198.8,
+    "msPerPiece": 88.6,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 22,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 125,
+   "role": "cb",
+   "winner": "B",
+   "frames": 978,
+   "wall": 12675,
+   "dev": 2,
+   "A": {
+    "pieces": 62,
+    "app": 0.871,
+    "apm": 198.8,
+    "msPerPiece": 86.1,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 22,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 62,
+    "app": 1.065,
+    "apm": 242.9,
+    "msPerPiece": 94.3,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 19,
+     "t": 13
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 126,
+   "role": "bc",
+   "winner": "B",
+   "frames": 2164,
+   "wall": 23265,
+   "dev": 2,
+   "A": {
+    "pieces": 141,
+    "app": 0.858,
+    "apm": 201.3,
+    "msPerPiece": 72.4,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 38,
+     "t": 38
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 141,
+    "app": 0.901,
+    "apm": 211.3,
+    "msPerPiece": 81,
+    "topB2B": 13,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 4
+    },
+    "tank": {
+     "c": 51,
+     "t": 32
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 126,
+   "role": "cb",
+   "winner": "A",
+   "frames": 2164,
+   "wall": 31206,
+   "dev": 1,
+   "A": {
+    "pieces": 141,
+    "app": 0.901,
+    "apm": 211.3,
+    "msPerPiece": 110.6,
+    "topB2B": 13,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 4
+    },
+    "tank": {
+     "c": 51,
+     "t": 32
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 141,
+    "app": 0.858,
+    "apm": 201.3,
+    "msPerPiece": 98.8,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 38,
+     "t": 38
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 127,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1430,
+   "wall": 20001,
+   "dev": 2,
+   "A": {
+    "pieces": 92,
+    "app": 0.837,
+    "apm": 193.8,
+    "msPerPiece": 95.2,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 29,
+     "t": 38
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 92,
+    "app": 0.978,
+    "apm": 226.6,
+    "msPerPiece": 105,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 23,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 127,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1430,
+   "wall": 24914,
+   "dev": 1,
+   "A": {
+    "pieces": 92,
+    "app": 0.978,
+    "apm": 226.6,
+    "msPerPiece": 131.5,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 23,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 92,
+    "app": 0.837,
+    "apm": 193.8,
+    "msPerPiece": 122.2,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 29,
+     "t": 38
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 128,
+   "role": "bc",
+   "winner": "A",
+   "frames": 2764,
+   "wall": 29468,
+   "dev": 2,
+   "A": {
+    "pieces": 181,
+    "app": 0.884,
+    "apm": 208.4,
+    "msPerPiece": 85.2,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 42,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 181,
+    "app": 0.751,
+    "apm": 177.1,
+    "msPerPiece": 67.4,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 69,
+     "t": 49
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 128,
+   "role": "cb",
+   "winner": "B",
+   "frames": 2764,
+   "wall": 29470,
+   "dev": 2,
+   "A": {
+    "pieces": 181,
+    "app": 0.751,
+    "apm": 177.1,
+    "msPerPiece": 67.1,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 69,
+     "t": 49
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 181,
+    "app": 0.884,
+    "apm": 208.4,
+    "msPerPiece": 85,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 42,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 129,
+   "role": "bc",
+   "winner": "B",
+   "frames": 2017,
+   "wall": 29731,
+   "dev": 1,
+   "A": {
+    "pieces": 131,
+    "app": 0.954,
+    "apm": 223.1,
+    "msPerPiece": 106.1,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 61,
+     "t": 44
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 131,
+    "app": 1.061,
+    "apm": 248.1,
+    "msPerPiece": 108.6,
+    "topB2B": 10,
+    "big8": {
+     "n": 1,
+     "lines": 11,
+     "got": 8
+    },
+    "tank": {
+     "c": 31,
+     "t": 33
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 129,
+   "role": "cb",
+   "winner": "A",
+   "frames": 2017,
+   "wall": 29093,
+   "dev": 1,
+   "A": {
+    "pieces": 131,
+    "app": 1.061,
+    "apm": 248.1,
+    "msPerPiece": 105.2,
+    "topB2B": 10,
+    "big8": {
+     "n": 1,
+     "lines": 11,
+     "got": 8
+    },
+    "tank": {
+     "c": 31,
+     "t": 33
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 131,
+    "app": 0.954,
+    "apm": 223.1,
+    "msPerPiece": 103,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 61,
+     "t": 44
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 130,
+   "role": "bc",
+   "winner": "B",
+   "frames": 996,
+   "wall": 11022,
+   "dev": 2,
+   "A": {
+    "pieces": 63,
+    "app": 0.905,
+    "apm": 206,
+    "msPerPiece": 73.2,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 16,
+     "t": 31
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 63,
+    "app": 1.095,
+    "apm": 249.4,
+    "msPerPiece": 78.2,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 22,
+     "t": 19
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 130,
+   "role": "cb",
+   "winner": "A",
+   "frames": 996,
+   "wall": 10891,
+   "dev": 2,
+   "A": {
+    "pieces": 63,
+    "app": 1.095,
+    "apm": 249.4,
+    "msPerPiece": 76.2,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 22,
+     "t": 19
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 63,
+    "app": 0.905,
+    "apm": 206,
+    "msPerPiece": 73.9,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 16,
+     "t": 31
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 131,
+   "role": "bc",
+   "winner": "A",
+   "frames": 889,
+   "wall": 12188,
+   "dev": 1,
+   "A": {
+    "pieces": 56,
+    "app": 1.054,
+    "apm": 238.9,
+    "msPerPiece": 103.2,
+    "topB2B": 8,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 13,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 56,
+    "app": 0.821,
+    "apm": 186.3,
+    "msPerPiece": 84,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 18,
+     "t": 28
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 131,
+   "role": "cb",
+   "winner": "B",
+   "frames": 889,
+   "wall": 12544,
+   "dev": 1,
+   "A": {
+    "pieces": 56,
+    "app": 0.821,
+    "apm": 186.3,
+    "msPerPiece": 90.5,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 18,
+     "t": 28
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 56,
+    "app": 1.054,
+    "apm": 238.9,
+    "msPerPiece": 103.9,
+    "topB2B": 8,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 13,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 132,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1399,
+   "wall": 15506,
+   "dev": 2,
+   "A": {
+    "pieces": 90,
+    "app": 0.789,
+    "apm": 182.7,
+    "msPerPiece": 72.9,
+    "topB2B": 9,
+    "big8": {
+     "n": 1,
+     "lines": 11,
+     "got": 0
+    },
+    "tank": {
+     "c": 23,
+     "t": 23
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 90,
+    "app": 0.889,
+    "apm": 205.9,
+    "msPerPiece": 81.7,
+    "topB2B": 11,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 34,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 132,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1399,
+   "wall": 15536,
+   "dev": 2,
+   "A": {
+    "pieces": 90,
+    "app": 0.889,
+    "apm": 205.9,
+    "msPerPiece": 80.2,
+    "topB2B": 11,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 34,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 90,
+    "app": 0.789,
+    "apm": 182.7,
+    "msPerPiece": 75.5,
+    "topB2B": 9,
+    "big8": {
+     "n": 1,
+     "lines": 11,
+     "got": 0
+    },
+    "tank": {
+     "c": 23,
+     "t": 23
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 133,
+   "role": "bc",
+   "winner": "draw",
+   "frames": 603,
+   "wall": 5062,
+   "dev": 2,
+   "A": {
+    "pieces": 37,
+    "app": 0.595,
+    "apm": 131.3,
+    "msPerPiece": 44.1,
+    "topB2B": 3,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 1,
+     "t": 20
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 37,
+    "app": 0.595,
+    "apm": 131.3,
+    "msPerPiece": 50.5,
+    "topB2B": 3,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 1,
+     "t": 20
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 133,
+   "role": "cb",
+   "winner": "draw",
+   "frames": 603,
+   "wall": 5028,
+   "dev": 2,
+   "A": {
+    "pieces": 37,
+    "app": 0.595,
+    "apm": 131.3,
+    "msPerPiece": 45.3,
+    "topB2B": 3,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 1,
+     "t": 20
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 37,
+    "app": 0.595,
+    "apm": 131.3,
+    "msPerPiece": 48.9,
+    "topB2B": 3,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 1,
+     "t": 20
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 134,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1398,
+   "wall": 17081,
+   "dev": 2,
+   "A": {
+    "pieces": 90,
+    "app": 0.867,
+    "apm": 200.9,
+    "msPerPiece": 81,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 26,
+     "t": 33
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 90,
+    "app": 0.944,
+    "apm": 218.9,
+    "msPerPiece": 91.1,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 26,
+     "t": 26
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 134,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1398,
+   "wall": 22715,
+   "dev": 1,
+   "A": {
+    "pieces": 90,
+    "app": 0.944,
+    "apm": 218.9,
+    "msPerPiece": 120.4,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 26,
+     "t": 26
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 90,
+    "app": 0.867,
+    "apm": 200.9,
+    "msPerPiece": 114.4,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 26,
+     "t": 33
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 135,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1742,
+   "wall": 28636,
+   "dev": 1,
+   "A": {
+    "pieces": 113,
+    "app": 0.841,
+    "apm": 196.3,
+    "msPerPiece": 115.4,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 30,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 113,
+    "app": 0.991,
+    "apm": 231.5,
+    "msPerPiece": 121.4,
+    "topB2B": 23,
+    "big8": {
+     "n": 1,
+     "lines": 17,
+     "got": 8
+    },
+    "tank": {
+     "c": 51,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 135,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1742,
+   "wall": 28184,
+   "dev": 1,
+   "A": {
+    "pieces": 113,
+    "app": 0.991,
+    "apm": 231.5,
+    "msPerPiece": 119.5,
+    "topB2B": 23,
+    "big8": {
+     "n": 1,
+     "lines": 17,
+     "got": 8
+    },
+    "tank": {
+     "c": 51,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 113,
+    "app": 0.841,
+    "apm": 196.3,
+    "msPerPiece": 114.3,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 30,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 136,
+   "role": "bc",
+   "winner": "A",
+   "frames": 2496,
+   "wall": 30036,
+   "dev": 2,
+   "A": {
+    "pieces": 163,
+    "app": 1.19,
+    "apm": 279.8,
+    "msPerPiece": 84.9,
+    "topB2B": 13,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 76,
+     "t": 38
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 163,
+    "app": 1.049,
+    "apm": 246.6,
+    "msPerPiece": 89.3,
+    "topB2B": 12,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 57,
+     "t": 61
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 136,
+   "role": "cb",
+   "winner": "B",
+   "frames": 2496,
+   "wall": 29691,
+   "dev": 2,
+   "A": {
+    "pieces": 163,
+    "app": 1.049,
+    "apm": 246.6,
+    "msPerPiece": 87.2,
+    "topB2B": 12,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 57,
+     "t": 61
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 163,
+    "app": 1.19,
+    "apm": 279.8,
+    "msPerPiece": 84.6,
+    "topB2B": 13,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 76,
+     "t": 38
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 137,
+   "role": "bc",
+   "winner": "A",
+   "frames": 664,
+   "wall": 9663,
+   "dev": 1,
+   "A": {
+    "pieces": 41,
+    "app": 1.098,
+    "apm": 244,
+    "msPerPiece": 105.5,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 8,
+     "t": 19
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 41,
+    "app": 0.902,
+    "apm": 200.6,
+    "msPerPiece": 93.5,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 10,
+     "t": 27
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 137,
+   "role": "cb",
+   "winner": "B",
+   "frames": 664,
+   "wall": 8135,
+   "dev": 2,
+   "A": {
+    "pieces": 41,
+    "app": 0.902,
+    "apm": 200.6,
+    "msPerPiece": 74.5,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 10,
+     "t": 27
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 41,
+    "app": 1.098,
+    "apm": 244,
+    "msPerPiece": 87.7,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 8,
+     "t": 19
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 138,
+   "role": "bc",
+   "winner": "A",
+   "frames": 647,
+   "wall": 5781,
+   "dev": 2,
+   "A": {
+    "pieces": 40,
+    "app": 0.875,
+    "apm": 194.7,
+    "msPerPiece": 61.2,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 2,
+     "t": 10
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 40,
+    "app": 0.575,
+    "apm": 128,
+    "msPerPiece": 45.1,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 11,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 138,
+   "role": "cb",
+   "winner": "B",
+   "frames": 647,
+   "wall": 5752,
+   "dev": 2,
+   "A": {
+    "pieces": 40,
+    "app": 0.575,
+    "apm": 128,
+    "msPerPiece": 45.3,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 11,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 40,
+    "app": 0.875,
+    "apm": 194.7,
+    "msPerPiece": 61.4,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 2,
+     "t": 10
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 139,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1114,
+   "wall": 14176,
+   "dev": 1,
+   "A": {
+    "pieces": 71,
+    "app": 1.085,
+    "apm": 248.8,
+    "msPerPiece": 90.3,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 20,
+     "t": 26
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 71,
+    "app": 0.887,
+    "apm": 203.6,
+    "msPerPiece": 85.5,
+    "topB2B": 3,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 17,
+     "t": 39
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 139,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1114,
+   "wall": 14091,
+   "dev": 1,
+   "A": {
+    "pieces": 71,
+    "app": 0.887,
+    "apm": 203.6,
+    "msPerPiece": 84.2,
+    "topB2B": 3,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 17,
+     "t": 39
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 71,
+    "app": 1.085,
+    "apm": 248.8,
+    "msPerPiece": 91.7,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 20,
+     "t": 26
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 140,
+   "role": "bc",
+   "winner": "B",
+   "frames": 947,
+   "wall": 8958,
+   "dev": 2,
+   "A": {
+    "pieces": 60,
+    "app": 0.783,
+    "apm": 178.7,
+    "msPerPiece": 46.7,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 17,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 2
+   },
+   "B": {
+    "pieces": 60,
+    "app": 0.95,
+    "apm": 216.7,
+    "msPerPiece": 76.9,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 16,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 140,
+   "role": "cb",
+   "winner": "A",
+   "frames": 947,
+   "wall": 8918,
+   "dev": 2,
+   "A": {
+    "pieces": 60,
+    "app": 0.95,
+    "apm": 216.7,
+    "msPerPiece": 75.1,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 16,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 60,
+    "app": 0.783,
+    "apm": 178.7,
+    "msPerPiece": 48,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 17,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 2
+   }
+  },
+  {
+   "seed": 141,
+   "role": "bc",
+   "winner": "A",
+   "frames": 3469,
+   "wall": 51764,
+   "dev": 1,
+   "A": {
+    "pieces": 228,
+    "app": 1.018,
+    "apm": 240.8,
+    "msPerPiece": 107.4,
+    "topB2B": 7,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 87,
+     "t": 54
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 228,
+    "app": 0.987,
+    "apm": 233.5,
+    "msPerPiece": 111.2,
+    "topB2B": 12,
+    "big8": {
+     "n": 3,
+     "lines": 26,
+     "got": 16
+    },
+    "tank": {
+     "c": 84,
+     "t": 58
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 141,
+   "role": "cb",
+   "winner": "B",
+   "frames": 3469,
+   "wall": 52317,
+   "dev": 1,
+   "A": {
+    "pieces": 228,
+    "app": 0.987,
+    "apm": 233.5,
+    "msPerPiece": 112.3,
+    "topB2B": 12,
+    "big8": {
+     "n": 3,
+     "lines": 26,
+     "got": 16
+    },
+    "tank": {
+     "c": 84,
+     "t": 58
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 228,
+    "app": 1.018,
+    "apm": 240.8,
+    "msPerPiece": 108.8,
+    "topB2B": 7,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 87,
+     "t": 54
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 142,
+   "role": "bc",
+   "winner": "A",
+   "frames": 571,
+   "wall": 5568,
+   "dev": 2,
+   "A": {
+    "pieces": 35,
+    "app": 0.914,
+    "apm": 201.8,
+    "msPerPiece": 62,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 1,
+     "t": 11
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 35,
+    "app": 0.6,
+    "apm": 132.4,
+    "msPerPiece": 53.6,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 9,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 142,
+   "role": "cb",
+   "winner": "B",
+   "frames": 571,
+   "wall": 5516,
+   "dev": 2,
+   "A": {
+    "pieces": 35,
+    "app": 0.6,
+    "apm": 132.4,
+    "msPerPiece": 53.4,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 9,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 35,
+    "app": 0.914,
+    "apm": 201.8,
+    "msPerPiece": 62.8,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 1,
+     "t": 11
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 143,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1339,
+   "wall": 21179,
+   "dev": 1,
+   "A": {
+    "pieces": 86,
+    "app": 0.988,
+    "apm": 228.5,
+    "msPerPiece": 110.9,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 46,
+     "t": 28
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 86,
+    "app": 1.07,
+    "apm": 247.3,
+    "msPerPiece": 116.3,
+    "topB2B": 8,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 3
+    },
+    "tank": {
+     "c": 18,
+     "t": 21
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 143,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1339,
+   "wall": 18362,
+   "dev": 2,
+   "A": {
+    "pieces": 86,
+    "app": 1.07,
+    "apm": 247.3,
+    "msPerPiece": 101.5,
+    "topB2B": 8,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 3
+    },
+    "tank": {
+     "c": 18,
+     "t": 21
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 86,
+    "app": 0.988,
+    "apm": 228.5,
+    "msPerPiece": 93.7,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 46,
+     "t": 28
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 144,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1488,
+   "wall": 17616,
+   "dev": 2,
+   "A": {
+    "pieces": 96,
+    "app": 1,
+    "apm": 232.3,
+    "msPerPiece": 76.7,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 8
+    },
+    "tank": {
+     "c": 47,
+     "t": 46
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 96,
+    "app": 1.167,
+    "apm": 271,
+    "msPerPiece": 90.2,
+    "topB2B": 12,
+    "big8": {
+     "n": 1,
+     "lines": 12,
+     "got": 8
+    },
+    "tank": {
+     "c": 19,
+     "t": 30
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 144,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1488,
+   "wall": 22801,
+   "dev": 1,
+   "A": {
+    "pieces": 96,
+    "app": 1.167,
+    "apm": 271,
+    "msPerPiece": 113.9,
+    "topB2B": 12,
+    "big8": {
+     "n": 1,
+     "lines": 12,
+     "got": 8
+    },
+    "tank": {
+     "c": 19,
+     "t": 30
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 96,
+    "app": 1,
+    "apm": 232.3,
+    "msPerPiece": 105.5,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 8
+    },
+    "tank": {
+     "c": 47,
+     "t": 46
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 145,
+   "role": "bc",
+   "winner": "draw",
+   "frames": 481,
+   "wall": 4084,
+   "dev": 2,
+   "A": {
+    "pieces": 29,
+    "app": 0.586,
+    "apm": 127.2,
+    "msPerPiece": 45.7,
+    "topB2B": 3,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 17
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 29,
+    "app": 0.586,
+    "apm": 127.2,
+    "msPerPiece": 44.2,
+    "topB2B": 3,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 17
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 145,
+   "role": "cb",
+   "winner": "draw",
+   "frames": 481,
+   "wall": 4003,
+   "dev": 2,
+   "A": {
+    "pieces": 29,
+    "app": 0.586,
+    "apm": 127.2,
+    "msPerPiece": 43.3,
+    "topB2B": 3,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 17
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 29,
+    "app": 0.586,
+    "apm": 127.2,
+    "msPerPiece": 43.9,
+    "topB2B": 3,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 17
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 146,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1758,
+   "wall": 28725,
+   "dev": 2,
+   "A": {
+    "pieces": 114,
+    "app": 0.737,
+    "apm": 172,
+    "msPerPiece": 131.8,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 33,
+     "t": 48
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 114,
+    "app": 0.912,
+    "apm": 213,
+    "msPerPiece": 106.2,
+    "topB2B": 7,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 23,
+     "t": 28
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 146,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1758,
+   "wall": 28784,
+   "dev": 2,
+   "A": {
+    "pieces": 114,
+    "app": 0.912,
+    "apm": 213,
+    "msPerPiece": 104.2,
+    "topB2B": 7,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 23,
+     "t": 28
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 114,
+    "app": 0.737,
+    "apm": 172,
+    "msPerPiece": 133.6,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 33,
+     "t": 48
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 147,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1071,
+   "wall": 12575,
+   "dev": 2,
+   "A": {
+    "pieces": 68,
+    "app": 0.824,
+    "apm": 188.2,
+    "msPerPiece": 81.1,
+    "topB2B": 6,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 32,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 68,
+    "app": 0.838,
+    "apm": 191.6,
+    "msPerPiece": 80.5,
+    "topB2B": 11,
+    "big8": {
+     "n": 1,
+     "lines": 12,
+     "got": 9
+    },
+    "tank": {
+     "c": 4,
+     "t": 21
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 147,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1071,
+   "wall": 12506,
+   "dev": 2,
+   "A": {
+    "pieces": 68,
+    "app": 0.838,
+    "apm": 191.6,
+    "msPerPiece": 78.6,
+    "topB2B": 11,
+    "big8": {
+     "n": 1,
+     "lines": 12,
+     "got": 9
+    },
+    "tank": {
+     "c": 4,
+     "t": 21
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 68,
+    "app": 0.824,
+    "apm": 188.2,
+    "msPerPiece": 83.3,
+    "topB2B": 6,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 32,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 148,
+   "role": "bc",
+   "winner": "draw",
+   "frames": 528,
+   "wall": 5484,
+   "dev": 1,
+   "A": {
+    "pieces": 32,
+    "app": 0.563,
+    "apm": 122.7,
+    "msPerPiece": 60.7,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 18
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 32,
+    "app": 0.563,
+    "apm": 122.7,
+    "msPerPiece": 61.2,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 18
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 148,
+   "role": "cb",
+   "winner": "draw",
+   "frames": 528,
+   "wall": 5544,
+   "dev": 1,
+   "A": {
+    "pieces": 32,
+    "app": 0.563,
+    "apm": 122.7,
+    "msPerPiece": 61.6,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 18
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 32,
+    "app": 0.563,
+    "apm": 122.7,
+    "msPerPiece": 63.1,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 18
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 149,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1369,
+   "wall": 15644,
+   "dev": 2,
+   "A": {
+    "pieces": 88,
+    "app": 0.83,
+    "apm": 192,
+    "msPerPiece": 79,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 27,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 88,
+    "app": 0.784,
+    "apm": 181.4,
+    "msPerPiece": 81.8,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 26,
+     "t": 20
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 149,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1369,
+   "wall": 20843,
+   "dev": 1,
+   "A": {
+    "pieces": 88,
+    "app": 0.784,
+    "apm": 181.4,
+    "msPerPiece": 108.5,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 26,
+     "t": 20
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 88,
+    "app": 0.83,
+    "apm": 192,
+    "msPerPiece": 109.7,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 27,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 150,
+   "role": "bc",
+   "winner": "B",
+   "frames": 2042,
+   "wall": 22061,
+   "dev": 2,
+   "A": {
+    "pieces": 133,
+    "app": 0.947,
+    "apm": 222.1,
+    "msPerPiece": 72.7,
+    "topB2B": 11,
+    "big8": {
+     "n": 1,
+     "lines": 11,
+     "got": 0
+    },
+    "tank": {
+     "c": 47,
+     "t": 38
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 133,
+    "app": 1.053,
+    "apm": 246.8,
+    "msPerPiece": 81.1,
+    "topB2B": 22,
+    "big8": {
+     "n": 1,
+     "lines": 12,
+     "got": 12
+    },
+    "tank": {
+     "c": 55,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 150,
+   "role": "cb",
+   "winner": "A",
+   "frames": 2042,
+   "wall": 31338,
+   "dev": 1,
+   "A": {
+    "pieces": 133,
+    "app": 1.053,
+    "apm": 246.8,
+    "msPerPiece": 115.8,
+    "topB2B": 22,
+    "big8": {
+     "n": 1,
+     "lines": 12,
+     "got": 12
+    },
+    "tank": {
+     "c": 55,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 133,
+    "app": 0.947,
+    "apm": 222.1,
+    "msPerPiece": 107,
+    "topB2B": 11,
+    "big8": {
+     "n": 1,
+     "lines": 11,
+     "got": 0
+    },
+    "tank": {
+     "c": 47,
+     "t": 38
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 151,
+   "role": "bc",
+   "winner": "A",
+   "frames": 3171,
+   "wall": 36792,
+   "dev": 2,
+   "A": {
+    "pieces": 208,
+    "app": 0.976,
+    "apm": 230.5,
+    "msPerPiece": 82.7,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 66,
+     "t": 57
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 208,
+    "app": 0.938,
+    "apm": 221.4,
+    "msPerPiece": 85.1,
+    "topB2B": 11,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 10
+    },
+    "tank": {
+     "c": 73,
+     "t": 62
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 151,
+   "role": "cb",
+   "winner": "B",
+   "frames": 3171,
+   "wall": 36373,
+   "dev": 2,
+   "A": {
+    "pieces": 208,
+    "app": 0.938,
+    "apm": 221.4,
+    "msPerPiece": 83.1,
+    "topB2B": 11,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 10
+    },
+    "tank": {
+     "c": 73,
+     "t": 62
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 208,
+    "app": 0.976,
+    "apm": 230.5,
+    "msPerPiece": 83.1,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 66,
+     "t": 57
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 152,
+   "role": "bc",
+   "winner": "A",
+   "frames": 2656,
+   "wall": 40251,
+   "dev": 1,
+   "A": {
+    "pieces": 174,
+    "app": 0.96,
+    "apm": 226.4,
+    "msPerPiece": 115.5,
+    "topB2B": 6,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 9
+    },
+    "tank": {
+     "c": 65,
+     "t": 43
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 174,
+    "app": 0.937,
+    "apm": 220.9,
+    "msPerPiece": 104.5,
+    "topB2B": 14,
+    "big8": {
+     "n": 1,
+     "lines": 13,
+     "got": 12
+    },
+    "tank": {
+     "c": 55,
+     "t": 47
+    },
+    "miss": 0,
+    "noMove": 2
+   }
+  },
+  {
+   "seed": 152,
+   "role": "cb",
+   "winner": "B",
+   "frames": 2656,
+   "wall": 28365,
+   "dev": 2,
+   "A": {
+    "pieces": 174,
+    "app": 0.937,
+    "apm": 220.9,
+    "msPerPiece": 74.5,
+    "topB2B": 14,
+    "big8": {
+     "n": 1,
+     "lines": 13,
+     "got": 12
+    },
+    "tank": {
+     "c": 55,
+     "t": 47
+    },
+    "miss": 0,
+    "noMove": 2
+   },
+   "B": {
+    "pieces": 174,
+    "app": 0.96,
+    "apm": 226.4,
+    "msPerPiece": 79.2,
+    "topB2B": 6,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 9
+    },
+    "tank": {
+     "c": 65,
+     "t": 43
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 153,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1593,
+   "wall": 25296,
+   "dev": 1,
+   "A": {
+    "pieces": 103,
+    "app": 1.184,
+    "apm": 275.7,
+    "msPerPiece": 117.5,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 38,
+     "t": 32
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 103,
+    "app": 1.039,
+    "apm": 241.8,
+    "msPerPiece": 109.2,
+    "topB2B": 11,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 7
+    },
+    "tank": {
+     "c": 37,
+     "t": 46
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 153,
+   "role": "cb",
+   "winner": "B",
+   "frames": 737,
+   "wall": 11726,
+   "dev": 1,
+   "A": {
+    "pieces": 46,
+    "app": 0.87,
+    "apm": 195.4,
+    "msPerPiece": 99.4,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 16,
+     "t": 30
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 46,
+    "app": 1.239,
+    "apm": 278.4,
+    "msPerPiece": 115.1,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 11,
+     "t": 13
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 154,
+   "role": "bc",
+   "winner": "A",
+   "frames": 2394,
+   "wall": 44236,
+   "dev": 1,
+   "A": {
+    "pieces": 156,
+    "app": 1.013,
+    "apm": 237.6,
+    "msPerPiece": 138.7,
+    "topB2B": 10,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 11
+    },
+    "tank": {
+     "c": 48,
+     "t": 46
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 156,
+    "app": 0.962,
+    "apm": 225.6,
+    "msPerPiece": 133.8,
+    "topB2B": 10,
+    "big8": {
+     "n": 2,
+     "lines": 19,
+     "got": 10
+    },
+    "tank": {
+     "c": 55,
+     "t": 55
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 154,
+   "role": "cb",
+   "winner": "B",
+   "frames": 2394,
+   "wall": 38108,
+   "dev": 2,
+   "A": {
+    "pieces": 156,
+    "app": 0.962,
+    "apm": 225.6,
+    "msPerPiece": 113.3,
+    "topB2B": 10,
+    "big8": {
+     "n": 2,
+     "lines": 19,
+     "got": 10
+    },
+    "tank": {
+     "c": 55,
+     "t": 55
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 156,
+    "app": 1.013,
+    "apm": 237.6,
+    "msPerPiece": 120.4,
+    "topB2B": 10,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 11
+    },
+    "tank": {
+     "c": 48,
+     "t": 46
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 155,
+   "role": "bc",
+   "winner": "A",
+   "frames": 706,
+   "wall": 10720,
+   "dev": 1,
+   "A": {
+    "pieces": 44,
+    "app": 0.955,
+    "apm": 214.2,
+    "msPerPiece": 106.7,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 6,
+     "t": 19
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 44,
+    "app": 0.818,
+    "apm": 183.6,
+    "msPerPiece": 99.5,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 11,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 155,
+   "role": "cb",
+   "winner": "B",
+   "frames": 706,
+   "wall": 10596,
+   "dev": 1,
+   "A": {
+    "pieces": 44,
+    "app": 0.818,
+    "apm": 183.6,
+    "msPerPiece": 98.4,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 11,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 44,
+    "app": 0.955,
+    "apm": 214.2,
+    "msPerPiece": 105.2,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 6,
+     "t": 19
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 156,
+   "role": "bc",
+   "winner": "B",
+   "frames": 873,
+   "wall": 13613,
+   "dev": 1,
+   "A": {
+    "pieces": 55,
+    "app": 0.782,
+    "apm": 177.3,
+    "msPerPiece": 103.9,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 14,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 55,
+    "app": 0.909,
+    "apm": 206.2,
+    "msPerPiece": 111.5,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 11,
+     "t": 18
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 156,
+   "role": "cb",
+   "winner": "A",
+   "frames": 873,
+   "wall": 10800,
+   "dev": 2,
+   "A": {
+    "pieces": 55,
+    "app": 0.909,
+    "apm": 206.2,
+    "msPerPiece": 84.6,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 11,
+     "t": 18
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 55,
+    "app": 0.782,
+    "apm": 177.3,
+    "msPerPiece": 85.4,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 14,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 157,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1568,
+   "wall": 16858,
+   "dev": 2,
+   "A": {
+    "pieces": 101,
+    "app": 1.129,
+    "apm": 261.7,
+    "msPerPiece": 74.7,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 34,
+     "t": 29
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 101,
+    "app": 0.97,
+    "apm": 225,
+    "msPerPiece": 76.3,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 35,
+     "t": 39
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 157,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1568,
+   "wall": 16955,
+   "dev": 2,
+   "A": {
+    "pieces": 101,
+    "app": 0.97,
+    "apm": 225,
+    "msPerPiece": 76.6,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 35,
+     "t": 39
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 101,
+    "app": 1.129,
+    "apm": 261.7,
+    "msPerPiece": 74.9,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 34,
+     "t": 29
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 158,
+   "role": "bc",
+   "winner": "B",
+   "frames": 2104,
+   "wall": 25856,
+   "dev": 2,
+   "A": {
+    "pieces": 137,
+    "app": 0.942,
+    "apm": 220.7,
+    "msPerPiece": 80.4,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 73,
+     "t": 49
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 137,
+    "app": 1.095,
+    "apm": 256.7,
+    "msPerPiece": 96.5,
+    "topB2B": 8,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 0
+    },
+    "tank": {
+     "c": 27,
+     "t": 29
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 158,
+   "role": "cb",
+   "winner": "A",
+   "frames": 2104,
+   "wall": 34545,
+   "dev": 1,
+   "A": {
+    "pieces": 137,
+    "app": 1.095,
+    "apm": 256.7,
+    "msPerPiece": 128.2,
+    "topB2B": 8,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 0
+    },
+    "tank": {
+     "c": 27,
+     "t": 29
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 137,
+    "app": 0.942,
+    "apm": 220.7,
+    "msPerPiece": 112.1,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 73,
+     "t": 49
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 159,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1791,
+   "wall": 27332,
+   "dev": 1,
+   "A": {
+    "pieces": 116,
+    "app": 1.034,
+    "apm": 241.2,
+    "msPerPiece": 113.3,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 32,
+     "t": 17
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 116,
+    "app": 0.81,
+    "apm": 188.9,
+    "msPerPiece": 106.7,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 45,
+     "t": 43
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 159,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1791,
+   "wall": 27615,
+   "dev": 1,
+   "A": {
+    "pieces": 116,
+    "app": 0.81,
+    "apm": 188.9,
+    "msPerPiece": 106.3,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 45,
+     "t": 43
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 116,
+    "app": 1.034,
+    "apm": 241.2,
+    "msPerPiece": 115.6,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 32,
+     "t": 17
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 160,
+   "role": "bc",
+   "winner": "A",
+   "frames": 756,
+   "wall": 12725,
+   "dev": 2,
+   "A": {
+    "pieces": 47,
+    "app": 0.809,
+    "apm": 181,
+    "msPerPiece": 146.7,
+    "topB2B": 6,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 3
+    },
+    "tank": {
+     "c": 3,
+     "t": 5
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 47,
+    "app": 0.553,
+    "apm": 123.8,
+    "msPerPiece": 92.4,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 19,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 160,
+   "role": "cb",
+   "winner": "B",
+   "frames": 756,
+   "wall": 12699,
+   "dev": 2,
+   "A": {
+    "pieces": 47,
+    "app": 0.553,
+    "apm": 123.8,
+    "msPerPiece": 90.1,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 19,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 47,
+    "app": 0.809,
+    "apm": 181,
+    "msPerPiece": 148.7,
+    "topB2B": 6,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 3
+    },
+    "tank": {
+     "c": 3,
+     "t": 5
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 161,
+   "role": "bc",
+   "winner": "B",
+   "frames": 843,
+   "wall": 10440,
+   "dev": 2,
+   "A": {
+    "pieces": 53,
+    "app": 0.434,
+    "apm": 98.2,
+    "msPerPiece": 72.1,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 12,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 53,
+    "app": 0.755,
+    "apm": 170.8,
+    "msPerPiece": 97.6,
+    "topB2B": 12,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 6,
+     "t": 5
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 161,
+   "role": "cb",
+   "winner": "A",
+   "frames": 843,
+   "wall": 10312,
+   "dev": 2,
+   "A": {
+    "pieces": 53,
+    "app": 0.755,
+    "apm": 170.8,
+    "msPerPiece": 95.2,
+    "topB2B": 12,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 6,
+     "t": 5
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 53,
+    "app": 0.434,
+    "apm": 98.2,
+    "msPerPiece": 71,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 12,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 162,
+   "role": "bc",
+   "winner": "A",
+   "frames": 2165,
+   "wall": 23362,
+   "dev": 2,
+   "A": {
+    "pieces": 141,
+    "app": 1.078,
+    "apm": 252.7,
+    "msPerPiece": 76.1,
+    "topB2B": 7,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 3
+    },
+    "tank": {
+     "c": 55,
+     "t": 50
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 141,
+    "app": 1.064,
+    "apm": 249.4,
+    "msPerPiece": 77.3,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 45,
+     "t": 52
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 162,
+   "role": "cb",
+   "winner": "B",
+   "frames": 2165,
+   "wall": 31591,
+   "dev": 1,
+   "A": {
+    "pieces": 141,
+    "app": 1.064,
+    "apm": 249.4,
+    "msPerPiece": 107.9,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 45,
+     "t": 52
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 141,
+    "app": 1.078,
+    "apm": 252.7,
+    "msPerPiece": 103.4,
+    "topB2B": 7,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 3
+    },
+    "tank": {
+     "c": 55,
+     "t": 50
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 163,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1232,
+   "wall": 14908,
+   "dev": 2,
+   "A": {
+    "pieces": 79,
+    "app": 0.709,
+    "apm": 163.6,
+    "msPerPiece": 81.6,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 26,
+     "t": 32
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 79,
+    "app": 0.937,
+    "apm": 216.2,
+    "msPerPiece": 88.3,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 16,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 163,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1232,
+   "wall": 15155,
+   "dev": 2,
+   "A": {
+    "pieces": 79,
+    "app": 0.937,
+    "apm": 216.2,
+    "msPerPiece": 88.5,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 16,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 79,
+    "app": 0.709,
+    "apm": 163.6,
+    "msPerPiece": 82.8,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 26,
+     "t": 32
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 164,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1231,
+   "wall": 20650,
+   "dev": 1,
+   "A": {
+    "pieces": 79,
+    "app": 0.987,
+    "apm": 228.1,
+    "msPerPiece": 116,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 31,
+     "t": 41
+    },
+    "miss": 0,
+    "noMove": 2
+   },
+   "B": {
+    "pieces": 79,
+    "app": 1.127,
+    "apm": 260.3,
+    "msPerPiece": 123.2,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 17,
+     "t": 30
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 164,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1231,
+   "wall": 15020,
+   "dev": 2,
+   "A": {
+    "pieces": 79,
+    "app": 1.127,
+    "apm": 260.3,
+    "msPerPiece": 89.2,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 17,
+     "t": 30
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 79,
+    "app": 0.987,
+    "apm": 228.1,
+    "msPerPiece": 81.5,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 31,
+     "t": 41
+    },
+    "miss": 0,
+    "noMove": 2
+   }
+  },
+  {
+   "seed": 165,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1087,
+   "wall": 17810,
+   "dev": 1,
+   "A": {
+    "pieces": 69,
+    "app": 0.884,
+    "apm": 202,
+    "msPerPiece": 112.3,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 27,
+     "t": 35
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 69,
+    "app": 1.116,
+    "apm": 255,
+    "msPerPiece": 121,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 15,
+     "t": 19
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 165,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1087,
+   "wall": 18223,
+   "dev": 1,
+   "A": {
+    "pieces": 69,
+    "app": 1.116,
+    "apm": 255,
+    "msPerPiece": 125.1,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 15,
+     "t": 19
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 69,
+    "app": 0.884,
+    "apm": 202,
+    "msPerPiece": 114.1,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 27,
+     "t": 35
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 166,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1325,
+   "wall": 15084,
+   "dev": 2,
+   "A": {
+    "pieces": 85,
+    "app": 0.918,
+    "apm": 211.9,
+    "msPerPiece": 76.6,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 41,
+     "t": 38
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 85,
+    "app": 1.094,
+    "apm": 252.7,
+    "msPerPiece": 82.4,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 0
+    },
+    "tank": {
+     "c": 14,
+     "t": 23
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 166,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1325,
+   "wall": 15140,
+   "dev": 2,
+   "A": {
+    "pieces": 85,
+    "app": 1.094,
+    "apm": 252.7,
+    "msPerPiece": 82.8,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 0
+    },
+    "tank": {
+     "c": 14,
+     "t": 23
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 85,
+    "app": 0.918,
+    "apm": 211.9,
+    "msPerPiece": 77.8,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 41,
+     "t": 38
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 167,
+   "role": "bc",
+   "winner": "A",
+   "frames": 2207,
+   "wall": 33745,
+   "dev": 1,
+   "A": {
+    "pieces": 144,
+    "app": 1.083,
+    "apm": 254.5,
+    "msPerPiece": 116.3,
+    "topB2B": 8,
+    "big8": {
+     "n": 2,
+     "lines": 17,
+     "got": 8
+    },
+    "tank": {
+     "c": 38,
+     "t": 35
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 144,
+    "app": 0.972,
+    "apm": 228.4,
+    "msPerPiece": 106.3,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 67,
+     "t": 51
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 167,
+   "role": "cb",
+   "winner": "B",
+   "frames": 2207,
+   "wall": 26473,
+   "dev": 2,
+   "A": {
+    "pieces": 144,
+    "app": 0.972,
+    "apm": 228.4,
+    "msPerPiece": 81,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 67,
+     "t": 51
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 144,
+    "app": 1.083,
+    "apm": 254.5,
+    "msPerPiece": 91.6,
+    "topB2B": 8,
+    "big8": {
+     "n": 2,
+     "lines": 17,
+     "got": 8
+    },
+    "tank": {
+     "c": 38,
+     "t": 35
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 168,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1097,
+   "wall": 13164,
+   "dev": 2,
+   "A": {
+    "pieces": 70,
+    "app": 0.929,
+    "apm": 213.3,
+    "msPerPiece": 80.5,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 18,
+     "t": 34
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 70,
+    "app": 1.114,
+    "apm": 256,
+    "msPerPiece": 86.5,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 26,
+     "t": 21
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 168,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1097,
+   "wall": 13270,
+   "dev": 2,
+   "A": {
+    "pieces": 70,
+    "app": 1.114,
+    "apm": 256,
+    "msPerPiece": 90,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 26,
+     "t": 21
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 70,
+    "app": 0.929,
+    "apm": 213.3,
+    "msPerPiece": 78.7,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 18,
+     "t": 34
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 169,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1598,
+   "wall": 28096,
+   "dev": 1,
+   "A": {
+    "pieces": 103,
+    "app": 0.942,
+    "apm": 218.5,
+    "msPerPiece": 162.1,
+    "topB2B": 9,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 2
+    },
+    "tank": {
+     "c": 26,
+     "t": 18
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 103,
+    "app": 0.864,
+    "apm": 200.5,
+    "msPerPiece": 95.9,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 45,
+     "t": 26
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 169,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1598,
+   "wall": 24226,
+   "dev": 2,
+   "A": {
+    "pieces": 103,
+    "app": 0.864,
+    "apm": 200.5,
+    "msPerPiece": 72.6,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 45,
+     "t": 26
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 103,
+    "app": 0.942,
+    "apm": 218.5,
+    "msPerPiece": 147.5,
+    "topB2B": 9,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 2
+    },
+    "tank": {
+     "c": 26,
+     "t": 18
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 170,
+   "role": "bc",
+   "winner": "A",
+   "frames": 2821,
+   "wall": 48041,
+   "dev": 1,
+   "A": {
+    "pieces": 185,
+    "app": 1.119,
+    "apm": 264.2,
+    "msPerPiece": 134.7,
+    "topB2B": 9,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 9
+    },
+    "tank": {
+     "c": 64,
+     "t": 40
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 185,
+    "app": 0.978,
+    "apm": 231,
+    "msPerPiece": 114.9,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 76,
+     "t": 67
+    },
+    "miss": 1,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 170,
+   "role": "cb",
+   "winner": "B",
+   "frames": 2821,
+   "wall": 34353,
+   "dev": 2,
+   "A": {
+    "pieces": 185,
+    "app": 0.978,
+    "apm": 231,
+    "msPerPiece": 78.1,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 76,
+     "t": 67
+    },
+    "miss": 1,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 185,
+    "app": 1.119,
+    "apm": 264.2,
+    "msPerPiece": 98.7,
+    "topB2B": 9,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 9
+    },
+    "tank": {
+     "c": 64,
+     "t": 40
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 171,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1293,
+   "wall": 12070,
+   "dev": 2,
+   "A": {
+    "pieces": 83,
+    "app": 0.53,
+    "apm": 122.5,
+    "msPerPiece": 68.9,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 16,
+     "t": 12
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 83,
+    "app": 0.494,
+    "apm": 114.2,
+    "msPerPiece": 57.4,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 13,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 171,
+   "role": "cb",
+   "winner": "B",
+   "frames": 922,
+   "wall": 11109,
+   "dev": 1,
+   "A": {
+    "pieces": 58,
+    "app": 0.672,
+    "apm": 152.3,
+    "msPerPiece": 72.2,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 12,
+     "t": 21
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 58,
+    "app": 0.897,
+    "apm": 203,
+    "msPerPiece": 89.7,
+    "topB2B": 6,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 8
+    },
+    "tank": {
+     "c": 15,
+     "t": 12
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 172,
+   "role": "bc",
+   "winner": "A",
+   "frames": 740,
+   "wall": 9367,
+   "dev": 1,
+   "A": {
+    "pieces": 46,
+    "app": 1,
+    "apm": 223.8,
+    "msPerPiece": 93.8,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 8,
+     "t": 12
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 46,
+    "app": 0.674,
+    "apm": 150.8,
+    "msPerPiece": 75.5,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 11,
+     "t": 27
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 172,
+   "role": "cb",
+   "winner": "B",
+   "frames": 740,
+   "wall": 7764,
+   "dev": 2,
+   "A": {
+    "pieces": 46,
+    "app": 0.674,
+    "apm": 150.8,
+    "msPerPiece": 56.6,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 11,
+     "t": 27
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 46,
+    "app": 1,
+    "apm": 223.8,
+    "msPerPiece": 80.6,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 8,
+     "t": 12
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 173,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1819,
+   "wall": 23815,
+   "dev": 2,
+   "A": {
+    "pieces": 118,
+    "app": 0.729,
+    "apm": 170.2,
+    "msPerPiece": 88.8,
+    "topB2B": 11,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 39,
+     "t": 33
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 118,
+    "app": 0.873,
+    "apm": 203.8,
+    "msPerPiece": 99.2,
+    "topB2B": 15,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 31,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 173,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1819,
+   "wall": 23827,
+   "dev": 2,
+   "A": {
+    "pieces": 118,
+    "app": 0.873,
+    "apm": 203.8,
+    "msPerPiece": 99.7,
+    "topB2B": 15,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 31,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 118,
+    "app": 0.729,
+    "apm": 170.2,
+    "msPerPiece": 88.7,
+    "topB2B": 11,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 39,
+     "t": 33
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 174,
+   "role": "bc",
+   "winner": "A",
+   "frames": 874,
+   "wall": 13728,
+   "dev": 1,
+   "A": {
+    "pieces": 55,
+    "app": 0.909,
+    "apm": 205.9,
+    "msPerPiece": 117.7,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 0
+    },
+    "tank": {
+     "c": 17,
+     "t": 7
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 55,
+    "app": 0.745,
+    "apm": 168.9,
+    "msPerPiece": 103.8,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 17,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 174,
+   "role": "cb",
+   "winner": "B",
+   "frames": 874,
+   "wall": 9861,
+   "dev": 2,
+   "A": {
+    "pieces": 55,
+    "app": 0.745,
+    "apm": 168.9,
+    "msPerPiece": 72.6,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 17,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 55,
+    "app": 0.909,
+    "apm": 205.9,
+    "msPerPiece": 80.2,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 0
+    },
+    "tank": {
+     "c": 17,
+     "t": 7
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 175,
+   "role": "bc",
+   "winner": "draw",
+   "frames": 468,
+   "wall": 6219,
+   "dev": 1,
+   "A": {
+    "pieces": 28,
+    "app": 0.536,
+    "apm": 115.4,
+    "msPerPiece": 76.5,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 28,
+    "app": 0.536,
+    "apm": 115.4,
+    "msPerPiece": 77.3,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 175,
+   "role": "cb",
+   "winner": "draw",
+   "frames": 468,
+   "wall": 6424,
+   "dev": 1,
+   "A": {
+    "pieces": 28,
+    "app": 0.536,
+    "apm": 115.4,
+    "msPerPiece": 83.8,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 28,
+    "app": 0.536,
+    "apm": 115.4,
+    "msPerPiece": 83.7,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 176,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1397,
+   "wall": 24328,
+   "dev": 1,
+   "A": {
+    "pieces": 90,
+    "app": 0.833,
+    "apm": 193.3,
+    "msPerPiece": 121.5,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 27,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 90,
+    "app": 0.933,
+    "apm": 216.5,
+    "msPerPiece": 128.4,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 33,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 176,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1397,
+   "wall": 17143,
+   "dev": 2,
+   "A": {
+    "pieces": 90,
+    "app": 0.933,
+    "apm": 216.5,
+    "msPerPiece": 88.4,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 33,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 90,
+    "app": 0.833,
+    "apm": 193.3,
+    "msPerPiece": 85.4,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 27,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 177,
+   "role": "bc",
+   "winner": "A",
+   "frames": 754,
+   "wall": 9707,
+   "dev": 1,
+   "A": {
+    "pieces": 47,
+    "app": 1,
+    "apm": 224.4,
+    "msPerPiece": 85.5,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 17,
+     "t": 9
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 47,
+    "app": 0.702,
+    "apm": 157.6,
+    "msPerPiece": 85.9,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 7,
+     "t": 23
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 177,
+   "role": "cb",
+   "winner": "B",
+   "frames": 754,
+   "wall": 10173,
+   "dev": 1,
+   "A": {
+    "pieces": 47,
+    "app": 0.702,
+    "apm": 157.6,
+    "msPerPiece": 88.5,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 7,
+     "t": 23
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 47,
+    "app": 1,
+    "apm": 224.4,
+    "msPerPiece": 90.1,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 17,
+     "t": 9
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 178,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1219,
+   "wall": 14910,
+   "dev": 2,
+   "A": {
+    "pieces": 78,
+    "app": 0.846,
+    "apm": 194.9,
+    "msPerPiece": 85.3,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 22,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 78,
+    "app": 0.731,
+    "apm": 168.3,
+    "msPerPiece": 87.2,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 20,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 178,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1219,
+   "wall": 14850,
+   "dev": 2,
+   "A": {
+    "pieces": 78,
+    "app": 0.731,
+    "apm": 168.3,
+    "msPerPiece": 88,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 20,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 78,
+    "app": 0.846,
+    "apm": 194.9,
+    "msPerPiece": 83.6,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 22,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 179,
+   "role": "bc",
+   "winner": "B",
+   "frames": 2301,
+   "wall": 25413,
+   "dev": 2,
+   "A": {
+    "pieces": 150,
+    "app": 1.053,
+    "apm": 247.2,
+    "msPerPiece": 82,
+    "topB2B": 8,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 7
+    },
+    "tank": {
+     "c": 50,
+     "t": 41
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 150,
+    "app": 1.053,
+    "apm": 247.2,
+    "msPerPiece": 76.3,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 10,
+     "got": 8
+    },
+    "tank": {
+     "c": 65,
+     "t": 43
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 179,
+   "role": "cb",
+   "winner": "A",
+   "frames": 2301,
+   "wall": 35863,
+   "dev": 1,
+   "A": {
+    "pieces": 150,
+    "app": 1.053,
+    "apm": 247.2,
+    "msPerPiece": 110.8,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 10,
+     "got": 8
+    },
+    "tank": {
+     "c": 65,
+     "t": 43
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 150,
+    "app": 1.053,
+    "apm": 247.2,
+    "msPerPiece": 116,
+    "topB2B": 8,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 7
+    },
+    "tank": {
+     "c": 50,
+     "t": 41
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 180,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1323,
+   "wall": 19214,
+   "dev": 2,
+   "A": {
+    "pieces": 85,
+    "app": 1.012,
+    "apm": 234,
+    "msPerPiece": 90.1,
+    "topB2B": 12,
+    "big8": {
+     "n": 1,
+     "lines": 13,
+     "got": 8
+    },
+    "tank": {
+     "c": 40,
+     "t": 34
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 85,
+    "app": 1.141,
+    "apm": 263.9,
+    "msPerPiece": 118.2,
+    "topB2B": 11,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 23,
+     "t": 23
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 180,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1323,
+   "wall": 25229,
+   "dev": 1,
+   "A": {
+    "pieces": 85,
+    "app": 1.141,
+    "apm": 263.9,
+    "msPerPiece": 150.3,
+    "topB2B": 11,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 23,
+     "t": 23
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 85,
+    "app": 1.012,
+    "apm": 234,
+    "msPerPiece": 126.2,
+    "topB2B": 12,
+    "big8": {
+     "n": 1,
+     "lines": 13,
+     "got": 8
+    },
+    "tank": {
+     "c": 40,
+     "t": 34
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 181,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1116,
+   "wall": 13222,
+   "dev": 2,
+   "A": {
+    "pieces": 71,
+    "app": 1.141,
+    "apm": 261.3,
+    "msPerPiece": 84.3,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 22,
+     "t": 32
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 71,
+    "app": 1.042,
+    "apm": 238.7,
+    "msPerPiece": 81.2,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 20,
+     "t": 39
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 181,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1116,
+   "wall": 18383,
+   "dev": 1,
+   "A": {
+    "pieces": 71,
+    "app": 1.042,
+    "apm": 238.7,
+    "msPerPiece": 112.3,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 20,
+     "t": 39
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 71,
+    "app": 1.141,
+    "apm": 261.3,
+    "msPerPiece": 120.8,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 22,
+     "t": 32
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 182,
+   "role": "bc",
+   "winner": "draw",
+   "frames": 606,
+   "wall": 5235,
+   "dev": 2,
+   "A": {
+    "pieces": 37,
+    "app": 0.838,
+    "apm": 184.2,
+    "msPerPiece": 49.7,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 3,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 37,
+    "app": 0.838,
+    "apm": 184.2,
+    "msPerPiece": 52,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 3,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 182,
+   "role": "cb",
+   "winner": "draw",
+   "frames": 606,
+   "wall": 6792,
+   "dev": 1,
+   "A": {
+    "pieces": 37,
+    "app": 0.838,
+    "apm": 184.2,
+    "msPerPiece": 70.5,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 3,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 37,
+    "app": 0.838,
+    "apm": 184.2,
+    "msPerPiece": 68,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 3,
+     "t": 25
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 183,
+   "role": "bc",
+   "winner": "draw",
+   "frames": 737,
+   "wall": 8005,
+   "dev": 1,
+   "A": {
+    "pieces": 46,
+    "app": 0.63,
+    "apm": 141.7,
+    "msPerPiece": 69.5,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 6,
+     "t": 17
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 46,
+    "app": 0.63,
+    "apm": 141.7,
+    "msPerPiece": 70.6,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 6,
+     "t": 17
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 183,
+   "role": "cb",
+   "winner": "draw",
+   "frames": 737,
+   "wall": 6160,
+   "dev": 2,
+   "A": {
+    "pieces": 46,
+    "app": 0.63,
+    "apm": 141.7,
+    "msPerPiece": 50.8,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 6,
+     "t": 17
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 46,
+    "app": 0.63,
+    "apm": 141.7,
+    "msPerPiece": 50.6,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 6,
+     "t": 17
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 184,
+   "role": "bc",
+   "winner": "B",
+   "frames": 812,
+   "wall": 8289,
+   "dev": 2,
+   "A": {
+    "pieces": 51,
+    "app": 0.471,
+    "apm": 106.4,
+    "msPerPiece": 56.1,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 9,
+     "t": 18
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 51,
+    "app": 0.627,
+    "apm": 141.9,
+    "msPerPiece": 73.9,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 5,
+     "t": 10
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 184,
+   "role": "cb",
+   "winner": "A",
+   "frames": 812,
+   "wall": 8302,
+   "dev": 2,
+   "A": {
+    "pieces": 51,
+    "app": 0.627,
+    "apm": 141.9,
+    "msPerPiece": 75.7,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 5,
+     "t": 10
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 51,
+    "app": 0.471,
+    "apm": 106.4,
+    "msPerPiece": 58.4,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 9,
+     "t": 18
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 185,
+   "role": "bc",
+   "winner": "A",
+   "frames": 844,
+   "wall": 7874,
+   "dev": 2,
+   "A": {
+    "pieces": 53,
+    "app": 0.925,
+    "apm": 209,
+    "msPerPiece": 57.2,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 17,
+     "t": 20
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 53,
+    "app": 0.962,
+    "apm": 217.5,
+    "msPerPiece": 61.3,
+    "topB2B": 4,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 8,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 185,
+   "role": "cb",
+   "winner": "B",
+   "frames": 844,
+   "wall": 7899,
+   "dev": 2,
+   "A": {
+    "pieces": 53,
+    "app": 0.962,
+    "apm": 217.5,
+    "msPerPiece": 54.9,
+    "topB2B": 4,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 8,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 53,
+    "app": 0.925,
+    "apm": 209,
+    "msPerPiece": 63.3,
+    "topB2B": 5,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 17,
+     "t": 20
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 186,
+   "role": "bc",
+   "winner": "A",
+   "frames": 2733,
+   "wall": 43380,
+   "dev": 1,
+   "A": {
+    "pieces": 179,
+    "app": 1.061,
+    "apm": 250.3,
+    "msPerPiece": 121.2,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 64,
+     "t": 29
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 179,
+    "app": 0.95,
+    "apm": 223.9,
+    "msPerPiece": 109.9,
+    "topB2B": 11,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 1
+    },
+    "tank": {
+     "c": 77,
+     "t": 49
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 186,
+   "role": "cb",
+   "winner": "B",
+   "frames": 2733,
+   "wall": 42994,
+   "dev": 1,
+   "A": {
+    "pieces": 179,
+    "app": 0.95,
+    "apm": 223.9,
+    "msPerPiece": 110.1,
+    "topB2B": 11,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 1
+    },
+    "tank": {
+     "c": 77,
+     "t": 49
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 179,
+    "app": 1.061,
+    "apm": 250.3,
+    "msPerPiece": 119.4,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 64,
+     "t": 29
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 187,
+   "role": "bc",
+   "winner": "A",
+   "frames": 1747,
+   "wall": 18667,
+   "dev": 2,
+   "A": {
+    "pieces": 113,
+    "app": 1.053,
+    "apm": 245.2,
+    "msPerPiece": 79.9,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 39,
+     "t": 35
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 113,
+    "app": 0.929,
+    "apm": 216.4,
+    "msPerPiece": 71.7,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 31,
+     "t": 49
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 187,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1747,
+   "wall": 24175,
+   "dev": 1,
+   "A": {
+    "pieces": 113,
+    "app": 0.929,
+    "apm": 216.4,
+    "msPerPiece": 95.3,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 31,
+     "t": 49
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 113,
+    "app": 1.053,
+    "apm": 245.2,
+    "msPerPiece": 99.4,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 39,
+     "t": 35
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 188,
+   "role": "bc",
+   "winner": "draw",
+   "frames": 604,
+   "wall": 6966,
+   "dev": 2,
+   "A": {
+    "pieces": 37,
+    "app": 0.703,
+    "apm": 155,
+    "msPerPiece": 69.6,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 2,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 37,
+    "app": 0.703,
+    "apm": 155,
+    "msPerPiece": 74.3,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 2,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 188,
+   "role": "cb",
+   "winner": "draw",
+   "frames": 604,
+   "wall": 6962,
+   "dev": 2,
+   "A": {
+    "pieces": 37,
+    "app": 0.703,
+    "apm": 155,
+    "msPerPiece": 71.2,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 2,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 37,
+    "app": 0.703,
+    "apm": 155,
+    "msPerPiece": 73.7,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 2,
+     "t": 22
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 189,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1670,
+   "wall": 25338,
+   "dev": 1,
+   "A": {
+    "pieces": 108,
+    "app": 0.713,
+    "apm": 166,
+    "msPerPiece": 104.1,
+    "topB2B": 14,
+    "big8": {
+     "n": 1,
+     "lines": 12,
+     "got": 0
+    },
+    "tank": {
+     "c": 38,
+     "t": 26
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 108,
+    "app": 0.889,
+    "apm": 206.9,
+    "msPerPiece": 115.9,
+    "topB2B": 16,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 32,
+     "t": 7
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 189,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1670,
+   "wall": 20257,
+   "dev": 2,
+   "A": {
+    "pieces": 108,
+    "app": 0.889,
+    "apm": 206.9,
+    "msPerPiece": 91.7,
+    "topB2B": 16,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 32,
+     "t": 7
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 108,
+    "app": 0.713,
+    "apm": 166,
+    "msPerPiece": 79.8,
+    "topB2B": 14,
+    "big8": {
+     "n": 1,
+     "lines": 12,
+     "got": 0
+    },
+    "tank": {
+     "c": 38,
+     "t": 26
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 190,
+   "role": "bc",
+   "winner": "A",
+   "frames": 558,
+   "wall": 6539,
+   "dev": 2,
+   "A": {
+    "pieces": 34,
+    "app": 0.824,
+    "apm": 180.6,
+    "msPerPiece": 75,
+    "topB2B": 3,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 1,
+     "t": 13
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 34,
+    "app": 0.618,
+    "apm": 135.5,
+    "msPerPiece": 73.4,
+    "topB2B": 1,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 7,
+     "t": 20
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 190,
+   "role": "cb",
+   "winner": "B",
+   "frames": 558,
+   "wall": 6528,
+   "dev": 2,
+   "A": {
+    "pieces": 34,
+    "app": 0.618,
+    "apm": 135.5,
+    "msPerPiece": 72.1,
+    "topB2B": 1,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 7,
+     "t": 20
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 34,
+    "app": 0.824,
+    "apm": 180.6,
+    "msPerPiece": 75.9,
+    "topB2B": 3,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 1,
+     "t": 13
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 191,
+   "role": "bc",
+   "winner": "A",
+   "frames": 844,
+   "wall": 10054,
+   "dev": 2,
+   "A": {
+    "pieces": 53,
+    "app": 0.943,
+    "apm": 213.3,
+    "msPerPiece": 80.6,
+    "topB2B": 6,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 7
+    },
+    "tank": {
+     "c": 9,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 53,
+    "app": 0.698,
+    "apm": 157.8,
+    "msPerPiece": 81,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 12,
+     "t": 28
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 191,
+   "role": "cb",
+   "winner": "B",
+   "frames": 844,
+   "wall": 10031,
+   "dev": 2,
+   "A": {
+    "pieces": 53,
+    "app": 0.698,
+    "apm": 157.8,
+    "msPerPiece": 79.2,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 12,
+     "t": 28
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 53,
+    "app": 0.943,
+    "apm": 213.3,
+    "msPerPiece": 82.2,
+    "topB2B": 6,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 7
+    },
+    "tank": {
+     "c": 9,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 192,
+   "role": "bc",
+   "winner": "draw",
+   "frames": 513,
+   "wall": 6054,
+   "dev": 1,
+   "A": {
+    "pieces": 31,
+    "app": 0.516,
+    "apm": 112.3,
+    "msPerPiece": 69,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 31,
+    "app": 0.516,
+    "apm": 112.3,
+    "msPerPiece": 67.9,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 192,
+   "role": "cb",
+   "winner": "draw",
+   "frames": 513,
+   "wall": 5190,
+   "dev": 2,
+   "A": {
+    "pieces": 31,
+    "app": 0.516,
+    "apm": 112.3,
+    "msPerPiece": 56,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 31,
+    "app": 0.516,
+    "apm": 112.3,
+    "msPerPiece": 65.5,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 193,
+   "role": "bc",
+   "winner": "B",
+   "frames": 2976,
+   "wall": 32552,
+   "dev": 2,
+   "A": {
+    "pieces": 195,
+    "app": 1.092,
+    "apm": 257.7,
+    "msPerPiece": 75.1,
+    "topB2B": 7,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 83,
+     "t": 75
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 195,
+    "app": 1.195,
+    "apm": 281.9,
+    "msPerPiece": 83.2,
+    "topB2B": 11,
+    "big8": {
+     "n": 1,
+     "lines": 8,
+     "got": 8
+    },
+    "tank": {
+     "c": 75,
+     "t": 55
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 193,
+   "role": "cb",
+   "winner": "B",
+   "frames": 2567,
+   "wall": 26523,
+   "dev": 2,
+   "A": {
+    "pieces": 168,
+    "app": 1.155,
+    "apm": 272.1,
+    "msPerPiece": 74.5,
+    "topB2B": 11,
+    "big8": {
+     "n": 1,
+     "lines": 9,
+     "got": 4
+    },
+    "tank": {
+     "c": 71,
+     "t": 67
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 168,
+    "app": 1.238,
+    "apm": 291.7,
+    "msPerPiece": 73.8,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 70,
+     "t": 53
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 194,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1011,
+   "wall": 11448,
+   "dev": 2,
+   "A": {
+    "pieces": 64,
+    "app": 0.734,
+    "apm": 167.4,
+    "msPerPiece": 75.5,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 15,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 64,
+    "app": 0.906,
+    "apm": 206.5,
+    "msPerPiece": 77.5,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 18,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 194,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1011,
+   "wall": 11382,
+   "dev": 2,
+   "A": {
+    "pieces": 64,
+    "app": 0.906,
+    "apm": 206.5,
+    "msPerPiece": 75.9,
+    "topB2B": 8,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 18,
+     "t": 14
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 64,
+    "app": 0.734,
+    "apm": 167.4,
+    "msPerPiece": 75.4,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 15,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 195,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1206,
+   "wall": 19014,
+   "dev": 1,
+   "A": {
+    "pieces": 77,
+    "app": 0.87,
+    "apm": 200,
+    "msPerPiece": 106.7,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 15,
+     "t": 30
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 77,
+    "app": 1.052,
+    "apm": 241.8,
+    "msPerPiece": 117,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 36,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 195,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1206,
+   "wall": 18466,
+   "dev": 1,
+   "A": {
+    "pieces": 77,
+    "app": 1.052,
+    "apm": 241.8,
+    "msPerPiece": 114.9,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 36,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 77,
+    "app": 0.87,
+    "apm": 200,
+    "msPerPiece": 104.1,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 15,
+     "t": 30
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 196,
+   "role": "bc",
+   "winner": "B",
+   "frames": 1533,
+   "wall": 18054,
+   "dev": 2,
+   "A": {
+    "pieces": 99,
+    "app": 0.889,
+    "apm": 206.7,
+    "msPerPiece": 76.2,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 38,
+     "t": 38
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 99,
+    "app": 1.04,
+    "apm": 241.9,
+    "msPerPiece": 90.5,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 27,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 196,
+   "role": "cb",
+   "winner": "A",
+   "frames": 1533,
+   "wall": 18039,
+   "dev": 2,
+   "A": {
+    "pieces": 99,
+    "app": 1.04,
+    "apm": 241.9,
+    "msPerPiece": 91.1,
+    "topB2B": 9,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 27,
+     "t": 24
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 99,
+    "app": 0.889,
+    "apm": 206.7,
+    "msPerPiece": 75.4,
+    "topB2B": 10,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 38,
+     "t": 38
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 197,
+   "role": "bc",
+   "winner": "A",
+   "frames": 2104,
+   "wall": 34848,
+   "dev": 1,
+   "A": {
+    "pieces": 137,
+    "app": 0.854,
+    "apm": 200.2,
+    "msPerPiece": 128.9,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 29,
+     "t": 15
+    },
+    "miss": 0,
+    "noMove": 1
+   },
+   "B": {
+    "pieces": 137,
+    "app": 0.65,
+    "apm": 152.3,
+    "msPerPiece": 111.3,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 45,
+     "t": 43
+    },
+    "miss": 0,
+    "noMove": 1
+   }
+  },
+  {
+   "seed": 197,
+   "role": "cb",
+   "winner": "B",
+   "frames": 2087,
+   "wall": 35495,
+   "dev": 1,
+   "A": {
+    "pieces": 136,
+    "app": 0.618,
+    "apm": 144.9,
+    "msPerPiece": 112.8,
+    "topB2B": 4,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 51,
+     "t": 42
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 136,
+    "app": 0.86,
+    "apm": 201.8,
+    "msPerPiece": 135.7,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 23,
+     "t": 10
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 198,
+   "role": "bc",
+   "winner": "B",
+   "frames": 528,
+   "wall": 9656,
+   "dev": 1,
+   "A": {
+    "pieces": 32,
+    "app": 0.25,
+    "apm": 54.5,
+    "msPerPiece": 142.2,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 4,
+     "t": 20
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 32,
+    "app": 0.75,
+    "apm": 163.6,
+    "msPerPiece": 108.5,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 4
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 198,
+   "role": "cb",
+   "winner": "A",
+   "frames": 528,
+   "wall": 10067,
+   "dev": 1,
+   "A": {
+    "pieces": 32,
+    "app": 0.75,
+    "apm": 163.6,
+    "msPerPiece": 113.7,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 0,
+     "t": 4
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 32,
+    "app": 0.25,
+    "apm": 54.5,
+    "msPerPiece": 149.5,
+    "topB2B": 2,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 4,
+     "t": 20
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 199,
+   "role": "bc",
+   "winner": "A",
+   "frames": 981,
+   "wall": 10732,
+   "dev": 2,
+   "A": {
+    "pieces": 62,
+    "app": 1.161,
+    "apm": 264.2,
+    "msPerPiece": 77.6,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 21,
+     "t": 10
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 62,
+    "app": 0.855,
+    "apm": 194.5,
+    "msPerPiece": 70.1,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 22,
+     "t": 29
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 199,
+   "role": "cb",
+   "winner": "B",
+   "frames": 1547,
+   "wall": 17424,
+   "dev": 2,
+   "A": {
+    "pieces": 100,
+    "app": 0.88,
+    "apm": 204.8,
+    "msPerPiece": 68.6,
+    "topB2B": 5,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 27,
+     "t": 30
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 100,
+    "app": 1.02,
+    "apm": 237.4,
+    "msPerPiece": 90.5,
+    "topB2B": 6,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 45,
+     "t": 16
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 200,
+   "role": "bc",
+   "winner": "A",
+   "frames": 3648,
+   "wall": 43946,
+   "dev": 2,
+   "A": {
+    "pieces": 240,
+    "app": 1.108,
+    "apm": 262.5,
+    "msPerPiece": 100.7,
+    "topB2B": 9,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 10
+    },
+    "tank": {
+     "c": 65,
+     "t": 44
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 240,
+    "app": 0.954,
+    "apm": 226,
+    "msPerPiece": 74.8,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 120,
+     "t": 81
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  },
+  {
+   "seed": 200,
+   "role": "cb",
+   "winner": "B",
+   "frames": 3648,
+   "wall": 43911,
+   "dev": 2,
+   "A": {
+    "pieces": 240,
+    "app": 0.954,
+    "apm": 226,
+    "msPerPiece": 75,
+    "topB2B": 7,
+    "big8": {
+     "n": 0,
+     "lines": 0,
+     "got": 0
+    },
+    "tank": {
+     "c": 120,
+     "t": 81
+    },
+    "miss": 0,
+    "noMove": 0
+   },
+   "B": {
+    "pieces": 240,
+    "app": 1.108,
+    "apm": 262.5,
+    "msPerPiece": 100.2,
+    "topB2B": 9,
+    "big8": {
+     "n": 2,
+     "lines": 16,
+     "got": 10
+    },
+    "tank": {
+     "c": 65,
+     "t": 44
+    },
+    "miss": 0,
+    "noMove": 0
+   }
+  }
+ ],
+ "decided": 182,
+ "undecided": 18,
+ "candidateWins": 76,
+ "baselineWins": 106,
+ "candidateWinRate": 0.418,
+ "blocks": [
+  {
+   "firstSeed": 101,
+   "seeds": 100,
+   "games": 200,
+   "decided": 182,
+   "undecided": 18,
+   "candidateWins": 76,
+   "baselineWins": 106,
+   "candidateWinRate": 0.418
+  }
+ ],
+ "candidate": {
+  "big8": {
+   "n": 62,
+   "lines": 610,
+   "got": 382,
+   "reachedShare": 0.626
+  },
+  "msPerPiece": 90.7,
+  "app": 0.863
+ },
+ "baseline": {
+  "big8": {
+   "n": 82,
+   "lines": 731,
+   "got": 386,
+   "reachedShare": 0.528
+  },
+  "msPerPiece": 93.5,
+  "app": 0.893
+ }
+}
