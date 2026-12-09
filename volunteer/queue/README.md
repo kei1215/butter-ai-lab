@@ -44,7 +44,8 @@ No secrets, addresses or tokens live in this repository; everything is env vars.
 
 | variable | default | meaning |
 |---|---|---|
-| `VOLUNTEER_PORT` | 8787 | listen port |
+| `VOLUNTEER_PORT` | 8787 | **public** listen port (the one the tunnel connects to) |
+| `VOLUNTEER_ADMIN_PORT` | public port + 1 (8788) | **admin** listen port: job creation + detailed status. Bound to `127.0.0.1` only; never tunnel it |
 | `VOLUNTEER_DATA` | `./data` next to `server.mjs` | state directory (`state.json` + `results.jsonl`) |
 | `VOLUNTEER_FILES` | `./files` next to `server.mjs` | the ONLY directory job files are read from |
 | `VOLUNTEER_SPOTCHECK` | 0.1 | fraction of matches double-checked by a second device |
@@ -56,22 +57,35 @@ No secrets, addresses or tokens live in this repository; everything is env vars.
 | `VOLUNTEER_IP_DEVICE_PER_HOUR` | 10 | max device IDs issued per IP per hour |
 | `VOLUNTEER_IP_RESULTS_PER_HOUR` | 2000 | max result posts per IP per hour |
 | `VOLUNTEER_BUNDLE_URL` | `/bench/vs-browser.js` | where the page loads the server's own `vs-browser.js` |
-| `VOLUNTEER_TRUST_PROXY` | off | set to `1` ONLY behind a proxy/tunnel that **overwrites** `X-Forwarded-For` (see below) |
+| `VOLUNTEER_PROXY` | unset | how the client IP is determined: unset = socket address; `cloudflare` = `CF-Connecting-IP`; `xff` = last `X-Forwarded-For` entry (see below) |
 
-**About `VOLUNTEER_TRUST_PROXY`:** when the queue is exposed through a tunnel or
-reverse proxy, every TCP connection arrives from loopback, so the real client IP
-is only in `X-Forwarded-For`. With trust-proxy on, the server uses that header
-for the loopback check, the per-IP limits and the different-IP spot-check rule.
-Only enable it if the proxy is known to overwrite the header — otherwise any
-client could spoof its IP (including `127.0.0.1`) and defeat those rules. With
-it off (direct exposure), the socket address is used and the header is ignored.
+**Two ports, on purpose.** The server listens on a **public** port and a separate
+**admin** port. The tunnel connects to the public port only. Job creation and the
+detailed status exist **only on the admin port**, which is bound to `127.0.0.1`
+and is never tunnelled. This split exists because behind a tunnel (the owner's
+setup uses `cloudflared`) *every* connection arrives from `127.0.0.1` at the TCP
+level — so a rule like "job creation is allowed from loopback" would silently
+allow it from the whole internet. The public port therefore has no admin routes
+at all, and **no "source is loopback ⇒ admin" judgment is used anywhere**.
+
+**About `VOLUNTEER_PROXY`:** the client IP is used for the per-IP rate limits and
+the different-IP spot-check rule. Behind `cloudflared` the socket address is
+always loopback, so the real IP must come from a header — but the *first*
+`X-Forwarded-For` entry is client-controlled (Cloudflare appends the real IP; it
+never strips one the client supplied), so it is never used. With
+`VOLUNTEER_PROXY=cloudflare` the server uses `CF-Connecting-IP`, which
+Cloudflare always overwrites, so a client cannot name its own IP. With
+`VOLUNTEER_PROXY=xff` (a generic trusted proxy) it uses the **last**
+`X-Forwarded-For` entry — the one that proxy appended. Unset (direct exposure),
+the socket address is used and forwarding headers are ignored.
 
 ## Job model
 
-Jobs are created **only from the server machine itself**: `POST /api/jobs` is
-accepted solely from loopback (127.0.0.1 / ::1), and `--add-job` is the CLI path.
-Public clients get 403. (Approved jobs from GitHub Issues reach the queue through
-local tooling in a later PR — never directly from the internet.)
+Jobs are created **only on the admin port** (`POST /api/jobs` there) or via the
+`--add-job` CLI. The admin port is bound to `127.0.0.1` only and is never
+tunnelled; the public port does not have the route at all (404 for everyone,
+whatever headers they send). (Approved jobs from GitHub Issues reach the queue
+through local tooling in a later PR — never directly from the internet.)
 
 ```json
 { "commit": "390127a",
@@ -90,7 +104,9 @@ local tooling in a later PR — never directly from the internet.)
   letter is the side the *candidate* plays.
 - `bundleRef.butter` is the **only** code a job may choose, and only as a plain
   file name inside `VOLUNTEER_FILES`: absolute paths, `..` and path separators
-  are rejected, and the resolved path is verified to stay inside the directory.
+  are rejected, and the path is verified to stay inside the directory *after*
+  resolving symlinks (`fs.realpathSync`), so a symlink inside the directory
+  cannot point outside it either.
   There is **no URL fetching**. Any other `bundleRef` key (e.g. an attempt to set
   `baseline`, `room` or the browser `bundle`) is rejected with 400:
   `baseline.js` / `room.json` are the fixed files above, and `vs-browser.js` /
@@ -100,11 +116,11 @@ local tooling in a later PR — never directly from the internet.)
 
 | method & path | who | purpose |
 |---|---|---|
-| `GET /health` | public | liveness + job count |
+| `GET /health` | both ports | liveness + job count |
 | `POST /api/device` | public, rate-limited | obtain a server-issued device ID (random, persisted) |
-| `POST /api/jobs` | **loopback only** | create a job (above) |
-| `GET /api/jobs` | public | status of all jobs |
-| `GET /api/jobs/:id/status` | public | per-job status (below); device detail only for loopback |
+| `POST /api/jobs` | **admin port only** | create a job (above); the route does not exist on the public port |
+| `GET /api/jobs` | both ports | status of all jobs (detailed on the admin port, counts-only on public) |
+| `GET /api/jobs/:id/status` | both ports | per-job status (below); per-device detail only on the admin port |
 | `GET /api/jobs/:id/next?deviceId=X` | issued devices | lease the next match (204 = none available) |
 | `POST /api/jobs/:id/results` | issued devices, rate-limited | post a result: `{ deviceId, matchId, result, raw? }` |
 | `GET /api/jobs/:id/results` | public | all completed raw records (MATCH_RAW shape, plus `verified`) |
@@ -142,7 +158,7 @@ Status reports totals, per-variant progress, the spot-check rate so far
 (verified spot-checks / completed matches), the mismatch count, discarded-by-flag
 count, and the mirror status (`pending | pass | fail`). **Public status shows
 device counts only** (number of devices, total submitted/accepted); the
-per-device breakdown is returned only to loopback requests (or read from the
+per-device breakdown is returned only on the admin port (or read from the
 state file by local tooling).
 
 ## Trust rules

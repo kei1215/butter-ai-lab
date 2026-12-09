@@ -5,8 +5,16 @@
 // time, play it with bench/browser/runner.js + vs-browser.js, and post the result back.
 //
 // Security model (this server sits behind a PUBLIC page on the owner's Mac):
-//  - Jobs can only be created from loopback (127.0.0.1) or the --add-job CLI. The public
-//    HTTP surface is: device issuance, next-match, result posts, status, file downloads.
+//  - Two listeners. The PUBLIC port (the one the tunnel connects to) serves only:
+//    device issuance, next-match, result posts, counts-only status, file downloads
+//    and the browser bundle. Job creation and detailed status DO NOT EXIST on the
+//    public port — they live on a separate ADMIN port bound to 127.0.0.1 only and
+//    never tunnelled (the --add-job CLI is the other path). Behind a tunnel every
+//    connection appears to come from loopback, so no "source is loopback => admin"
+//    judgment is used anywhere.
+//  - The client IP used for rate limits and the different-IP spot-check rule comes
+//    from the socket, or — with VOLUNTEER_PROXY=cloudflare — from CF-Connecting-IP,
+//    which Cloudflare always overwrites, so clients cannot name their own IP.
 //  - A job may name ONLY its candidate butter.js, as a plain file name inside the single
 //    directory given by VOLUNTEER_FILES. No absolute paths, no "..", no URLs are read.
 //    baseline.js and room.json are the fixed repo-main versions from the same directory,
@@ -33,6 +41,9 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BENCH_BROWSER_DIR = path.resolve(HERE, "../../bench/browser");
 const CFG = {
   port: Number(process.env.VOLUNTEER_PORT || 8787),
+  // Admin port: job creation + detailed status. Bound to 127.0.0.1 ONLY and never
+  // tunnelled. Default: public port + 1.
+  adminPort: Number(process.env.VOLUNTEER_ADMIN_PORT || Number(process.env.VOLUNTEER_PORT || 8787) + 1),
   dataDir: path.resolve(process.env.VOLUNTEER_DATA || path.join(HERE, "data")),
   // The ONLY directory job-referenced files are read from (candidate butter.js by plain
   // file name; baseline.js and room.json under those fixed names).
@@ -49,12 +60,14 @@ const CFG = {
   ipDevicePerHour: Number(process.env.VOLUNTEER_IP_DEVICE_PER_HOUR || 10),
   ipResultsPerHour: Number(process.env.VOLUNTEER_IP_RESULTS_PER_HOUR || 2000),
   bundleUrl: process.env.VOLUNTEER_BUNDLE_URL || "/bench/vs-browser.js", // server-fixed; jobs cannot change it
-  // When the queue is exposed through the owner's tunnel/reverse proxy, every TCP
-  // connection arrives from loopback and the real client IP is only visible in
-  // X-Forwarded-For. Enable this ONLY if that proxy is known to overwrite (not just
-  // append to) the header; otherwise clients could spoof their IP (including
-  // "127.0.0.1") and defeat the loopback job-creation rule and the per-IP limits.
-  trustProxy: process.env.VOLUNTEER_TRUST_PROXY === "1",
+  // How the real client IP is determined (used for per-IP rate limits and the
+  // different-IP spot-check rule). Behind cloudflared every socket is loopback, and
+  // the FIRST X-Forwarded-For entry is client-controlled (Cloudflare appends the
+  // real IP, it never strips a client-supplied one), so the old first-entry logic
+  // is gone. Modes: "cloudflare" trusts CF-Connecting-IP, which Cloudflare always
+  // overwrites; "xff" trusts the LAST X-Forwarded-For entry (the one the trusted
+  // proxy appended). Unset: the socket address; forwarding headers are ignored.
+  proxy: process.env.VOLUNTEER_PROXY || "",
 };
 
 // ---------- persistence: small state.json (coalesced writes) + results.jsonl (append) ----------
@@ -109,14 +122,20 @@ function registerText(text) {
 }
 // Read a file by PLAIN NAME from VOLUNTEER_FILES only. Absolute paths, separators and
 // ".." are rejected before touching the filesystem; the resolved path is also verified
-// to stay inside the directory.
+// to stay inside the directory — AFTER resolving symlinks (fs.realpathSync), so a
+// symlink inside VOLUNTEER_FILES cannot point outside it either.
+let FILES_ROOT_REAL = CFG.filesDir;
+try { FILES_ROOT_REAL = fs.realpathSync(CFG.filesDir); } catch { /* dir may not exist yet */ }
 function readFilesDir(name, what) {
   if (typeof name !== "string" || !name || name !== path.basename(name) || name.includes("..") || path.isAbsolute(name))
     throw fail(400, `${what} must be a plain file name inside VOLUNTEER_FILES (got ${JSON.stringify(name)})`);
   const p = path.resolve(CFG.filesDir, name);
   if (!p.startsWith(CFG.filesDir + path.sep)) throw fail(400, `${what} escapes VOLUNTEER_FILES`);
+  let real;
+  try { real = fs.realpathSync(p); } catch { throw fail(400, `${what} not found in VOLUNTEER_FILES: ${name}`); }
+  if (!real.startsWith(FILES_ROOT_REAL + path.sep)) throw fail(400, `${what} escapes VOLUNTEER_FILES (symlink)`);
   let text;
-  try { text = fs.readFileSync(p, "utf8"); } catch { throw fail(400, `${what} not found in VOLUNTEER_FILES: ${name}`); }
+  try { text = fs.readFileSync(real, "utf8"); } catch { throw fail(400, `${what} not found in VOLUNTEER_FILES: ${name}`); }
   return text;
 }
 function registerJobFiles(job) {
@@ -134,15 +153,23 @@ for (const job of Object.values(state.jobs)) { try { registerJobFiles(job); } ca
 // ---------- helpers ----------
 function fail(status, msg) { const e = new Error(msg); e.status = status; return e; }
 function clientIp(req) {
-  if (CFG.trustProxy) {
+  if (CFG.proxy === "cloudflare") {
+    // Cloudflare always overwrites CF-Connecting-IP; a client cannot name its own.
+    const cf = req.headers["cf-connecting-ip"];
+    if (cf) return String(cf).trim();
+  } else if (CFG.proxy === "xff") {
+    // Generic trusted proxy: the LAST entry is the one that proxy appended. The
+    // first entry is whatever the client claimed and is never used.
     const xff = req.headers["x-forwarded-for"];
-    if (xff) return String(xff).split(",")[0].trim();
+    if (xff) {
+      const parts = String(xff).split(",").map((s) => s.trim()).filter(Boolean);
+      if (parts.length) return parts[parts.length - 1];
+    }
   }
   let ip = req.socket.remoteAddress || "";
   if (ip.startsWith("::ffff:")) ip = ip.slice(7);
   return ip;
 }
-function isLoopback(ip) { return ip === "::1" || ip.startsWith("127."); }
 
 // Per-IP sliding-window rate limits (in memory; a restart resets them, which is fine —
 // they exist to slow abuse, not as a ledger).
@@ -276,7 +303,8 @@ function statusOf(job, detailed) {
       decided: mirrorDone.filter((m) => m.winner === "A" || m.winner === "B").length,
       status: job.status === "invalid" ? "fail" : mirrorDone.length === mirror.length ? "pass" : "pending",
     },
-    // Public status shows counts only; per-device detail is loopback/CLI-only (privacy).
+    // Public status shows counts only; per-device detail is served only on the
+    // admin port (or read from the state file by local tooling).
     devices: detailed ? job.devices : {
       count: devList.length,
       submitted: devList.reduce((a, d) => a + d.submitted, 0),
@@ -400,12 +428,29 @@ function bodyJson(req) {
   });
 }
 
-const server = http.createServer(async (req, res) => {
+// One handler factory, two listeners. `admin === true` serves ONLY job creation and
+// detailed status; `admin === false` (the public, tunnelled port) serves everything
+// else and has no admin routes at all — so no source-IP judgment is ever involved.
+const handle = (admin) => async (req, res) => {
   try {
     const u = new URL(req.url, "http://x");
     const parts = u.pathname.split("/").filter(Boolean);
     const ip = clientIp(req);
     if (req.method === "GET" && u.pathname === "/health") return send(res, 200, { ok: true, jobs: Object.keys(state.jobs).length });
+    if (admin) {
+      if (req.method === "POST" && u.pathname === "/api/jobs") {
+        const job = createJob(await bodyJson(req));
+        return send(res, 201, { id: job.id, status: job.status, matches: job.matches.length, variants: job.variants.length });
+      }
+      if (req.method === "GET" && u.pathname === "/api/jobs")
+        return send(res, 200, Object.values(state.jobs).map((j) => statusOf(j, true)));
+      if (req.method === "GET" && parts[0] === "api" && parts[1] === "jobs" && parts[2] && parts[3] === "status") {
+        const job = state.jobs[parts[2]];
+        if (!job) throw fail(404, "unknown job");
+        return send(res, 200, statusOf(job, true));
+      }
+      throw fail(404, "not found");
+    }
     // The server's own browser bundle files (fixed repo versions; jobs cannot change them).
     if (req.method === "GET" && (u.pathname === "/bench/vs-browser.js" || u.pathname === "/bench/runner.js")) {
       const name = u.pathname.split("/").pop();
@@ -425,17 +470,12 @@ const server = http.createServer(async (req, res) => {
       await bodyJson(req); // body (if any) still subject to the size limit
       return send(res, 201, { deviceId: issueDevice(ip) });
     }
-    // Job creation is LOOPBACK ONLY (owner-approved jobs arrive via --add-job or local
-    // tooling). Public clients get 403 here; the public surface is next/results/status.
-    if (req.method === "POST" && u.pathname === "/api/jobs") {
-      if (!isLoopback(ip)) throw fail(403, "job creation is only accepted from the server machine itself (loopback); public job submission goes through GitHub Issues + owner approval");
-      const job = createJob(await bodyJson(req));
-      return send(res, 201, { id: job.id, status: job.status, matches: job.matches.length, variants: job.variants.length });
-    }
+    // NOTE: there is deliberately no POST /api/jobs on this public port (it exists
+    // only on the admin port / via --add-job), and status here is counts-only.
     if (parts[0] === "api" && parts[1] === "jobs" && parts[2]) {
       const job = state.jobs[parts[2]];
       if (!job) throw fail(404, "unknown job");
-      if (req.method === "GET" && parts[3] === "status") return send(res, 200, statusOf(job, isLoopback(ip)));
+      if (req.method === "GET" && parts[3] === "status") return send(res, 200, statusOf(job, false));
       if (req.method === "GET" && parts[3] === "results")
         return send(res, 200, job.matches.filter((m) => m.status === "complete").map((m) => ({ ...resultLines[m.rawLine], verified: !!m.verified })));
       if (req.method === "GET" && parts[3] === "next") {
@@ -451,12 +491,12 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, postResult(job, deviceId, ip, String(b.matchId), b));
       }
     }
-    if (req.method === "GET" && u.pathname === "/api/jobs") return send(res, 200, Object.values(state.jobs).map((j) => statusOf(j, isLoopback(ip))));
+    if (req.method === "GET" && u.pathname === "/api/jobs") return send(res, 200, Object.values(state.jobs).map((j) => statusOf(j, false)));
     throw fail(404, "not found");
   } catch (e) {
     if (!res.headersSent) send(res, e.status || 500, { error: String(e.message || e) });
   }
-});
+};
 
 // CLI: `node server.mjs --add-job job.json` loads a job file into the data dir and exits
 // (the GitHub-Issue intake automation that calls this comes in a later PR).
@@ -465,5 +505,6 @@ if (process.argv[2] === "--add-job") {
   flushSave();
   console.log(JSON.stringify({ id: job.id, matches: job.matches.length, variants: job.variants.length }));
 } else {
-  server.listen(CFG.port, () => console.log(`volunteer queue on :${CFG.port}, data ${CFG.dataDir}, files ${CFG.filesDir}, spotcheck ${CFG.spotRate}, lease ${CFG.leaseMs}ms, device cap ${CFG.deviceCap}`));
+  http.createServer(handle(false)).listen(CFG.port, () => console.log(`volunteer queue PUBLIC on :${CFG.port}, data ${CFG.dataDir}, files ${CFG.filesDir}, spotcheck ${CFG.spotRate}, lease ${CFG.leaseMs}ms, device cap ${CFG.deviceCap}, proxy mode ${CFG.proxy || "none (socket IP)"}`));
+  http.createServer(handle(true)).listen(CFG.adminPort, "127.0.0.1", () => console.log(`volunteer queue ADMIN on 127.0.0.1:${CFG.adminPort} (loopback only, never tunnelled)`));
 }
