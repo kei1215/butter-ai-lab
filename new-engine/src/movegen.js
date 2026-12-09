@@ -14,8 +14,20 @@ function cellsAt(piece, x, y, r) {
   return out;
 }
 
+// Allocation-free legality test on raw offsets (the BFS hot path: dropY
+// calls this once per row fallen, per state — building cell arrays there
+// dominated the whole search's GC load).
+function legalFlat(rows, s, x, y) {
+  for (let i = 0; i < 4; i++) {
+    const cx = x + s[i][0], cy = y + s[i][1];
+    if (cx < 0 || cx >= 10 || cy < 0) return false;
+    if (cy < H && (rows[cy] >> cx & 1)) return false;
+  }
+  return true;
+}
+
 function legal(rows, piece, x, y, r) {
-  return cellsFree(rows, cellsAt(piece, x, y, r));
+  return legalFlat(rows, SHAPES[piece][r], x, y);
 }
 
 // One rotation step, kick-resolved exactly like the harness: try the rotated
@@ -33,7 +45,8 @@ function rotate(rows, piece, x, y, r, d) {
 }
 
 function dropY(rows, piece, x, y, r) {
-  while (legal(rows, piece, x, y - 1, r)) y--;
+  const s = SHAPES[piece][r];
+  while (legalFlat(rows, s, x, y - 1)) y--;
   return y;
 }
 
@@ -123,15 +136,20 @@ function bfsFrom(rows, piece, sy) {
   // locking was a rotation, so spin classification is gated on this flag;
   // without the gate the search chases "spins" that are really straight
   // drops into corner-heavy notches and never gets the attack it expects.
+  // Keys are packed integers, not strings (this loop is the search's hot
+  // path): state key = (x+4) + (y+4)*32 + r*4096; landing key = the four
+  // cell indices (y*10+x, each < 512) sorted and packed base-512.
   const queue = [[sx, sy, 0, false]];
-  seen.add(sx + "," + sy + ",0");
+  seen.add((sx + 4) + (sy + 4) * 32);
   const out = new Map();
   for (let i = 0; i < queue.length; i++) {
     const [x, y, r, rot] = queue[i];
     // Landing from this state.
     const gy = dropY(rows, piece, x, y, r);
     const cells = cellsAt(piece, x, gy, r);
-    const key = cells.map((c) => c[0] + "," + c[1]).sort().join(";");
+    const idx = [cells[0][1] * 10 + cells[0][0], cells[1][1] * 10 + cells[1][0],
+      cells[2][1] * 10 + cells[2][0], cells[3][1] * 10 + cells[3][0]].sort((a, b) => a - b);
+    const key = ((idx[0] * 512 + idx[1]) * 512 + idx[2]) * 512 + idx[3];
     if (!out.has(key)) out.set(key, { cells, spin: rot ? classifySpin(rows, piece, x, gy, r, cells) : 0, x, y: gy, r });
     // Transitions (same set as the harness BFS).
     const next = [];
@@ -147,7 +165,7 @@ function bfsFrom(rows, piece, sy) {
     }
     if (gy !== y) next.push([x, gy, r, rot]);
     for (const s of next) {
-      const k = s[0] + "," + s[1] + "," + s[2];
+      const k = (s[0] + 4) + (s[1] + 4) * 32 + s[2] * 4096;
       if (!seen.has(k)) { seen.add(k); queue.push(s); }
     }
   }

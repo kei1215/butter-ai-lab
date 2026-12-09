@@ -70,22 +70,67 @@ function popcount(v) {
   return (v + (v >> 4)) & 0x0f0f0f0f;
 }
 
+export { popcount };
+
+// The hole column of the topmost garbage row in the contiguous garbage
+// block at the bottom of the stack (garbage rows have exactly 9 cells;
+// the hole is where you dig in). -1 when the bottom row is not garbage.
+export function garbageHole(rows) {
+  if (popcount(rows[0]) !== 9) return -1;
+  let top = 0;
+  while (top + 1 < H && popcount(rows[top + 1]) === 9) top++;
+  const mask = rows[top];
+  for (let x = 0; x < W; x++) if (!(mask >> x & 1)) return x;
+  return -1;
+}
+
+// Append n garbage rows (single hole at holeCol) under the stack, the way
+// the game delivers tanked garbage. Rows pushed past the top are lost;
+// the count is returned as overflow so the caller can price death.
+export function tankRows(rows, n, holeCol) {
+  const out = new Uint32Array(H);
+  const grow = FULL ^ (1 << holeCol);
+  let overflow = 0;
+  for (let y = H - 1; y >= 0; y--) {
+    if (rows[y] && y + n >= H) overflow++;
+  }
+  for (let y = 0; y < H; y++) {
+    if (y < n) out[y] = grow;
+    else if (y - n >= 0) out[y] = rows[y - n];
+  }
+  return { rows: out, overflow };
+}
+
+// Top row of the contiguous garbage block at the bottom of the stack
+// (garbage rows have exactly 9 cells), or -1 when there is none.
+export function garbageTop(rows) {
+  if (popcount(rows[0]) !== 9) return -1;
+  let top = 0;
+  while (top + 1 < H && popcount(rows[top + 1]) === 9) top++;
+  return top;
+}
+
 // Holes: empty cells with at least one block above in the same column.
 // coverDepth: for each hole, how many blocks sit above it (summed) — a hole
 // under 1 block is cheap to uncover, a hole under 6 is not.
-export function holeStats(rows, heights) {
+// Cells inside the bottom garbage region (rows <= gTop) are NOT holes:
+// the garbage row's gap is the dig entry, not a buried defect, and pricing
+// it as a hole with the whole stack as cover makes every tanked board
+// look catastrophic (it also made simulated post-tank boards useless).
+export function holeStats(rows, heights, gTop = -1) {
   let holes = 0, coverDepth = 0;
   for (let x = 0; x < W; x++) {
     const h = heights[x];
-    if (h === 0) continue;
+    const base = gTop + 1;
+    if (h <= base) continue;
     let filled = 0;
-    for (let y = 0; y < h; y++) if (rows[y] >> x & 1) filled++;
-    const colHoles = h - filled;
+    for (let y = base; y < h; y++) if (rows[y] >> x & 1) filled++;
+    const colHoles = (h - base) - filled;
     if (colHoles > 0) {
       holes += colHoles;
-      // blocks above the lowest hole ≈ filled blocks above the first empty cell
+      // blocks above the lowest hole in the player's own stack
       let seenEmpty = false, above = 0;
-      for (let y = 0; y < h; y++) {
+      for (let y = base; y < h; y++) {
         if (!(rows[y] >> x & 1)) seenEmpty = true;
         else if (seenEmpty) above++;
       }

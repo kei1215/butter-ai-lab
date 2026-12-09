@@ -1,14 +1,16 @@
 // Attack accounting (TETRA LEAGUE) and board evaluation.
 // All weights are this engine's own, hand-set starting points; every one can
 // be overridden per-bench through the config (see index.js).
-import { columnHeights, holeStats } from "./board.js";
+import { columnHeights, holeStats, garbageTop, FULL } from "./board.js";
 
 export const DEFAULT_CONFIG = {
-  // search
-  budgetMs: 55,        // per-move thinking budget (10 PPS needs avg <= 100 ms)
-  beamWidth: 40,
-  depth: 4,            // pieces looked ahead (including the placed one)
-  maxNodes: 30000,     // hard expansion cap per move, bounds slow devices
+  // search — phase-2 best (2026-12-09, EXPERIMENTS.md): depth 7 / beam 48
+  // fits the 100 ms budget under parallel bench load (~91 ms avg) and the
+  // extra ply fights the horizon trap better than a wider shallow beam.
+  budgetMs: 90,        // per-move thinking budget (10 PPS needs avg <= 100 ms)
+  beamWidth: 48,
+  depth: 7,            // pieces looked ahead (including the placed one)
+  maxNodes: 80000,     // hard expansion cap per move, bounds slow devices
   // move rewards (1 attack line ~ 100 points)
   atk: 100,            // per net attack line actually sent
   atkCancel: 35,       // per incoming line cancelled (defensive value)
@@ -18,7 +20,21 @@ export const DEFAULT_CONFIG = {
   comboW: 7,           // per combo count of a clearing move
   pcBonus: 130,        // flat bonus on top of the perfect clear's attack
   lineClear: 12,       // per line cleared (tempo: clearing cycles the stack and cancels)
+  doublePenalty: 0,    // flat penalty for a PLAIN double clear (sends only 1 and
+                       // disrupts a 9-wide build the same way, just less)
+  singlePenalty: 35,   // flat penalty for a PLAIN single clear: it sends 0 attack,
+                       // breaks the chain, and burns a piece's clearing potential —
+                       // the v0 reward made singles the engine's favourite move
+                       // (43 singles vs 1 tetris in a 140-piece solo game)
   holdRisk: 30,        // discount on hold moves while garbage is pending (see search.js)
+  digW: 18,            // per filled cell capping the garbage hole (the material in
+                       // the hole's column above the garbage block), scaled by
+                       // pressure (stack height + pending incoming): under
+                       // pressure the engine must dig TOWARD the hole, and every
+                       // block parked over it is a move spent not digging
+  tankSim: 0,          // 1 = simulate tanked garbage on the root child's board
+                       // (post-tank position for deeper plies) instead of only
+                       // charging dangerExtra height for a non-clearing move
   // leaf board penalties (negative weights subtract)
   aggH: -4.5,          // per unit of aggregate column height
   maxH: -6,            // per unit of max height above maxHAt
@@ -33,6 +49,10 @@ export const DEFAULT_CONFIG = {
   well: -5,            // per squared well depth, excluding the deepest well
   wellBonus: 9,        // per unit of the deepest well's depth (a Tetris well is an asset), capped
   tslot: 22,           // per T-spin slot found (at most 2 counted)
+  tetrisPotW: 45,      // per row an I dropped into the best well column would clear
+                       // right now (0-4), credited only when an I is available soon
+                       // (next two pieces or hold) — fights the horizon trap where
+                       // the beam prunes well-building lines before the payoff ply
   idep: -5,            // per surface parity break
   dangerW: -1.6,       // quadratic danger term: dangerW * max(0, danger - dangerAt)^2
   dangerAt: 18,
@@ -107,11 +127,31 @@ function tSlots(rows, heights) {
   return count;
 }
 
+// How many lines an I piece dropped into column c right now would clear:
+// the consecutive rows from the top of column c's stack whose only gap is
+// column c itself. Max over columns = the board's tetris potential (0-4).
+export function tetrisPot(rows, heights) {
+  let best = 0;
+  for (let c = 0; c < 10; c++) {
+    const target = FULL ^ (1 << c);
+    let k = 0;
+    for (let y = heights[c]; y < 40 && k < 4; y++) {
+      if (rows[y] === target) k++;
+      else break;
+    }
+    if (k > best) best = k;
+  }
+  return best;
+}
+
 // Leaf board evaluation (higher is better). dangerExtra is uncancelled
 // incoming garbage that will tank under this stack (root nodes only).
-export function evaluate(rows, w, dangerExtra) {
+// iSoon: 1 when an I is placeable within the next two plies (or from hold),
+// 0.5 when it is the third piece out, 0 otherwise — gates tetrisPotW.
+export function evaluate(rows, w, dangerExtra, iSoon) {
   const { heights, max, agg } = columnHeights(rows);
-  const { holes, coverDepth } = holeStats(rows, heights);
+  const gTop = garbageTop(rows);
+  const { holes, coverDepth } = holeStats(rows, heights, gTop);
   // Wells: depth of each column below the lower of its neighbours.
   let wellSq = 0, wellMax = 0, wellCol = -1;
   for (let x = 0; x < 10; x++) {
@@ -166,8 +206,23 @@ export function evaluate(rows, w, dangerExtra) {
   score += w.wellBonus * Math.min(wellMax, 5);
   score += w.idep * parity;
   if (w.tslot) score += w.tslot * tSlots(rows, heights);
+  if (w.tetrisPotW && iSoon) score += w.tetrisPotW * tetrisPot(rows, heights) * iSoon;
   const danger = max + (dangerExtra || 0);
   score += w.dangerW * Math.pow(Math.max(0, danger - w.dangerAt), 2);
+  if (w.digW && gTop >= 0) {
+    // Dig target: the hole of the topmost garbage row. Cap = filled cells
+    // in that column above the garbage block. Clearing lines anywhere
+    // shaves the cap; parking blocks on it grows it.
+    const gRow = rows[gTop];
+    let holeCol = -1;
+    for (let x = 0; x < 10; x++) if (!(gRow >> x & 1)) { holeCol = x; break; }
+    if (holeCol >= 0) {
+      let cap = 0;
+      for (let y = gTop + 1; y < heights[holeCol]; y++) if (rows[y] >> holeCol & 1) cap++;
+      const pressure = Math.min(1, Math.max(0, danger - 8) / 10);
+      score -= w.digW * cap * pressure;
+    }
+  }
   if (max >= w.deathAt) score += w.deathW * (max - w.deathAt + 1);
   return score;
 }
@@ -177,6 +232,8 @@ export function moveReward(w, st, move, res) {
   let r = 0;
   r += w.atk * res.sent + w.atkCancel * res.cancelled;
   r += (w.lineClear || 0) * move.lines;
+  if ((w.singlePenalty || 0) && move.lines === 1 && move.spin === 0) r -= w.singlePenalty;
+  if ((w.doublePenalty || 0) && move.lines === 2 && move.spin === 0) r -= w.doublePenalty;
   if (move.lines > 0) {
     if (res.isB2BClear) r += w.chainKeep * (1 + 0.12 * Math.max(0, st.b2b));
     else if (st.b2b >= 1) {

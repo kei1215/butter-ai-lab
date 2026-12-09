@@ -61,3 +61,60 @@ weights as in `src/eval.js` DEFAULT_CONFIG.
    accounting.
 4. Only then: the 100-seed milestone run (owner reviews the phase-1 report
    first, per the work order).
+
+---
+
+# Phase 2 (2026-12-09) — attack tempo, digging, speed
+
+Base for all phase-2 rows is the phase-1 deep config
+`{depth:6, beamWidth:64, budgetMs:90, maxNodes:80000}` via `TREE_A`, plus the
+rows above it in this table. Same-day reproduction of that base at 10 seeds:
+win 0.100, APP 0.359, topB2B 0.7 (phase 1's 20-seed reference: 0.125 on both
+seed blocks 1–20 and 21–40).
+
+| # | change vs previous | seeds | win rate | cand APP | topB2B | msPerPiece avg (worst game) | notes |
+|---|--------------------|-------|----------|----------|--------|------------------------------|-------|
+| 16 | Speed: allocation-free legality test + integer BFS keys in movegen (verified: identical placement sets on 2,100 board/piece comparisons); deadline checked every expansion in search | 10 | 0.250 | 0.526 | 0.9 | 90.7 (92.6) | Budget overshoot gone (~104 → ~91 under load). Same placements, cheaper: the win-rate gain is deeper effective search per ms. miss 0. |
+| 17 | + A1 `tetrisPotW` 45: leaf credit per row an I in the best well column would clear now (0–4), gated by an I being placeable within 2 plies or from hold | 10 | 0.250 | 0.515 | 1.3 | 90.3 (91.8) | Win-rate neutral, charging up (topB2B 0.9 → 1.3). Kept. Probe: at 45 the term does not yet change the first-14-pieces build; it pays off mid-game. |
+| — | Diagnostic: solo 140 pieces (pre-A2) | — | — | 0.414 | — | — | **43 singles, 4 doubles, 1 tetris.** Singles were tempo-free in the reward (lineClear + height relief), so the engine farmed them and never built. Versus attack totals over 20 games: candidate 1,223 lines vs baseline 1,879. |
+| 18 | + A2 `singlePenalty` 35 (plain single clear) | 20 | 0.275 | 0.539 | 1.4 | 90.8 (92.5) | Solo: singles 43 → 18, doubles 4 → 13, APP 0.479. Kept. |
+| 19 | A2 variant: `singlePenalty` 60 | 20 | 0.250 | 0.532 | 1.4 | 90.5 (92.7) | No better than 35; kept 35. |
+| 20 | + `doublePenalty` 15 | 20 | 0.225 | 0.522 | 1.4 | 90.7 (92.4) | Rejected — knob stays in the config at 0. |
+| 21 | C1 `tankSim` 1: non-clearing root children get the real post-tank board (guessed hole column) for deeper plies | 20 | 0.175 | 0.452 | 1.0 | 89.0 (91.9) | Rejected. Root cause found: `holeStats` priced the garbage hole itself as a buried hole with the whole stack as cover, so every post-tank board looked catastrophic and the engine panic-cleared. |
+| 22 | C0: garbage-aware hole counting (`holeStats` ignores the bottom garbage region; cover counts only in the player's own stack) | 20 | 0.275 | 0.510 | 1.2 | 90.6 (91.8) | Win-rate neutral vs #18 but the eval is now sane on tanked boards — a correctness fix, kept. With `tankSim` on top: 0.200 — tankSim stays off (guessed hole column poisons deeper plies). |
+| 23 | Depth 7 / beam 48 (same budget) | 20 | 0.350 | 0.545 | 1.3 | 90.6 (94.4) | The extra ply beats a wider shallow beam against the horizon trap, at the same ms. Kept. |
+| 24 | + C2 `digW` 18: pressure-scaled penalty per filled cell capping the garbage hole (topmost garbage row's hole column) | 20 | 0.375 | 0.581 | 1.5 | 90.6 (91.8) | Pieces/game 126 — longest survival yet. Kept. |
+| 25 | C2 variant: `digW` 30 | 20 | 0.375 | 0.540 | 1.1 | 90.5 (91.8) | Same wins, worse APP/survival, miss 1. Kept 18. |
+| 26 | **Confirmation of #24 config on seeds 21–40** | 20 | 0.350 | 0.564 | 1.4 | 90.6 (91.7) | miss 0. Combined 40 seeds: **0.363 (29/80)**, APP ≈ 0.57. |
+| 27 | Winning config baked into `DEFAULT_CONFIG`; package defaults, no `TREE_A` | 10 | 0.450 | 0.600 | 1.4 | 90.7 (91.5) | Sanity check of the defaults path (10 seeds is noisy; the confirmed numbers are #24/#26). miss 0, pieces 154. |
+
+## Where it stands (2026-12-09, end of phase 2)
+
+- **Best configuration is now the engine default:**
+  `{depth:7, beamWidth:48, budgetMs:90, maxNodes:80000, tetrisPotW:45,
+  singlePenalty:35, digW:18}` on top of the speed fixes and garbage-aware
+  hole counting. Win rate **0.363 over 40 seeds** (0.375 + 0.350 on the two
+  blocks), up from phase 1's 0.125. APP ≈ 0.57 vs baseline ≈ 0.86,
+  topB2B ≈ 1.4–1.5, msPerPiece ≈ 91 avg / ≤ 94 worst game under 10-way
+  parallel load — inside the 100 ms (10 PPS) budget, miss 0 throughout.
+- What worked, in order of impact: not rewarding plain singles (tempo),
+  depth 7 over beam width (horizon), dig-toward-the-hole pressure play,
+  and the two correctness fixes (budget accounting, garbage hole pricing).
+- Still the same core gap: attack volume. The engine cashes too few
+  tetrises/T-spins per game (break avg level ≈ 1.2–1.3), so chains stay
+  short (topB2B ≈ 1.5) and APP stays ~0.3 below Butter.
+
+## Phase-3 directions
+
+1. **Tetris/T-spin frequency**: partial credit in `tetrisPot` for
+   near-complete wells (rows at 8–9 filled with the gap in the well
+   column), and gate a larger T-slot bonus by T availability (tSoon) —
+   the setup gradient is still too flat early.
+2. **Leaf cash-in lookahead**: for beam survivors, add the best next-piece
+   move reward at a discount — credits cashable tetrises/T-spins/digs at
+   every depth, not just inside the remaining plies.
+3. **Chain asset**: once chains actually build, value a live chain's
+   stored surge in the leaf (today `chainKeep` only pays at clear time).
+4. **More depth**: port movegen/eval hot loops to WASM behind the same
+   package if depth 8–9 is needed inside 100 ms.
+5. The 100-seed milestone when 20-seed numbers approach ~0.45.

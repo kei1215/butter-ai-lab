@@ -1,5 +1,5 @@
 // Time-boxed beam search over placements.
-import { boardFromInput, applyCells } from "./board.js";
+import { boardFromInput, applyCells, garbageHole, tankRows } from "./board.js";
 import { placements } from "./movegen.js";
 import { attackFor, evaluate, moveReward } from "./eval.js";
 import { SHAPES, SPAWN_X } from "./pieces.js";
@@ -22,19 +22,45 @@ function expand(node, piece, cfg, isRoot) {
     // pending incoming). Discount hold moves while garbage is pending.
     if (isRoot && node.usedHold && node.incoming > 0) reward -= cfg.holdRisk || 0;
     // Root only: uncancelled incoming still threatens the stack — half of it
-    // counts as danger after a clearing move (it stays queued), all of it
-    // after a non-clearing move (it tanks). Deeper nodes have no pending.
-    const dangerExtra = isRoot
-      ? (applied.lines > 0 ? Math.max(0, node.incoming - res.attack) * 0.5 : node.incoming)
-      : 0;
+    // counts as danger after a clearing move (it stays queued). After a
+    // non-clearing move the garbage tanks immediately: with tankSim on, the
+    // child gets the real post-tank board (hole at the existing garbage
+    // hole when there is one) instead of a height fudge, so deeper plies
+    // dig on the position that actually comes; rows pushed past the top
+    // are priced with deathW each.
+    let evalRows = applied.rows;
+    let childRows = applied.rows;
+    let dangerExtra = 0;
+    let deathExtra = 0;
+    if (isRoot && node.incoming > 0) {
+      if (applied.lines > 0) {
+        dangerExtra = Math.max(0, node.incoming - res.attack) * 0.5;
+      } else if (cfg.tankSim) {
+        const hole = garbageHole(applied.rows);
+        const t = tankRows(applied.rows, node.incoming, hole >= 0 ? hole : 4);
+        evalRows = childRows = t.rows;
+        deathExtra = t.overflow;
+      } else {
+        dangerExtra = node.incoming;
+      }
+    }
+    // I-availability for the child (gates the tetris-potential leaf term):
+    // the pieces placed after this child are ctx.seq[depth-1], [depth], ...
+    const depth = node.depth + 1;
+    const seq = node.ctx ? node.ctx.seq : [];
+    const iSoon = (seq[depth - 1] === "i" || seq[depth] === "i" || (node.ctx && node.ctx.holdI))
+      ? 1 : (seq[depth + 1] === "i" ? 0.5 : 0);
     out.push({
-      rows: applied.rows,
+      rows: childRows,
       b2b: res.b2b,
       combo: res.combo,
       incoming: 0,
       rules: node.rules,
+      depth,
+      ctx: node.ctx,
       rewardSum: node.rewardSum + reward,
-      score: node.rewardSum + reward + evaluate(applied.rows, cfg, dangerExtra),
+      score: node.rewardSum + reward + evaluate(evalRows, cfg, dangerExtra, iSoon)
+        + (deathExtra ? cfg.deathW * deathExtra : 0),
       root: node.root || { piece, usedHold: node.usedHold, cells: pl.cells, spin: pl.spin },
     });
   }
@@ -74,6 +100,10 @@ export function chooseMove(input, cfg) {
     const rootNode = {
       rows, b2b: Math.max(0, input.b2b || 0), combo: Math.max(0, input.combo || 0),
       incoming, rules, rewardSum: 0, score: -Infinity, root: null, usedHold: br.usedHold,
+      depth: 0,
+      // holdI: an I is grabbable from hold at any time — either it is the
+      // held piece, or (hold branch) the current piece becomes the held one.
+      ctx: { seq: br.seq, holdI: hold === "i" || (br.usedHold && current === "i") },
     };
     let level = expand(rootNode, br.piece, cfg, true);
     expansions += 1;
@@ -92,7 +122,10 @@ export function chooseMove(input, cfg) {
       for (const node of beam.level) {
         children = children.concat(expand(node, piece, cfg, false));
         expansions += 1;
-        if ((expansions & 63) === 0 && outOfBudget()) break;
+        // Check the clock every expansion: at ~0.1-0.4 ms per expansion,
+        // the old every-64-expansions check overshot the budget by tens
+        // of ms under parallel bench load (measured ~104 ms at budget 90).
+        if (outOfBudget()) break;
       }
       if (!children.length) break;
       children.sort((a, b) => b.score - a.score);
