@@ -96,16 +96,31 @@ function classifySpin(rows, piece, x, y, r, cells) {
 // The harness path-finder starts its BFS at the falling piece's current
 // position. Logged ground truth (2026-12-09, patched harness): the start
 // anchor row (bottom-first) is 20, 21 or 22 depending on how far the
-// piece fell between spawning and the route running. A placement is only
-// safe if it is reachable from ALL THREE starts: a higher start admits
+// piece fell between spawning and the route running — and phase 5
+// (2026-12-10) caught a start at 23 as well. A placement is only safe if
+// it is reachable from ALL THREE starts: a higher start admits
 // fly-overs a lower piece cannot perform once the stack reaches the
 // spawn band, and a lower start admits mid-air rotations over a well
 // that a piece arriving from above (which can only soft-drop straight
 // to the ground) cannot perform. When the stack is low (<= 16) the whole
 // spawn band is open sky, the three starts are equivalent, and one BFS
-// suffices. If the intersection is empty (spawn band obstructed), fall
-// back to the straight drop in the spawn column from high above — the
-// most likely placement the real path-finder can still reach.
+// suffices.
+//
+// Phase-5 miss root cause (2026-12-10): on very high stacks (deep
+// garbage, height ~27) the three-start intersection can be EMPTY — some
+// starts are entombed in the stack and the surviving starts share no
+// landing. The old fallback emitted a straight drop in the spawn column
+// computed from a fictitious start at y = H + 6; those cells rest on top
+// of the stack and are unreachable from every real start (the piece
+// spawns at/below the stack top and cannot climb), so the harness
+// path-finder returned null and the move counted as a miss (phase-4
+// cashW 100-seed run: miss 4, seeds 80/96; reproduced and confirmed with
+// a PATHLOG-instrumented harness). The fallback is now a majority vote:
+// run the BFS from five starts (19..23) and emit only the placements
+// reachable from the most starts — the best executable guess when the
+// true start is unknown. The H + 6 drop survives only as the last
+// resort when every start is entombed (no legal spawn position at all;
+// the game is lost regardless, but the interface needs one move).
 export function placements(rows, piece) {
   let maxH = 0;
   for (let y = H - 1; y >= 0; y--) if (rows[y]) { maxH = y + 1; break; }
@@ -120,6 +135,19 @@ export function placements(rows, piece) {
     }
     if (out.length) return out;
   }
+  const votes = new Map();
+  for (let d = -2; d <= 2; d++) {
+    for (const [k, v] of bfsFrom(rows, piece, SPAWN_Y + d)) {
+      const e = votes.get(k);
+      if (e) e.n++;
+      else votes.set(k, { v, n: 1 });
+    }
+  }
+  let best = 0;
+  for (const e of votes.values()) if (e.n > best) best = e.n;
+  const out = [];
+  for (const e of votes.values()) if (e.n === best) out.push(e.v);
+  if (out.length) return out;
   const sx = SPAWN_X[piece];
   const gy = dropY(rows, piece, sx, H + 6, 0);
   const cells = cellsAt(piece, sx, gy, 0);
