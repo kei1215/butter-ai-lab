@@ -11,6 +11,17 @@ export const DEFAULT_CONFIG = {
   beamWidth: 48,
   depth: 7,            // pieces looked ahead (including the placed one)
   maxNodes: 80000,     // hard expansion cap per move, bounds slow devices
+  // phase-5 setup-surviving search (all off by default; search.js):
+  orderW: 0,           // (a) move-ordering bonus in node score only: credit for
+                       // forming a T-slot (bestLines delta) and penalty for
+                       // filling the tetris well without clearing
+  adaptW: 0,           // (b) adaptive beam: extra children kept per ply beyond
+                       // beamWidth when their parent just made a B2B clear
+  extendW: 0,          // (c) selective extension width: after the normal
+                       // depth, lines ending in a spin or a completed setup
+                       // (formed T-slot / tetris-ready well) are expanded
+                       // this wide for extendDepth more plies
+  extendDepth: 2,      // extra plies for (c)
   // move rewards (1 attack line ~ 100 points)
   atk: 100,            // per net attack line actually sent
   atkCancel: 35,       // per incoming line cancelled (defensive value)

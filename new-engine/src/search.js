@@ -1,5 +1,5 @@
 // Time-boxed beam search over placements.
-import { boardFromInput, applyCells, garbageHole, tankRows, columnHeights } from "./board.js";
+import { boardFromInput, applyCells, garbageHole, tankRows, columnHeights, FULL } from "./board.js";
 import { placements } from "./movegen.js";
 import { attackFor, evaluate, moveReward, tetrisPot, tSlotInfo, nearSlotInfo } from "./eval.js";
 import { SHAPES, SPAWN_X } from "./pieces.js";
@@ -8,6 +8,35 @@ import { SHAPES, SPAWN_X } from "./pieces.js";
 function expand(node, piece, cfg, isRoot) {
   const pls = placements(node.rows, piece);
   const out = [];
+  // Phase-5 setup state of the parent board (for the orderW ordering
+  // bonus): formed-T-slot lines, tetris potential, and the well columns
+  // that achieve the potential. Computed once per expansion, and only
+  // when a phase-5 mechanism is on; children carry their own state so
+  // deeper expansions read it off the node instead of recomputing.
+  let pSlot = 0, pPot = 0, wellCols = null;
+  if (cfg.orderW || cfg.extendW) {
+    if (node.slotBest !== undefined) {
+      pSlot = node.slotBest;
+      pPot = node.tetPot;
+    } else {
+      const ph = columnHeights(node.rows);
+      pSlot = tSlotInfo(node.rows, ph.heights).bestLines;
+      pPot = tetrisPot(node.rows, ph.heights);
+    }
+    if (cfg.orderW && pPot > 0) {
+      const ph = columnHeights(node.rows);
+      wellCols = new Set();
+      for (let c = 0; c < 10; c++) {
+        const target = FULL ^ (1 << c);
+        let k = 0;
+        for (let y = ph.heights[c]; y < 40 && k < 4; y++) {
+          if (node.rows[y] === target) k++;
+          else break;
+        }
+        if (k === pPot) wellCols.add(c);
+      }
+    }
+  }
   for (let i = 0; i < pls.length; i++) {
     const pl = pls[i];
     const applied = applyCells(node.rows, pl.cells);
@@ -119,6 +148,24 @@ function expand(node, piece, cfg, isRoot) {
         }
       }
     }
+    // Phase-5 child setup state + move-ordering bonus. The bonus enters
+    // the node SCORE only (never rewardSum): it exists to keep setup
+    // lines inside the beam until their cash-in becomes visible to the
+    // real evaluation, not to pretend the setup itself scored.
+    let slotBest = 0, tetPot = 0, orderBonus = 0;
+    if (cfg.orderW || cfg.extendW) {
+      if (!preHeights) preHeights = columnHeights(childRows);
+      slotBest = tSlotInfo(childRows, preHeights.heights).bestLines;
+      tetPot = tetrisPot(childRows, preHeights.heights);
+      if (cfg.orderW) {
+        orderBonus += cfg.orderW * (slotBest - pSlot);
+        if (wellCols && applied.lines === 0) {
+          let fill = 0;
+          for (let ci = 0; ci < 4; ci++) if (wellCols.has(pl.cells[ci][0])) fill++;
+          orderBonus -= cfg.orderW * 0.5 * fill;
+        }
+      }
+    }
     out.push({
       rows: childRows,
       b2b: res.b2b,
@@ -130,8 +177,17 @@ function expand(node, piece, cfg, isRoot) {
       rewardSum: node.rewardSum + reward,
       score: node.rewardSum + reward + evaluate(evalRows, cfg, dangerExtra, iSoon, tSoon, preHeights,
         { b2b: res.b2b, chargeAt: node.rules.chargeAt ?? 4, chargeBase: node.rules.chargeBase ?? 3 })
-        + cashBonus + (deathExtra ? cfg.deathW * deathExtra : 0),
+        + cashBonus + orderBonus + (deathExtra ? cfg.deathW * deathExtra : 0),
       root: node.root || { piece, usedHold: node.usedHold, cells: pl.cells, spin: pl.spin },
+      // Phase-5 search metadata: what this move did (drives the adaptive
+      // beam and selective extension in chooseMove) and the child's
+      // setup state (drives orderW at the next ply).
+      lastB2B: !!res.isB2BClear,
+      lastSpin: pl.spin,
+      lastLines: applied.lines,
+      fromB2B: !!node.lastB2B,
+      slotBest: (cfg.orderW || cfg.extendW) ? slotBest : undefined,
+      tetPot: (cfg.orderW || cfg.extendW) ? tetPot : undefined,
     });
   }
   return out;
@@ -208,9 +264,43 @@ export function chooseMove(input, cfg) {
       if (!children.length) break;
       children.sort((a, b) => b.score - a.score);
       beam.level = children.slice(0, cfg.beamWidth);
+      // (b) Adaptive beam: right after a B2B clear, the follow-up setup
+      // moves are exactly the ones a fixed beam prunes (their payoff is
+      // one more clear away). Keep up to adaptW extra children whose
+      // parent just cleared with B2B, in score order; the maxNodes /
+      // budget caps still bound the total work.
+      if (cfg.adaptW) {
+        let extra = 0;
+        for (let i = cfg.beamWidth; i < children.length && extra < cfg.adaptW; i++) {
+          if (children[i].fromB2B) { beam.level.push(children[i]); extra++; }
+        }
+      }
       beam.depth += 1;
       consider(beam.level);
       if (outOfBudget()) break;
+    }
+    // (c) Selective extension: lines whose last move was a spin or that
+    // completed a setup (formed T-slot / tetris-ready well) get up to
+    // extendDepth extra plies at narrow width, so the cash-in (and the
+    // follow-up after it) enters the horizon before the line is judged.
+    if (cfg.extendW && beam.level.length && !outOfBudget()) {
+      const isSetupEnd = (n) => n.lastSpin > 0 || n.tetPot === 4 || (n.slotBest ?? 0) > 0;
+      let frontier = beam.level.filter(isSetupEnd);
+      for (let ext = 0; ext < (cfg.extendDepth || 2) && frontier.length && !outOfBudget(); ext++) {
+        const piece = beam.br.seq[beam.depth + ext - 1];
+        if (!piece) break;
+        let children = [];
+        for (const node of frontier) {
+          children = children.concat(expand(node, piece, cfg, false));
+          expansions += 1;
+          if (outOfBudget()) break;
+        }
+        if (!children.length) break;
+        children.sort((a, b) => b.score - a.score);
+        children = children.slice(0, cfg.extendW);
+        consider(children);
+        frontier = children.filter(isSetupEnd);
+      }
     }
     if (outOfBudget()) break;
   }
