@@ -1,0 +1,1 @@
+{"baseline":{"build":"bench/baseline.js","tree":{}},"candidate":{"build":"dist/butter.js","tree":{"breakLow":800,"breakSingle":300,"cashAt":999}},"firstSeed":101,"iters":400,"maxf":108000,"name":"muse-bplus-100","note":"B+ のブラウザ環境での 100 シード判定 (シードブロックを B とずらしてある)","pps":4,"requestedBy":"muse","seeds":100}
