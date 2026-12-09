@@ -64,11 +64,26 @@ export const DEFAULT_CONFIG = {
                        // right now (0-4), credited only when an I is available soon
                        // (next two pieces or hold) — fights the horizon trap where
                        // the beam prunes well-building lines before the payoff ply
-  cashW: 0.5,          // leaf cash-in lookahead (search.js): weight on the best
+  cashW: 0,            // leaf cash-in lookahead (search.js): weight on the best
                        // next-piece move reward (real attackFor/moveReward
                        // accounting for an I tetris or a T-spin the leaf board
                        // already enables), added to the leaf score so cashable
-                       // attack at the horizon is credited at every depth
+                       // attack at the horizon is credited at every depth.
+                       // Phase 3: the mechanism works as designed (at 0.5, APP
+                       // +0.015 and T-spin attack +~20% on both seed blocks)
+                       // but wins did not follow — 0.338 over 40 seeds at 0.5,
+                       // 0.275 at 0.3, vs 0.363 for the endpoint. Volume is
+                       // being spent at the wrong moments; shelved at 0.
+  chainAssetW: 8,      // leaf value of the LIVE b2b chain itself, per chain
+                       // level (see evaluate): today a chain is only priced
+                       // when a clear happens (chainKeep / break penalties),
+                       // so the leaf treats a level-5 chain and a level-0
+                       // board with the same stack as near-equal — the engine
+                       // then breaks chains incidentally. Scaled by the
+                       // board's continuation potential (tetrisPot + T-slot).
+  chainSurgeW: 20,     // per stored surge line (chain at/above chargeAt) in
+                       // the same chain-asset term: the surge is attack in
+                       // escrow and the leaf should know it is holding it
   potFloor: 0,         // floor on the tetrisPot gate (standing credit for a
                        // ready well before an I is visible). Phase 3: 0.35
                        // made the engine cling to wells and cost ~8 points of
@@ -187,7 +202,7 @@ export function tetrisPot(rows, heights) {
 // iSoon: 1 when an I is placeable within the next two plies (or from hold),
 // 0.5 when it is the third piece out, 0 otherwise — gates tetrisPotW.
 // tSoon: same shape for the T piece — gates tspinPotW.
-export function evaluate(rows, w, dangerExtra, iSoon, tSoon, preHeights) {
+export function evaluate(rows, w, dangerExtra, iSoon, tSoon, preHeights, chain) {
   const { heights, max, agg } = preHeights || columnHeights(rows);
   const gTop = garbageTop(rows);
   const { holes, coverDepth } = holeStats(rows, heights, gTop);
@@ -244,8 +259,11 @@ export function evaluate(rows, w, dangerExtra, iSoon, tSoon, preHeights) {
   score += w.well * wellsExcess;
   score += w.wellBonus * Math.min(wellMax, 5);
   score += w.idep * parity;
-  if (w.tslot || w.tspinPotW) {
-    const ts = tSlotInfo(rows, heights);
+  // T-slot info and tetris potential are computed once and shared between
+  // their own terms and the chain-asset continuation factor below.
+  const ts = (w.tslot || w.tspinPotW || w.chainAssetW) ? tSlotInfo(rows, heights) : null;
+  const pot = (w.tetrisPotW || w.chainAssetW) ? tetrisPot(rows, heights) : 0;
+  if (ts) {
     if (w.tslot) score += w.tslot * ts.count;
     if (w.tspinPotW && tSoon && ts.count > 0) {
       let credit;
@@ -268,7 +286,19 @@ export function evaluate(rows, w, dangerExtra, iSoon, tSoon, preHeights) {
   }
   if (w.tetrisPotW) {
     const gate = Math.max(iSoon || 0, w.potFloor || 0);
-    if (gate > 0) score += w.tetrisPotW * tetrisPot(rows, heights) * gate;
+    if (gate > 0) score += w.tetrisPotW * pot * gate;
+  }
+  if (w.chainAssetW && chain && chain.b2b > 0) {
+    // The live chain is an asset: its level, plus the surge already stored
+    // once it passes chargeAt. Scaled by continuation potential — a chain
+    // on a board that can feed it (tetris-ready well, T-slot that clears)
+    // is worth close to face value; a chain on a board with no B2B clear
+    // in sight is worth the floor fraction, because it will likely have
+    // to be broken or will stall.
+    const surge = chain.b2b >= chain.chargeAt ? chain.b2b - chain.chargeAt + chain.chargeBase : 0;
+    const contRaw = pot + (ts ? (ts.bestLines >= 2 ? 2 : ts.bestLines) : 0);
+    const cont = 0.35 + 0.65 * Math.min(1, contRaw / 4);
+    score += cont * (w.chainAssetW * chain.b2b + (w.chainSurgeW || 0) * surge);
   }
   const danger = max + (dangerExtra || 0);
   score += w.dangerW * Math.pow(Math.max(0, danger - w.dangerAt), 2);

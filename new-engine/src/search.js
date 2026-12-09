@@ -94,7 +94,8 @@ function expand(node, piece, cfg, isRoot) {
       depth,
       ctx: node.ctx,
       rewardSum: node.rewardSum + reward,
-      score: node.rewardSum + reward + evaluate(evalRows, cfg, dangerExtra, iSoon, tSoon, preHeights)
+      score: node.rewardSum + reward + evaluate(evalRows, cfg, dangerExtra, iSoon, tSoon, preHeights,
+        { b2b: res.b2b, chargeAt: node.rules.chargeAt ?? 4, chargeBase: node.rules.chargeBase ?? 3 })
         + cashBonus + (deathExtra ? cfg.deathW * deathExtra : 0),
       root: node.root || { piece, usedHold: node.usedHold, cells: pl.cells, spin: pl.spin },
     });
