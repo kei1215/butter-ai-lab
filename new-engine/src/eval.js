@@ -1,7 +1,7 @@
 // Attack accounting (TETRA LEAGUE) and board evaluation.
 // All weights are this engine's own, hand-set starting points; every one can
 // be overridden per-bench through the config (see index.js).
-import { columnHeights, holeStats, garbageTop, FULL } from "./board.js";
+import { columnHeights, holeStats, garbageTop, applyCells, FULL } from "./board.js";
 
 export const DEFAULT_CONFIG = {
   // search — phase-2 best (2026-12-09, EXPERIMENTS.md): depth 7 / beam 48
@@ -49,6 +49,13 @@ export const DEFAULT_CONFIG = {
   well: -5,            // per squared well depth, excluding the deepest well
   wellBonus: 9,        // per unit of the deepest well's depth (a Tetris well is an asset), capped
   tslot: 22,           // per T-spin slot found (at most 2 counted)
+  tspinPotW: 40,       // T-spin potential: per half attack line of the best slot's
+                       // simulated clear (T-spin double = 4 attack -> 2x this),
+                       // gated by a T being available soon (tSoon, same shape as
+                       // iSoon) — an ungated slot-shape bonus made the engine
+                       // hoard slots it could not cash; the quality of a slot is
+                       // judged by the simulated spin (lines it completes, and
+                       // whether the post-spin board gains buried holes)
   tetrisPotW: 45,      // per row an I dropped into the best well column would clear
                        // right now (0-4), credited only when an I is available soon
                        // (next two pieces or hold) — fights the horizon trap where
@@ -100,10 +107,13 @@ export function attackFor(st, move) {
   return { attack, sent, cancelled, surge, b2b, combo, isB2BClear };
 }
 
-// Count T-spin slots: positions where a T junction could sit with both front
-// corners filled (a spin-shaped notch). Approximation for potential, capped.
-function tSlots(rows, heights) {
-  let count = 0;
+// Scan T-spin slots: positions where a T junction could sit with both front
+// corners filled (a spin-shaped notch). Returns { count (capped at 2, for the
+// flat shape credit), bestLines, bestCells } where bestLines is the number of
+// rows the best slot's simulated T placement would complete right now — the
+// slot is judged by the spin it actually enables, not just its shape.
+function tSlotInfo(rows, heights) {
+  let count = 0, bestLines = -1, bestCells = null;
   const filled = (x, y) => x < 0 || x >= 10 || y < 0 || (rows[y] >> x & 1) === 1;
   const empty = (x, y) => y >= 0 && y < 40 && !((rows[y] >> x & 1) === 1);
   // 4 nub directions; junction at (cx, cy).
@@ -119,12 +129,24 @@ function tSlots(rows, heights) {
         if (!filled(cx + dx + px, cy + dy + py) || !filled(cx + dx - px, cy + dy - py)) continue;
         // at least one back corner filled (the slot has a floor side)
         if (!filled(cx - dx + px, cy - dy + py) && !filled(cx - dx - px, cy - dy - py)) continue;
-        count++;
-        if (count >= 2) return count;
+        if (count < 2) count++;
+        // Simulate the spin: how many of the touched rows complete?
+        const cells = [[cx, cy], [cx + px, cy + py], [cx - px, cy - py], [cx + dx, cy + dy]];
+        let lines = 0;
+        for (let i = 0; i < 4; i++) {
+          const y = cells[i][1];
+          let dup = false;
+          for (let j = 0; j < i; j++) if (cells[j][1] === y) { dup = true; break; }
+          if (dup) continue;
+          let m = rows[y];
+          for (let j = 0; j < 4; j++) if (cells[j][1] === y) m |= 1 << cells[j][0];
+          if (m === FULL) lines++;
+        }
+        if (lines > bestLines) { bestLines = lines; bestCells = cells; }
       }
     }
   }
-  return count;
+  return { count, bestLines: Math.max(0, bestLines), bestCells };
 }
 
 // How many lines an I piece dropped into column c right now would clear:
@@ -148,7 +170,8 @@ export function tetrisPot(rows, heights) {
 // incoming garbage that will tank under this stack (root nodes only).
 // iSoon: 1 when an I is placeable within the next two plies (or from hold),
 // 0.5 when it is the third piece out, 0 otherwise — gates tetrisPotW.
-export function evaluate(rows, w, dangerExtra, iSoon) {
+// tSoon: same shape for the T piece — gates tspinPotW.
+export function evaluate(rows, w, dangerExtra, iSoon, tSoon) {
   const { heights, max, agg } = columnHeights(rows);
   const gTop = garbageTop(rows);
   const { holes, coverDepth } = holeStats(rows, heights, gTop);
@@ -205,7 +228,28 @@ export function evaluate(rows, w, dangerExtra, iSoon) {
   score += w.well * wellsExcess;
   score += w.wellBonus * Math.min(wellMax, 5);
   score += w.idep * parity;
-  if (w.tslot) score += w.tslot * tSlots(rows, heights);
+  if (w.tslot || w.tspinPotW) {
+    const ts = tSlotInfo(rows, heights);
+    if (w.tslot) score += w.tslot * ts.count;
+    if (w.tspinPotW && tSoon && ts.count > 0) {
+      let credit;
+      if (ts.bestLines > 0) {
+        credit = w.tspinPotW * (TSPIN[ts.bestLines] || 0) / 2;
+        // Judge the slot by the post-spin board: if cashing it buries new
+        // holes, the spin is worth half — a T-spin that wrecks the stack
+        // trades one attack for several digging moves.
+        const post = applyCells(rows, ts.bestCells);
+        const ph = columnHeights(post.rows);
+        const postHoles = holeStats(post.rows, ph.heights, garbageTop(post.rows)).holes;
+        if (postHoles > holes) credit *= 0.5;
+      } else {
+        // A formed slot that completes nothing yet still has setup value
+        // when a T is coming — the spin fills its own rows as they fill.
+        credit = w.tspinPotW * 0.3;
+      }
+      score += credit * tSoon;
+    }
+  }
   if (w.tetrisPotW && iSoon) score += w.tetrisPotW * tetrisPot(rows, heights) * iSoon;
   const danger = max + (dangerExtra || 0);
   score += w.dangerW * Math.pow(Math.max(0, danger - w.dangerAt), 2);

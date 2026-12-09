@@ -50,6 +50,9 @@ function expand(node, piece, cfg, isRoot) {
     const seq = node.ctx ? node.ctx.seq : [];
     const iSoon = (seq[depth - 1] === "i" || seq[depth] === "i" || (node.ctx && node.ctx.holdI))
       ? 1 : (seq[depth + 1] === "i" ? 0.5 : 0);
+    // T-availability, same shape (gates the T-spin potential leaf term).
+    const tSoon = (seq[depth - 1] === "t" || seq[depth] === "t" || (node.ctx && node.ctx.holdT))
+      ? 1 : (seq[depth + 1] === "t" ? 0.5 : 0);
     out.push({
       rows: childRows,
       b2b: res.b2b,
@@ -59,7 +62,7 @@ function expand(node, piece, cfg, isRoot) {
       depth,
       ctx: node.ctx,
       rewardSum: node.rewardSum + reward,
-      score: node.rewardSum + reward + evaluate(evalRows, cfg, dangerExtra, iSoon)
+      score: node.rewardSum + reward + evaluate(evalRows, cfg, dangerExtra, iSoon, tSoon)
         + (deathExtra ? cfg.deathW * deathExtra : 0),
       root: node.root || { piece, usedHold: node.usedHold, cells: pl.cells, spin: pl.spin },
     });
@@ -101,9 +104,14 @@ export function chooseMove(input, cfg) {
       rows, b2b: Math.max(0, input.b2b || 0), combo: Math.max(0, input.combo || 0),
       incoming, rules, rewardSum: 0, score: -Infinity, root: null, usedHold: br.usedHold,
       depth: 0,
-      // holdI: an I is grabbable from hold at any time — either it is the
-      // held piece, or (hold branch) the current piece becomes the held one.
-      ctx: { seq: br.seq, holdI: hold === "i" || (br.usedHold && current === "i") },
+      // holdI / holdT: that piece is grabbable from hold at any time —
+      // either it is the held piece, or (hold branch) the current piece
+      // becomes the held one.
+      ctx: {
+        seq: br.seq,
+        holdI: hold === "i" || (br.usedHold && current === "i"),
+        holdT: hold === "t" || (br.usedHold && current === "t"),
+      },
     };
     let level = expand(rootNode, br.piece, cfg, true);
     expansions += 1;
