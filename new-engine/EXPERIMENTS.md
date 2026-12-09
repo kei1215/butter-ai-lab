@@ -286,3 +286,112 @@ from the raw per-game records, as in phase 3.
    with load logged — as established in this phase.
 4. Surge timing (phase-3 direction 3) stays parked: it presupposes
    chains reaching 4+, which no mechanism has yet produced.
+
+# Phase 5 (2026-12-10) — miss bug root-caused and fixed; opening template layer
+
+## WS1: the miss bug (correctness gate — done first)
+
+Row 46's miss 4 is root-caused. The phase-1 hold-route suspicion was
+**wrong**: the exact run was reproduced (same config, parallel 4:
+miss 4 again, seeds 80 ×2 and 96 ×1 in both games), then replayed
+under a PATHLOG-instrumented harness copy (test-only; logs path()'s
+exact start + outcome per move). Both seed-80 candidate misses were
+non-hold moves with no incoming garbage. Mechanism:
+
+- On very high stacks (height ~27, deep garbage), `placements()`'
+  three-start intersection {20, 21, 22} can be **empty** (some starts
+  are entombed in the stack; the survivors share no landing).
+- The old fallback then emitted a straight drop computed from a
+  fictitious start at y = H + 6. Those cells rest on top of the stack
+  and are unreachable from every real spawn anchor (logged starts
+  20–23; one miss's actual start was 23, outside the old window) —
+  the harness path-finder returns null → miss.
+
+**Fix** (`src/movegen.js`): when the intersection is empty, emit only
+the placements reachable from the most of five BFS starts (19..23) —
+a majority vote. The H + 6 drop remains only for the case where every
+start is entombed. Regression test `test/movegen-reach-test.mjs` (the
+two real miss positions as fixtures + a 300-board sweep) passes.
+**Validation**: endpoint defaults, 100 seeds, parallel 4 — candidate
+**miss 0** (win rate 0.470 on that run; baseline Butter itself had
+miss 6, its own fallback issue, not ours). Baseline in the same run:
+break avg level 5.69, candidate 1.36 — unchanged picture.
+
+## WS2: setup-surviving search (implemented, screening not run)
+
+`orderW` (score-only T-slot/well ordering), `adaptW` (extra beam
+width after B2B clears), `extendW`/`extendDepth` (selective extension
+for spin/setup lines) are implemented behind config flags (all
+default 0) in `src/search.js`. Their screening was interrupted at the
+paired-baseline run (seeds 81–120, ~58/80 games, no aggregate) when
+the owner's template request reprioritised the phase; per the owner's
+wind-down decision they stay unmeasured. The code is inert at the
+defaults.
+
+## WS3: opening template layer (owner request, reports/2026-12-10-templates-claude.md)
+
+`src/templates.js`: while an opening template is active, its book
+supplies the moves, then its `then` T-spins are fired; everything else
+falls back to the beam search. Template **data** is reused as-is from
+`tools/butter/opener-lib.json` (owner permitted) as
+`data/opener-lib.js`; the selection/placement logic is an original
+implementation written against the quiz-core / package-entry
+behaviour:
+
+- Pick at an empty board: kind/ban/bottom-hole filters (268
+  candidates incl. mirrors), TD family first, then short books;
+  strict pass (whole book buildable from the visible pieces) before a
+  not-stuck pass. Deterministic (no shuffle) so benches reproduce.
+- Per-move plan replay: book pieces placed when they fit, rest and
+  are SRS+-reachable (our own movegen); hold used per the book;
+  filler placements protect the book/slot columns, are ranked by
+  buried-empty count (the owner's criterion), then inside-height,
+  low, and board evaluation, and must leave the book buildable.
+- Owner's placement-quality rules: every committed move is
+  re-verified (all remaining book pieces still placeable, bounded
+  DFS); aborts are early and reason-coded (danger at stack +
+  incoming ≥ 6 with garbage on the way, covered, stuck, unreachable,
+  above-range, blocked, stalled, no-filler, build-clear). A failed
+  opener is never retried in the session.
+- Metrics via `test/tstat-run.mjs` (TSTAT lines): see below.
+
+Paired benches, 20 seeds × 3 fresh blocks, parallel 4 (loads 0.9–4.4):
+
+| block | openers win | paired base win | cand APP | tfull/g | topB2B | break lvl | miss |
+|-------|------------|-----------------|----------|---------|--------|-----------|------|
+| 121–140 | 0.500 | 0.425 | 0.624 | 15.8 | 1.50 | 1.35 | 0 |
+| 141–160 | 0.350 | 0.600 | 0.662 | 17.9 | 1.52 | 1.24 | 0 |
+| 161–180 | 0.700 | 0.450 | 0.671 | 18.7 | 1.68 | 1.30 | 0 |
+| **combined (120 games)** | **0.517** | **0.492** | | | | | **0** |
+
+Template metrics over the same 120 games (separate tstat pass;
+its win rates differ slightly by load, as usual):
+
+- a template was picked in **120/120** games;
+- **completed (book built + all `then` spins fired): 64/120 (53%)**;
+- aborts: **danger 54** (Butter's first attack lands while the second
+  spin is still pending — the spec's drop condition working as
+  designed), covered 2, all other reasons 0;
+- holes: **6.7 avg at book completion → 3.1 avg after the final
+  spin** (the completion count includes the slot cavity by design);
+- template spins fired: 70 in 120 games; msPerPiece improved to
+  ~77–82 (template moves are cheap) from ~90.
+
+Reading: the opening layer does what it was built to do — a real
+T-spin opener fires in most games and early attack volume rises
+(tfull 13.9 → 17.5/game vs paired baselines) — but at 120 games the
+win-rate edge (+0.025 paired) is inside noise, and the chain still
+dies after the opener (break avg level ~1.3, topB2B ~1.6): the
+mid-game is still search-only play. The natural next step (not
+taken, per wind-down) is the mid-game template books
+(`mids.json` / `hd-mids.json`, same data-reuse permission), then a
+100-seed confirmation of `openers: 1`.
+
+## State at wind-down (owner decision 2026-12-10)
+
+- Best confirmed config remains the phase-2 endpoint defaults
+  (0.405 at 100 seeds); `openers: 1` is **not** defaulted on — its
+  120-game paired reading is 0.517 vs 0.492, promising but
+  unconfirmed at 100 seeds.
+- The miss bug is fixed and validated; every phase-5 run had
+  candidate miss 0.
