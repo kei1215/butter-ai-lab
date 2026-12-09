@@ -1,0 +1,192 @@
+# Versus bench on GitHub-hosted runners (4 cores each), sharded across machines.
+# Standard conditions are the defaults and are NOT changed here: ITERS=400, PPS=4, MAXF=108000.
+#
+# Run it: Actions tab -> Bench -> Run workflow, or
+#   gh workflow run bench.yml -f tree_a='{"cashAt":999}' -f seeds=100 -f shards=10 -f pr_number=12
+# With pr_number set, the combined summary is posted on that PR (as a PR review comment, see the
+# report job). It also runs when a pull request gets the `bench` label (default settings,
+# commented on that PR).
+#
+# How it works (2026-12-09):
+# - Each shard runs bench/match.mjs for its slice of seeds (match.mjs [seeds] [parallel] [firstSeed])
+#   with MATCH_RAW set, so every game is saved raw ({seed, candIsA, winner, A, B}).
+# - The report job recounts the combined result from those raw games with bench/aggregate.mjs.
+#   Per-shard percentages are never averaged (that would distort win rate and the break stats).
+# - The bench job installs Rust + the wasm32-unknown-unknown target and rebuilds the WASM core via
+#   build.sh, and FAILS if the WASM was not actually regenerated, so a PR that edits tree.rs is
+#   benched with the WASM built from that PR's code, not the committed bytes.
+name: Bench
+
+on:
+  workflow_dispatch:
+    inputs:
+      tree_a:
+        description: "TREE_A weight overrides for the candidate (JSON)"
+        type: string
+        default: "{}"
+      tree_b:
+        description: "TREE_B weight overrides for the baseline (JSON)"
+        type: string
+        default: "{}"
+      seeds:
+        description: "Total seeds across all shards (each seed = 2 games, sides swapped)"
+        type: number
+        default: 100
+      shards:
+        description: "Number of parallel shard jobs"
+        type: number
+        default: 10
+      iters:
+        description: "ITERS (search per move)"
+        type: number
+        default: 400
+      pps:
+        description: "PPS"
+        type: number
+        default: 4
+      maxf:
+        description: "MAXF (frame cap per game; 108000 = 30 min of game time)"
+        type: number
+        default: 108000
+      pr_number:
+        description: "Optional PR number to post the combined results on"
+        type: string
+        default: ""
+  pull_request:
+    types: [labeled]
+
+# Minimal permissions for the whole workflow (no job widens this):
+# contents: read to check out the code, pull-requests: write to post the result review on a PR.
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  # Static matrices cannot depend on inputs, so compute the shard list here.
+  prep:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'bench'
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.calc.outputs.shards }}
+      seeds_per_shard: ${{ steps.calc.outputs.seeds_per_shard }}
+      total_seeds: ${{ steps.calc.outputs.total_seeds }}
+    steps:
+      - id: calc
+        run: |
+          seeds=${{ inputs.seeds || 100 }}
+          shards=${{ inputs.shards || 10 }}
+          per=$(( (seeds + shards - 1) / shards ))
+          list="["
+          for i in $(seq 0 $((shards - 1))); do list="$list$i,"; done
+          echo "shards=${list%,}]" >> "$GITHUB_OUTPUT"
+          echo "seeds_per_shard=$per" >> "$GITHUB_OUTPUT"
+          echo "total_seeds=$seeds" >> "$GITHUB_OUTPUT"
+
+  bench:
+    needs: prep
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.prep.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Compute this shard's seed range
+        id: range
+        run: |
+          per=${{ needs.prep.outputs.seeds_per_shard }}
+          total=${{ needs.prep.outputs.total_seeds }}
+          first=$(( ${{ matrix.shard }} * per + 1 ))
+          n=$(( total - ${{ matrix.shard }} * per ))
+          if [ "$n" -gt "$per" ]; then n=$per; fi
+          if [ "$n" -lt 0 ]; then n=0; fi
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+          echo "first=$first" >> "$GITHUB_OUTPUT"
+      - name: Empty shard (nothing to run)
+        if: steps.range.outputs.n == '0'
+        run: |
+          echo '{"games":0,"decided":0,"candidateWinRate":null}' > bench-shard-${{ matrix.shard }}.json
+          echo '[]' > bench-raw-${{ matrix.shard }}.json
+      # Rebuild the WASM core from this checkout's tree.rs (build.sh only does so when cargo with
+      # the wasm32 target is present, and silently uses the committed bytes otherwise).
+      - name: Install Rust (for the WASM core)
+        if: steps.range.outputs.n != '0'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Build (rebuilding the WASM core)
+        if: steps.range.outputs.n != '0'
+        run: |
+          cargo --version
+          rustup target list --installed | grep -qx wasm32-unknown-unknown
+          touch /tmp/pre-wasm-marker
+          npm install
+          sh build.sh
+          # Fail loudly if the WASM rebuild did not actually happen: build.sh must have produced
+          # the .wasm and regenerated butter-wasm-bytes.js from it during this step.
+          test -f tools/butter/wasm/target/wasm32-unknown-unknown/release/butter_core.wasm
+          test tools/butter/butter-wasm-bytes.js -nt /tmp/pre-wasm-marker
+      - name: Run bench shard
+        if: steps.range.outputs.n != '0'
+        env:
+          TREE_A: ${{ inputs.tree_a || '{}' }}
+          TREE_B: ${{ inputs.tree_b || '{}' }}
+          ITERS: ${{ inputs.iters || 400 }}
+          PPS: ${{ inputs.pps || 4 }}
+          MAXF: ${{ inputs.maxf || 108000 }}
+          MATCH_RAW: bench-raw-${{ matrix.shard }}.json
+        # parallel=4: one game process per core of the runner. Stdout is the shard's own result
+        # JSON (kept for reference); the raw per-game file is what gets aggregated.
+        run: node bench/match.mjs ${{ steps.range.outputs.n }} 4 ${{ steps.range.outputs.first }} > bench-shard-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-shard-${{ matrix.shard }}
+          path: |
+            bench-shard-${{ matrix.shard }}.json
+            bench-raw-${{ matrix.shard }}.json
+
+  report:
+    needs: bench
+    if: always() && (needs.bench.result == 'success' || needs.bench.result == 'failure')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bench-shard-*
+          merge-multiple: true
+          path: shards
+      - name: Recount combined results from the raw games
+        run: node bench/aggregate.mjs shards bench-combined.json bench-summary.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-combined
+          path: |
+            bench-combined.json
+            bench-summary.md
+      - name: Job summary
+        run: cat bench-summary.md >> "$GITHUB_STEP_SUMMARY"
+      # pull-requests: write covers the pulls API: post the summary as a PR review (event COMMENT).
+      # (A plain issue comment would need issues: write, which this workflow deliberately lacks.)
+      - name: Post results on the PR
+        if: inputs.pr_number != '' || github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        env:
+          PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number }}
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('bench-summary.md', 'utf8');
+            await github.rest.pulls.createReview({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: Number(process.env.PR_NUMBER),
+              body,
+              event: 'COMMENT',
+            });

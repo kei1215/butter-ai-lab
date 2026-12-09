@@ -3,7 +3,12 @@
 // Usage: node bench/match.mjs [seeds=20] [parallel=CPU count] [firstSeed=1]
 //   ITERS (search per move, default 400), PPS (default 4), TREE_A / TREE_B weight overrides (JSON) for the
 //   candidate / baseline. CAND / BASE: other Butter builds to compare.
+//   MATCH_RAW (2026-12-09, GitHub Actions bench): if set to a file path, the per-game results
+//   ({seed, candIsA, winner, A, B} for every game) are also written there as JSON, so sharded
+//   runs can be re-aggregated from raw games (bench/aggregate.mjs) instead of averaging the
+//   per-shard percentages. Unset (default): no file is written and stdout is unchanged.
 import { spawn } from "node:child_process";
+import { writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,4 +42,5 @@ function b2b(list) {
     breaksPerGame: +(br.length / Math.max(1, list.length)).toFixed(1), breakAvgLevel: +avg(br, (x) => x.lvl).toFixed(1),
     breakAtLevel1to3: pct((x) => x.lvl <= 3), breakBySingle: pct((x) => x.lines === 1), breakWithLowStack: pct((x) => x.h <= 6) };
 }
+if (process.env.MATCH_RAW) writeFileSync(process.env.MATCH_RAW, JSON.stringify(res.map(({ seed, candIsA, r }) => ({ seed, candIsA, winner: r.winner ?? null, A: r.A, B: r.B })), null, 1) + "\n");
 console.log(JSON.stringify({ games: res.length, decided: n, candidateWinRate: n ? +(win / n).toFixed(3) : null, candidate: b2b(side.cand), baseline: b2b(side.base) }, null, 1));
