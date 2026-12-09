@@ -118,3 +118,24 @@ seed blocks 1–20 and 21–40).
 4. **More depth**: port movegen/eval hot loops to WASM behind the same
    package if depth 8–9 is needed inside 100 ms.
 5. The 100-seed milestone when 20-seed numbers approach ~0.45.
+
+---
+
+# Phase 3 (2026-12-09) — attack volume
+
+Attack composition is measured from the raw per-game records (`cat` =
+attack lines by category per game; candidate plays ~105 pieces/game, the
+same game length as baseline). Phase-3 starting point (row 28): the
+candidate already out-tetrises Butter per piece (quad 0.296 vs 0.138
+lines/piece) — **the attack gap is T-spins (tfull 0.098 vs 0.442/piece,
+~4.5x) and other spins (0.015 vs 0.122)**, not tetrises. Plain lines are
+identical (0.190 vs 0.191).
+
+| # | change vs previous | seeds | win rate | cand APP | topB2B | msPerPiece avg | notes |
+|---|--------------------|-------|----------|----------|--------|----------------|-------|
+| 28 | Phase-3 baseline measurement (phase-2 endpoint defaults), block 1 | 20 (1–20) | 0.350 | 0.567 | 1.35 | 90.7 | Attack lines/game: quad 31.1, tfull 10.3, tmini 0.2, other 1.6, plain 20.0. miss 0. (Phase 2 measured the same config at 0.375/0.350 on the two blocks.) |
+| 29 | WS1: T-spin economy — slot quality (simulated clear lines + post-spin hole discount) gated by T availability (`tspinPotW` 40, `tSoon` plumbing) | 20 (1–20) | 0.325 | 0.544 | 1.45 | 90.7 | tfull 9.8/game — **T-spin frequency did not move**; tShare 0.172 → 0.193 only because total attack fell. |
+| — | WS1 variant: `tspinPotW` 80 | 20 (1–20) | 0.250 | 0.575 | 1.48 | 90.7 | tfull 11.1/game (noise-level up), win rate down — chasing slots costs stack quality. Rejected; `tspinPotW` shelved at 0 (code + `tSoon` plumbing kept). Conclusion: eval-side slot bonuses do not create T-spins at depth 7; the engine cashes spins that appear inside the horizon but does not build slots, and a bigger bonus only distorts stacking. |
+| 30 | WS2: partial credit in `tetrisPot` (rows missing 1/2 cells score 0.5/0.25) + `potFloor` 0.35 standing gate | 20 (1–20) | 0.275 | 0.527 | 1.23 | 90.6 | quad fell to 27.4/game. Rejected. |
+| 31 | WS2a: partial credit only (`potFloor` 0) | 20 (1–20) | 0.325 | 0.535 | 1.45 | 90.7 | quad 35.4, tfull 12.2/game, pieces 125 — volume up on this block, win rate still below the endpoint's 0.350–0.375 band. |
+| 32 | WS2a confirmation, block 2 | 20 (21–40) | 0.250 | 0.535 | 1.13 | 90.7 | Combined 40 seeds **0.288 vs the endpoint's 0.363** — the block-1 volume bump was noise. Rejected; `tetrisPot` reverted to the exact version. Lesson so far: softening the setup gradient pays the engine for *almost* setups it then never finishes. |

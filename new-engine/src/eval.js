@@ -1,7 +1,7 @@
 // Attack accounting (TETRA LEAGUE) and board evaluation.
 // All weights are this engine's own, hand-set starting points; every one can
 // be overridden per-bench through the config (see index.js).
-import { columnHeights, holeStats, garbageTop, applyCells, popcount, FULL } from "./board.js";
+import { columnHeights, holeStats, garbageTop, applyCells, FULL } from "./board.js";
 
 export const DEFAULT_CONFIG = {
   // search — phase-2 best (2026-12-09, EXPERIMENTS.md): depth 7 / beam 48
@@ -49,21 +49,25 @@ export const DEFAULT_CONFIG = {
   well: -5,            // per squared well depth, excluding the deepest well
   wellBonus: 9,        // per unit of the deepest well's depth (a Tetris well is an asset), capped
   tslot: 22,           // per T-spin slot found (at most 2 counted)
-  tspinPotW: 40,       // T-spin potential: per half attack line of the best slot's
+  tspinPotW: 0,        // T-spin potential: per half attack line of the best slot's
                        // simulated clear (T-spin double = 4 attack -> 2x this),
                        // gated by a T being available soon (tSoon, same shape as
                        // iSoon) — an ungated slot-shape bonus made the engine
                        // hoard slots it could not cash; the quality of a slot is
                        // judged by the simulated spin (lines it completes, and
-                       // whether the post-spin board gains buried holes)
+                       // whether the post-spin board gains buried holes).
+                       // Phase 3: at 40 the term was win-neutral and T-spin
+                       // frequency did not move (10.3 -> 9.8 attack lines/game);
+                       // at 80 it cost win rate. Eval-side slot bonuses do not
+                       // create T-spins at depth 7 — shelved at 0, code kept.
   tetrisPotW: 45,      // per row an I dropped into the best well column would clear
                        // right now (0-4), credited only when an I is available soon
                        // (next two pieces or hold) — fights the horizon trap where
                        // the beam prunes well-building lines before the payoff ply
-  potFloor: 0.35,      // floor on the tetrisPot gate: an I is never more than a
-                       // bag away (7-bag), so a ready well keeps this fraction
-                       // of its credit even when no I is visible yet — building
-                       // a clean 9-1 stack pays before the I shows up
+  potFloor: 0,         // floor on the tetrisPot gate (standing credit for a
+                       // ready well before an I is visible). Phase 3: 0.35
+                       // made the engine cling to wells and cost ~8 points of
+                       // win rate; stays 0 (knob kept for future tests)
   idep: -5,            // per surface parity break
   dangerW: -1.6,       // quadratic danger term: dangerW * max(0, danger - dangerAt)^2
   dangerAt: 18,
@@ -153,24 +157,20 @@ function tSlotInfo(rows, heights) {
   return { count, bestLines: Math.max(0, bestLines), bestCells };
 }
 
-// Tetris potential of the board, with partial credit (phase 3): for the best
-// well column c, look at the 4 rows an I dropped into c would occupy (from
-// the top of c's stack up). A row the I would complete scores 1; a row
-// missing 1 other cell scores 0.5, missing 2 scores 0.25 — so a nearly-ready
-// well already pays, and the credit steepens as the last gaps fill. (The old
-// version counted only consecutive perfect rows from the bottom of the
-// window, which made the gradient flat until the setup was already done.)
+// How many lines an I piece dropped into column c right now would clear:
+// the consecutive rows from the top of column c's stack whose only gap is
+// column c itself. Max over columns = the board's tetris potential (0-4).
+// (Phase 3 tried partial credit for near-complete rows plus a standing
+// "potFloor" gate: both reduced the 40-seed win rate — see EXPERIMENTS.md
+// rows 30-32 — so the exact version stays.)
 export function tetrisPot(rows, heights) {
   let best = 0;
   for (let c = 0; c < 10; c++) {
+    const target = FULL ^ (1 << c);
     let k = 0;
-    for (let i = 0; i < 4; i++) {
-      const y = heights[c] + i;
-      if (y >= 40) break;
-      // missing cells in this row other than column c itself (empty by
-      // construction at y >= heights[c], so it is exactly one of the gaps)
-      const missing = popcount(FULL ^ rows[y]) - 1;
-      k += missing === 0 ? 1 : missing === 1 ? 0.5 : missing === 2 ? 0.25 : 0;
+    for (let y = heights[c]; y < 40 && k < 4; y++) {
+      if (rows[y] === target) k++;
+      else break;
     }
     if (k > best) best = k;
   }
