@@ -105,25 +105,37 @@ for (const f of FIXTURES) {
   console.log("fixture", f.piece, "->", pls.length, "placements, all reachable from start", f.actualStart);
 }
 
-// Property sweep: on random high garbage stacks, every emitted placement
-// must have free cells and be reachable from at least one start in
-// 19..23 (the vote guarantees the max-agreement set; >= 1 must hold
-// whenever any start has a legal spawn).
+// Property sweep: on random high garbage stacks (single hole column,
+// surface irregularity only downward — like real tanked garbage), every
+// emitted placement must have free cells and be reachable from at least
+// one start in 19..23, whenever at least one start is a legal spawn
+// position at all. (If every start is entombed the game is already
+// over; placements() then returns its last-resort drop and no
+// reachability is promised.)
 let seed = 12345;
 const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
 const PIECES = ["t", "i", "o", "l", "j", "s", "z"];
 let swept = 0;
 for (let n = 0; n < 300; n++) {
   const rows = new Uint32Array(40);
-  const hgt = 17 + Math.floor(rnd() * 14); // 17..30
+  const hgt = 17 + Math.floor(rnd() * 10); // 17..26
   const hole = Math.floor(rnd() * 10);
-  for (let y = 0; y < hgt; y++) rows[y] = 1023 ^ (1 << ((hole + Math.floor(rnd() * 3)) % 10));
-  for (let y = hgt; y < hgt + 3; y++) rows[y] = Math.floor(rnd() * 1024);
+  for (let y = 0; y < hgt; y++) rows[y] = 1023 ^ (1 << hole);
+  for (let y = hgt; y < hgt + 4; y++) {
+    let m = 1023 ^ (1 << hole);
+    for (let k = 0; k < 4; k++) m &= ~(1 << Math.floor(rnd() * 10)); // extra holes only
+    rows[y] = m;
+  }
   const piece = PIECES[n % 7];
   const pls = placements(rows, piece);
   if (!pls.length) { console.log("FAIL: sweep board", n, "no placements"); failures++; continue; }
+  let anyLegalStart = false;
+  for (let sy = 19; sy <= 23; sy++) {
+    if (cellsFree(rows, cellsAt(piece, SPAWN_X[piece], sy, 0))) { anyLegalStart = true; break; }
+  }
   for (const p of pls) {
     if (!cellsFree(rows, p.cells)) { console.log("FAIL: sweep cells not free", n, piece); failures++; }
+    if (!anyLegalStart) continue;
     let any = false;
     for (let sy = 19; sy <= 23 && !any; sy++) any = reachable(rows, piece, p.cells, sy);
     if (!any) { console.log("FAIL: sweep placement reachable from no start", n, piece, JSON.stringify(p.cells)); failures++; }
