@@ -551,7 +551,8 @@
      // break, and from breakEase rows (stack + waiting garbage) the cost fades to 0 at breakSafe instead of one step
      let bp=0;if(!special&&node.b2b>0&&!kills&&!danger){bp=P.b2bBreak;if(P.breakLow&&P.charging&&node.b2b<=P.chargeAt)bp+=P.breakLow;if(P.breakSingle&&r.lines===1)bp+=P.breakSingle;
       if(P.breakEase&&t0+node.pend>P.breakEase)bp*=Math.max(0,(P.breakSafe-(t0+node.pend))/(P.breakSafe-P.breakEase));rew-=bp;brk=true}
-     if(brk&&(combo>=P.breakRen||(r.lines===4&&combo>=2))){rew+=bp;brk=false}}
+     // a break made earlier on this line (node.brk) is paid back at the base b2bBreak, as before
+     if(brk&&(combo>=P.breakRen||(r.lines===4&&combo>=2))){rew+=bp||P.b2bBreak;brk=false}}
     // not while in a REN (user 2026-11-28: RENしてる時はしなくていい)
     if(P.tank&&pend>0&&atk>0&&!(P.tankMin&&node.combo>=2)){const h=heightsOf(rows);let top=0;for(let x=0;x<W;x++)if(h[x]>top)top=h[x];
      if(P.tankMin&&pend<P.tankMin){if(P.cancelSpin&&p.spin&&type!=='t')rew+=P.cancelSpin*Math.min(pend,atk)}

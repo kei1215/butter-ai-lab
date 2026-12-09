@@ -562,7 +562,8 @@ impl Tree {
                     if tr(pv(p::BREAK_EASE)) && hp > pv(p::BREAK_EASE) { bp *= ((pv(p::BREAK_SAFE) - hp) / (pv(p::BREAK_SAFE) - pv(p::BREAK_EASE))).max(0.0); }
                     rew -= bp; brk = true;
                 }
-                if brk && (combo as f64 >= pv(p::BREAK_REN) || (lines == 4 && combo >= 2)) { rew += bp; brk = false; }
+                // a break made earlier on this line (node.brk) is paid back at the base b2bBreak, as before
+                if brk && (combo as f64 >= pv(p::BREAK_REN) || (lines == 4 && combo >= 2)) { rew += if bp != 0.0 { bp } else { pv(p::B2B_BREAK) }; brk = false; }
             }
             let node = &self.nodes[ni as usize];
             if tr(pv(p::TANK)) && pend > 0.0 && atk > 0.0 && !(tr(pv(p::TANK_MIN)) && node.combo >= 2) {
