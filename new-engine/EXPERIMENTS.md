@@ -209,3 +209,23 @@ identical (0.190 vs 0.191).
    rather than at random moments.
 4. Only then: depth/WASM work, and the 100-seed milestone at ≥ ~0.45
    over 40 seeds.
+
+---
+
+# Phase 4 (2026-12-09) — measurement integrity, then the transition
+
+**Protocol (fixed for this phase):** all screening runs at **parallel 4**,
+the Mac's 1-minute load average recorded per run (the candidate is
+wall-clock budgeted; Butter is not — phase 3, rows 38–41). One change at
+a time; a config is kept only on its clean numbers. Attack composition
+from the raw per-game records, as in phase 3.
+
+| # | change vs previous | seeds | load | win rate | cand APP | topB2B | break lvl | msPerPiece avg | notes |
+|---|--------------------|-------|------|----------|----------|--------|-----------|----------------|-------|
+| 42 | Re-baseline: phase-2 endpoint defaults, block 1 | 20 (1–20) | 0.8 | 0.500 | 0.600 | 1.55 | 1.41 | 89.8 | miss 0. quad 31.4, tfull 11.1 lines/game, 107 pieces/game. (Phase 3's parallel-4 reading of the same block was 0.525.) |
+| 43 | Re-baseline, block 2 | 20 (21–40) | 4.5 | 0.425 | 0.578 | 1.43 | 1.52 | 89.8 | miss 0. Combined 40 seeds: **0.463** (phase 3's parallel-4 sample: 0.488; its 100-seed confirmation: 0.405). |
+| 44 | Re-screen `cashW` 0.5 (shelved in phase 3) | 20 + 20 | 5.0 / 3.3 | 0.450 / 0.575 | 0.619 / 0.665 | 1.75 / 1.85 | 1.43 / 1.43 | 89.8 | miss 0. Combined **0.513 ≥ 0.50** — the confirmation trigger fires. The mechanism's signature is intact on both blocks: APP up, tfull 14.4 / 17.6 per game (vs 11.1 / 9.0), survival 114 / 129 pieces (vs 107 / 104). NOT a load false negative after all — pending the 100-seed verdict. |
+| 45 | Re-screen chain pair (`chainAssetW` 8, `chainSurgeW` 20) | 20 + 20 | 4.1 / 4.6 | 0.550 / 0.325 | 0.590 / 0.571 | 1.65 / 1.45 | 1.33 / 1.50 | 89.9 | miss 0. Combined **0.438 < 0.463**, APP flat-to-down, break level unmoved, breaks/game down on block 2 (1.6 vs 2.0 — the hoarding signature). **Rejected under the clean protocol too** — a true negative, stays shelved. |
+| 46 | **100-seed confirmation of `cashW` 0.5** | 100 | 1.0 | **0.385** | 0.604 | 1.69 | 1.41 | 89.7 | **Rejected.** The 40-seed 0.513 did not hold (endpoint's own 100-seed level: 0.405). Volume gains are durable at 100 seeds (tfull 14.4 vs 11.0/game, APP 0.604 vs 0.593) and still do not convert to wins — phase 3's conclusion survives the clean protocol. **miss 4** (see below). |
+| — | Seed-block split of row 46's own raw data | 40 / 60 | — | 0.500 / 0.308 | — | — | — | — | **Seeds 1–40 are a systematically favourable subset for this engine** (0.500 within the same run vs 0.308 on seeds 41–100). This, not load, explains most of both 40→100-seed "collapses" (endpoint 0.488→0.405, cashW 0.513→0.385). Consequence: phase-4 keep/reject decisions for new mechanisms use **fresh seed blocks (41–80)**, paired against fresh baseline runs on the same blocks; seeds 1–40 readings are treated as upper bounds. |
+| — | **Correctness: miss 4 in row 46** | 100 | — | — | — | — | — | — | First nonzero miss of the phase (all rows 42–45: miss 0). 4 misses in 3 games — seed 80 (2, 156 pieces) and seed 96 both games (1 each, 111 pieces) — all long games, all candidate losses, ≈ 1 per 5,850 moves. Fits the phase-1 mechanism (a hold route invalidated when garbage tanks between the hold and the placement) and appeared only in the cashW run, whose lookahead plausibly raises hold usage in dangerous spots; the endpoint's 100-seed run had 0. Treated as a **correctness bug to investigate** (needs move-level logging), not noise. cashW is rejected on wins anyway; noted here so the bug is on record regardless of which config ships. |
