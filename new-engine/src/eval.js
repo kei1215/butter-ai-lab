@@ -74,16 +74,23 @@ export const DEFAULT_CONFIG = {
                        // but wins did not follow — 0.338 over 40 seeds at 0.5,
                        // 0.275 at 0.3, vs 0.363 for the endpoint. Volume is
                        // being spent at the wrong moments; shelved at 0.
-  chainAssetW: 8,      // leaf value of the LIVE b2b chain itself, per chain
+  chainAssetW: 0,      // leaf value of the LIVE b2b chain itself, per chain
                        // level (see evaluate): today a chain is only priced
                        // when a clear happens (chainKeep / break penalties),
                        // so the leaf treats a level-5 chain and a level-0
                        // board with the same stack as near-equal — the engine
                        // then breaks chains incidentally. Scaled by the
                        // board's continuation potential (tetrisPot + T-slot).
-  chainSurgeW: 20,     // per stored surge line (chain at/above chargeAt) in
+  chainSurgeW: 0,      // per stored surge line (chain at/above chargeAt) in
                        // the same chain-asset term: the surge is attack in
-                       // escrow and the leaf should know it is holding it
+                       // escrow and the leaf should know it is holding it.
+                       // Phase 3 (both knobs): at 8/20 the term was nearly
+                       // invisible (typical chains are level 1-3, worth a
+                       // handful of points); at 20/40 the engine hoarded
+                       // chains, cleared less, and attack volume fell
+                       // (quad 33.7 -> 26.2/game) for the same win rate.
+                       // Shelved at 0 — valuing chains does not create the
+                       // follow-up setups that sustain them.
   potFloor: 0,         // floor on the tetrisPot gate (standing credit for a
                        // ready well before an I is visible). Phase 3: 0.35
                        // made the engine cling to wells and cost ~8 points of

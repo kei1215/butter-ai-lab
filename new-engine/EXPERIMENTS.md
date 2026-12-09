@@ -142,3 +142,50 @@ identical (0.190 vs 0.191).
 | 33 | WS3: leaf cash-in lookahead (`cashW` 0.5) — best next-piece I/T cash reward, real attack accounting, discounted into every leaf score | 20 (1–20) | 0.425 | 0.577 | 1.43 | 90.8 | tfull 11.8/game, tShare 0.216. Best block-1 screen of phase 3; ms unchanged (heights computed once, shared with eval). |
 | 34 | WS3 confirmation, block 2 | 20 (21–40) | 0.250 | 0.582 | 1.48 | 90.7 | tfull 12.4/game. Combined 40 seeds **0.338 vs endpoint 0.363**: the mechanism does exactly what it says (APP +~0.015 and T-spin attack +~20% on BOTH blocks) but the wins do not follow — the extra attack is spent at moments that do not decide games. Not a keeper at 0.5. |
 | 35 | WS3 variant: `cashW` 0.3 | 20 + 20 | 0.350 / 0.200 | 0.554 / 0.581 | 1.32 / 1.35 | 90.8 / 90.6 | Combined 0.275 — worse than 0.5 despite equal-or-better volume (block-2 quad 38.4/game, pieces 121). Rejected; `cashW` shelved at 0 (code kept). Phase-3 pattern so far: every volume lever moves APP without moving wins — the deficit is *when* attack lands and how chains are managed, not how much is produced. |
+| 36 | WS4: chain-asset leaf term (`chainAssetW` 8, `chainSurgeW` 20, continuation-scaled by tetrisPot + T-slot) | 20 (1–20) | 0.325 | 0.562 | 1.50 | 90.8 | Direction right, dose invisible: break avg level 1.29 → 1.37, topB2B 1.35 → 1.50, pieces 118 — but typical chains are level 1–3, where the asset is worth only a few points against ~100-point move rewards. Win rate flat. |
+| 37 | WS4 variant: strong dose (`chainAssetW` 20, `chainSurgeW` 40) | 20 (1–20) | 0.350 | 0.527 | 1.20 | 91.0 | Same win rate as the endpoint with a worse profile: the engine protects chains by *not clearing* (breaks/game 2.2 → 1.4, quad 33.7 → 26.2/game, APP down). Rejected at both doses; both knobs shelved at 0 (code kept). |
+
+## Where it stands (2026-12-09, end of phase 3)
+
+- **No phase-3 workstream beat the phase-2 endpoint.** Best configuration
+  remains the phase-2 defaults (`{depth:7, beamWidth:48, budgetMs:90,
+  maxNodes:80000, tetrisPotW:45, singlePenalty:35, digW:18}`), win rate
+  **0.363 over 40 seeds**. The 0.45-over-40-seeds milestone was not met, so
+  no 100-seed confirmation was run. All four phase-3 terms
+  (`tspinPotW`, partial-credit `tetrisPot`/`potFloor`, `cashW`,
+  `chainAssetW`/`chainSurgeW`) are shelved at 0 with their code kept
+  behind the config knobs.
+- Every lever moved its *target metric* — WS3 raised APP and T-spin
+  attack on both blocks; WS4 nudged topB2B and break level — and none
+  moved win rate beyond noise. Producing more attack, or valuing chains
+  more, is not the binding constraint.
+- The sharpest contrast with Butter is **chain sustainment**: baseline
+  breaks its chains at average level **6.5** (mature chains, real surges),
+  the candidate at **1.3**. The candidate's chains die at level 1–2 not
+  because it chooses to break, but because after a tetris/T-spin there is
+  no follow-up B2B setup ready and a plain clear ends the streak. Butter
+  sustains streaks with quick-to-rebuild T-spin setups (tfull 0.442
+  lines/piece, much of it mid-chain).
+- Speed and reliability held all phase: msPerPiece ≈ 91 avg under
+  parallel load, miss 0 / noMove 0 in every phase-3 game. Workstream 5
+  (WASM port for depth 8) was not triggered — at depth 7 the budget is
+  not the binding constraint; search *content* is.
+
+## Phase-4 directions
+
+1. **Follow-up setup credit**: after a B2B clear inside the search, the
+   resulting board should be scored on its *next* B2B-clear potential
+   (tetrisPot / T-slot of the post-clear board, chain-level-scaled) —
+   i.e. price the streak, not the chain. This is the one mechanism phase 3
+   did not try: all four workstreams priced states, none priced the
+   clear → re-setup transition.
+2. **T-spin setups as a search primitive**: Butter's streaks ride on
+   T-slots that rebuild in 1–2 pieces. A dedicated setup bonus for
+   *one-piece-away* T-slots (near-slots) in the post-clear board, rather
+   than for formed slots on arbitrary boards (WS1's failed approach).
+3. **Surge timing**: the candidate's attack is spread evenly; Butter's
+   lands in bursts. Once chains sustain to 4+, revisit break pricing so
+   breaks happen into opponent pressure windows (defensive surge use)
+   rather than at random moments.
+4. Only then: depth/WASM work, and the 100-seed milestone at ≥ ~0.45
+   over 40 seeds.
