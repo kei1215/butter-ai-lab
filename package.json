@@ -6,6 +6,7 @@
     "bench": "node bench/match.mjs"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.25.0",
+    "tetris-fumen": "^1.1.3"
   }
 }
