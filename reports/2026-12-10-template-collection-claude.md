@@ -85,6 +85,7 @@
   2. 同じ Wiki の「実戦テンプレ一覧」(https://w.atwiki.jp/sasasa123/pages/23.html) と、「初心者におすすめのテンプレまとめ」(pages/1051.html) から、たどれるページ
   3. 同じ Wiki の「Could_WELL_Canon」のページ (オーナーが 2026-11-15 に保存したもの)
   4. Hard Drop Wiki の「Polymer T-Spins」(https://harddrop.com/wiki/Polymer_T-Spins)
+  - four.lol と shiwehi.com (スピンカウンター用に集めたところ)。集め方は `templates-data/crawl/` と `reports/2026-12-10-template-data-claude.md` を見てください
   5. 今の `opener-lib.json` / `mids.json` / `hd-mids.json` の名前で、上の 1〜4 に見つからないもの。名前で Wiki を探し、見つかれば取り直し、見つからなければ一覧に書いてください
 - 取り直した結果は、今のデータと名前で突き合わせて、「新しく増えた」「位置が変わった」「見つからなかった」を報告に分けて書いてください。
 - 今の Wiki は、プログラムからの取得に Cloudflare の確認画面 (「Just a moment...」) を返すことがあります。確認画面は突破しないでください。取れないページは、一覧に書いて報告してください。
