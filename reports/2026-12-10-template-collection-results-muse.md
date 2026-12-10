@@ -1555,3 +1555,78 @@ time): no page-fetch failures and no 429s.
   remain unexpanded on many pages; links inside are missed, noted on
   each affected page's harvest record. Nothing committed or pushed;
   the consolidated final PR is the next step.
+
+## Update 2026-12-11 — per-template generated fumens (`fumen` / `mirrorFumen`)
+
+Owner/Claude Code instruction: so the templates can be browsed as fumens,
+every entry now carries a generated `fumen`, and `mirrorFumen` for the
+mirrored form. These are **rebuilt from the checked book coordinates, never
+cut from the source site's fumen** (a source fumen may pack several shapes
+into one fumen or be truncated); `source.fumen` is untouched and remains
+the provenance record. Code: `bench/template-fumen.mjs` (generation +
+verification), `bench/add-template-fumens.mjs` (idempotent regeneration),
+and check 9 in `bench/check-templates.mjs`.
+
+Conventions:
+
+- 1 template = 1 fumen, one page per placed piece in `book` order; the
+  `then` firing pieces are the final page(s). Each page's field is the
+  cumulative board before that page's piece and the piece is the page
+  operation (rotation derived from the book cells; `then` pieces prefer
+  their declared `rot`), so field + operation is the cumulative board up
+  to and including that page. The field is written explicitly on every
+  page — 986 entries have full rows in the completed shape, and lock +
+  line-clear inheritance would destroy the schematic board.
+- Pre-existing cells (the gray base of the 1,173 `base:"gray"` entries,
+  and the pre-existing stack of 6 hand-authored mid forms) are drawn gray
+  from page 1. Flags are lock + colorize on every page, so placed pieces
+  keep their colors instead of graying out.
+- Fumen has no hold slot: an entry's `hold` (2 entries) is a page-1
+  comment `hold: L`, explicitly cleared on the next page (fumen comments
+  otherwise persist). A `then` page is commented `then: TSD` (the stored
+  spin label; 123 entries have a `then`) or `then: clear N` for a
+  non-spin firing piece.
+- The mirrored form mirrors piece types (j↔l, s↔z) and cells (x → 9−x),
+  base and hold included, then follows the same procedure.
+
+Derivations (owner addition): an entry with a stated derivation parent
+present in the file starts its fumen with the parent's page sequence, then
+continues into its own pieces, recursively (chain from the root), so
+viewing shows the derivation from the original. The first page of each
+derived segment is commented `derived from <parent name>`. Parent
+selection: `derivedFrom` also records similarity relations （類似/同形/同型）,
+which are not parents, so the parent is the first `derivedFrom` entry with
+a derivation-type relation （派生/亜種/組み換え/別形/派生・補完/逆バージョン/
+*ホールド版） whose name resolves to exactly one other entry in the file
+(name/en/names[].name; a same-name sibling shape counts). Counts over the
+54 `derivedFrom`-bearing entries: **8 carry a parent prefix** （グレートDDT
+×2, MKO積み亜種 → MKO積み, グリッターブローチ(Oホールド) →
+グリッターブローチ, TTパフェ ×2, Rough Studio Stacking ×2 — the three
+same-name pairs derive from each other, so their chains are
+cycle-truncated after one prefix segment, 6 entries in all); **29 are
+parent-not-in-file** and generated standalone (listed below); 16 state
+only similarity relations and are standalone (no parent claimed); 1 has
+no named relation. Parent-not-in-file (entry → named parent):
+開幕パフェ積み(中あけ型) → 開幕パフェ積み(中あけ型), 合掌TSDパフェ →
+More式合掌, アニィティメパフェ ×2 → アニィティメパフェ (IJ土台),
+にはち砲 → にはち砲, カルデラ積み → 確定火力派生1,
+Mr. T-Spin's STD → のそみ砲, やにやに積み → 3巡目 3パターン確定STSD,
+seicepsbuS enihcaM gniweS → 理想形 → 5巡目14段パフェ, 塩焼き砲4号 →
+塩焼き砲4号, 2(JT) ×2 → TRT砲, 七篠積み → HTSD,
+ファーストDT(Lホールド) → ファーストDT, ガムシロ積み → 確定STSD,
+山岳積み2号 → 山岳積み2号, Eliminated TST 2 → Eliminated TST 2,
+FF砲(別形) → FF砲, Cherry Cross'em → インペリアルクロス, ナズ砲２号 →
+TSD（例）, なんでもコメント欄/ログ ×2 → Rlif積みv3, 弾丸TST →
+6段パフェなどのパフェ重視のルート, ライトニングトリガー → DT砲,
+orioA砲 → Aoiro砲, Beta DDT → BT砲, テンプレ投稿関連欄/ログ →
+テンプレ投稿関連欄/ログ, くじらMTパフェ → DQ, SparkShade →
+6段パフェ後テンプレ.
+
+Verification (check 9, all entries, both orientations): decode each
+generated fumen and require every page's field, operation cells and piece
+type to reproduce the expected cumulative board cell-for-cell — parent
+prefix pages against the parent's book, the entry's own pages against its
+own book — plus the hold/then/derived comments. **2,236/2,236 entries
+pass, 0 exceptions** (no piece's cells failed to match an SRS rotation).
+24,420 pages in total across both orientations; fumen length avg 73.9
+chars, max 360. File size 4,666,552 → 5,077,615 bytes (+411,063).

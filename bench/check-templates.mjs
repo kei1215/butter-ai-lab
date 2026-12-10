@@ -20,6 +20,12 @@
 //      drawable under the 7-bag system and the stated `bag` numbers must match a
 //      feasible draw witness (bench/fumen-lib.mjs bagWitness). Skipped with a note
 //      for entries that carry no `bag` fields (hand-authored mid-game forms).
+//   9. Generated fumen round-trip (bench/template-fumen.mjs): every entry must
+//      carry `fumen` and `mirrorFumen`, rebuilt from the checked book
+//      coordinates (derivation parent pages first where a parent is in the
+//      file). Decoding must reproduce every page's cumulative board
+//      cell-for-cell, piece types included. Skipped with a note when
+//      tetris-fumen is not installed.
 // Usage: node bench/check-templates.mjs [path-to-wiki-templates.json]
 // Exit code 0 = all adopted checks pass.
 import { createRequire } from "node:module";
@@ -27,6 +33,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as lib from "./fumen-lib.mjs";
+import { verifyGenerated } from "./template-fumen.mjs";
 
 const require = createRequire(import.meta.url);
 const QUIZ = require(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "tools", "ai-coach", "quiz", "quiz-core.js"));
@@ -224,13 +231,27 @@ function mirrorEntry(e) {
   return m;
 }
 
-let allOk = true, passed = 0;
-for (const e of entries) {
+let allOk = true, passed = 0, check9Passed = 0;
+entries.forEach((e, idx) => {
   const r1 = checkEntry(e, e.name), r2 = checkEntry(mirrorEntry(e), e.name + " [mirror]");
-  const okE = r1.ok && r2.ok;
+  // check 9: generated fumen / mirrorFumen round-trip (needs the whole entry
+  // list: derivation parent pages are part of the generated fumen)
+  const notes9 = [];
+  let ok9 = true;
+  if (!fumenMod) {
+    notes9.push("check9 skipped (tetris-fumen not installed)");
+  } else {
+    for (const mirror of [false, true]) {
+      const fails = verifyGenerated(entries, idx, mirror ? e.mirrorFumen : e.fumen, fumenMod, mirror);
+      if (fails.length) { ok9 = false; notes9.push(...fails.map((f) => `check9${mirror ? " [mirror]" : ""}: ${f}`)); }
+    }
+    if (ok9) check9Passed++;
+  }
+  const okE = r1.ok && r2.ok && ok9;
   if (okE) passed++; else allOk = false;
   console.log(`${okE ? "PASS" : "FAIL"}  ${e.name}`);
-  for (const n of [...r1.notes, ...r2.notes.map((n) => "[mirror] " + n)]) console.log("    " + n);
-}
+  for (const n of [...r1.notes, ...r2.notes.map((n) => "[mirror] " + n), ...notes9]) console.log("    " + n);
+});
 console.log(`\n${passed}/${entries.length} entries pass (incl. mirror checks)`);
+if (fumenMod) console.log(`check9 (generated fumen round-trip): ${check9Passed}/${entries.length} entries pass`);
 process.exit(allOk ? 0 : 1);
