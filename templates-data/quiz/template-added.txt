@@ -1,0 +1,236 @@
+クイズに新しく追加したテンプレ（187 個、2026-11-30）
+
+■ Tスピンあり（撃つところまで）
+- ゴッドスピン その3（Godspin / Empty Field Setup）
+- ゴッドスピン その4（Godspin / Empty Field Setup）
+- ゴッドスピン その5（Godspin / Empty Field Setup）
+- 5分の1引いたら何もできない砲（1-5th End Cannon）  ※パフェ派生あり
+- 5分の1引いたら何もできない砲 その2（1-5th End Cannon）  ※パフェ派生あり
+- 5分の1引いたら何もできない砲 その3（1-5th End Cannon）  ※パフェ派生あり
+- 5% Cannon  ※パフェ派生あり
+- 5% Cannon その2（5% Cannon）  ※パフェ派生あり
+- 5% Cannon その3（5% Cannon）  ※パフェ派生あり
+- Beta DDT  ※パフェ派生あり
+- Beta DDT その2（Beta DDT）  ※パフェ派生あり
+- Beta DDT その3（Beta DDT）  ※パフェ派生あり
+- Captain Stacking  ※パフェ派生あり
+- DPC Setups  ※パフェ派生あり
+- DPC Setups その2（DPC Setups）  ※パフェ派生あり
+- DPC Setups その3（DPC Setups）  ※パフェ派生あり
+- 永劫回帰（Eternal return）
+- グラビティーTD（Gravity TD）  ※パフェ派生あり
+- グラビティーTD その2（Gravity TD）  ※パフェ派生あり
+- グラビティーTD その3（Gravity TD）  ※パフェ派生あり
+- 乾パン積み（Hardtack Stacking）
+- 乾パン積み その2（Hardtack Stacking）
+- はちみつ砲（Honey Cup）  ※パフェ派生あり
+- はちみつ砲 その2（Honey Cup）  ※パフェ派生あり
+- はちみつ砲 その3（Honey Cup）  ※パフェ派生あり
+- Kanagawa Stacking
+- Kanagawa Stacking その2（Kanagawa Stacking）
+- 山岳積み（Mountainous Stacking）  ※パフェ派生あり
+- 山岳積み その2（Mountainous Stacking）  ※パフェ派生あり
+- 山岳積み その3（Mountainous Stacking）  ※パフェ派生あり
+- 操作性TD（Operability TD）  ※パフェ派生あり
+- 操作性TD その2（Operability TD）  ※パフェ派生あり
+- 操作性TD その3（Operability TD）  ※パフェ派生あり
+- プレートTD（Plate TD）  ※パフェ派生あり
+- プレートTD その2（Plate TD）  ※パフェ派生あり
+- Polymer T-Spins  ※パフェ派生あり
+- Polymer T-Spins その2（Polymer T-Spins）  ※パフェ派生あり
+- Polymer T-Spins その3（Polymer T-Spins）  ※パフェ派生あり
+- Reliable TSD  ※パフェ派生あり
+- 迷走砲（Stray Cannon）  ※パフェ派生あり
+- 迷走砲 その2（Stray Cannon）  ※パフェ派生あり
+- 迷走砲 その3（Stray Cannon）  ※パフェ派生あり
+- タンドリーチキン積み（Tandoori Chicken Stacking）  ※パフェ派生あり
+- タンドリーチキン積み その2（Tandoori Chicken Stacking）  ※パフェ派生あり
+- タンドリーチキン積み その3（Tandoori Chicken Stacking）  ※パフェ派生あり
+- Tsar Cannon  ※パフェ派生あり
+- 待月積み（Waiting Moon Stacking）  ※パフェ派生あり
+- 待月積み その2（Waiting Moon Stacking）  ※パフェ派生あり
+- 待月積み その3（Waiting Moon Stacking）  ※パフェ派生あり
+- Yackspin
+- Yamaha Stacking  ※パフェ派生あり
+- Yamaha Stacking その2（Yamaha Stacking）  ※パフェ派生あり
+- ：-0 Stacking  ※パフェ派生あり
+- ：-0 Stacking その2（：-0 Stacking）  ※パフェ派生あり
+
+■ Tスピンなし（組むところまで）
+- ADT Opener 2
+- ADT Opener 3  ※パフェ派生あり
+- ADT Spin
+- Acidic MT  ※パフェ派生あり
+- Appl Cannon  ※パフェ派生あり
+- Appl Cannon その2（Appl Cannon）  ※パフェ派生あり
+- Bamboo TSM  ※パフェ派生あり
+- Basic MT
+- Basic MT その2（Basic MT）
+- Basic MT その3（Basic MT）
+- Breakerspin  ※パフェ派生あり
+- CHATEAUpener  ※パフェ派生あり
+- Camel
+- Can Opener
+- Can Opener その2（Can Opener）
+- Chargespin  ※パフェ派生あり
+- Chargespin その2（Chargespin）  ※パフェ派生あり
+- Chargespin v2  ※パフェ派生あり
+- Chargespin v3
+- Colinspin  ※パフェ派生あり
+- Cope Opener
+- Crowbar  ※パフェ派生あり
+- Crowbar その2（Crowbar）  ※パフェ派生あり
+- Curveball
+- Deagle
+- Dolphin  ※パフェ派生あり
+- DoubleYou  ※パフェ派生あり
+- DoubleYou その2（DoubleYou）  ※パフェ派生あり
+- DoubleYou その3（DoubleYou）  ※パフェ派生あり
+- Emilia Cannon  ※パフェ派生あり
+- Emilia Cannon その2（Emilia Cannon）  ※パフェ派生あり
+- Exoq  ※パフェ派生あり
+- Fiddlesworth
+- Fiddlesworth その2（Fiddlesworth）
+- First  ※パフェ派生あり
+- Friendship  ※パフェ派生あり
+- Furry Spin
+- Glacier  ※パフェ派生あり
+- Hachispin  ※パフェ派生あり
+- Hachispin その2（Hachispin）  ※パフェ派生あり
+- Halo
+- Hamburger その2（Hamburger）
+- Hamburger その3（Hamburger）
+- Hart  ※パフェ派生あり
+- Hart その2（Hart）  ※パフェ派生あり
+- Hummingbird その2（Hummingbird）  ※パフェ派生あり
+- Hyper Fractal その2（Hyper Fractal）
+- Hyper Fractal その3（Hyper Fractal）
+- Icebreaker  ※パフェ派生あり
+- Illumination SD  ※パフェ派生あり
+- Imaginary Spin  ※パフェ派生あり
+- Imperial Cross
+- Imperial Cross その2（Imperial Cross）
+- Imperial Cross その3（Imperial Cross）
+- Inno Cannon  ※パフェ派生あり
+- Kampo Stacking
+- Kermfuffle
+- Kermfuffle その2（Kermfuffle）
+- けよるパフェ（Keyor PC）  ※パフェ派生あり
+- LaundrySpin  ※パフェ派生あり
+- Levitation  ※パフェ派生あり
+- Levitation その2（Levitation）  ※パフェ派生あり
+- あうり（MDPC）  ※パフェ派生あり
+- Mainspring Tower
+- Mainspring Tower その2（Mainspring Tower）
+- Mainspring Tower その3（Mainspring Tower）
+- Mandelbrot
+- Misfire
+- Mons  ※パフェ派生あり
+- 月長石砲（Moonstone Cannon）  ※パフェ派生あり
+- Muffin TSS
+- Nakamuraa's Voracity  ※パフェ派生あり
+- New Freezer  ※パフェ派生あり
+- Nusespin  ※パフェ派生あり
+- Old Freezer  ※パフェ派生あり
+- Old Key  ※パフェ派生あり
+- Omnispin  ※パフェ派生あり
+- Opener  ※パフェ派生あり
+- Opener その2（Opener）  ※パフェ派生あり
+- Pensilspin  ※パフェ派生あり
+- Phoenix Cannon
+- Pinwheel  ※パフェ派生あり
+- Potatospin  ※パフェ派生あり
+- RG PC Spin  ※パフェ派生あり
+- Ridge Spin  ※パフェ派生あり
+- SDPC Spin  ※パフェ派生あり
+- SDT砲（SDT Cannon）
+- ST Stacking Setups
+- ST Stacking Setups その2（ST Stacking Setups）
+- ST Stacking Setups その3（ST Stacking Setups）
+- STSD+
+- SSTシップ（Sailboat）  ※パフェ派生あり
+- SSTシップ その2（Sailboat）  ※パフェ派生あり
+- SeaL  ※パフェ派生あり
+- Seagull Special  ※パフェ派生あり
+- Seagull Special その2（Seagull Special）  ※パフェ派生あり
+- 天衣無砲（Seamless TST）  ※パフェ派生あり
+- Secspin
+- Shipwreck Galleon Stacking  ※パフェ派生あり
+- Single Triple Double その2（Single Triple Double）  ※パフェ派生あり
+- Single Triple Double その3（Single Triple Double）  ※パフェ派生あり
+- Sirius Spin  ※パフェ派生あり
+- Skim Cannon  ※パフェ派生あり
+- ケズリス積み（Skiris Stacking）  ※パフェ派生あり
+- Spachispin  ※パフェ派生あり
+- Spachispin その2（Spachispin）  ※パフェ派生あり
+- リスタート砲（Speedboat）  ※パフェ派生あり
+- Stickfin  ※パフェ派生あり
+- Stickspin  ※パフェ派生あり
+- Stitch  ※パフェ派生あり
+- Submarine  ※パフェ派生あり
+- Submarine その2（Submarine）  ※パフェ派生あり
+- Submarine その3（Submarine）  ※パフェ派生あり
+- Super T-Spin Double
+- Super T-Spin Double その2（Super T-Spin Double）
+- シュアFD（Sure FD）  ※パフェ派生あり
+- TZR Opener
+- TeaL  ※パフェ派生あり
+- テクニカルTSS（Technical TSS）  ※パフェ派生あり
+- テクニカルTSS その2（Technical TSS）  ※パフェ派生あり
+- Tenespin  ※パフェ派生あり
+- Tidal Waves  ※パフェ派生あり
+- Trapeze  ※パフェ派生あり
+- VriwGurs  ※パフェ派生あり
+- VriwGurs その2（VriwGurs）  ※パフェ派生あり
+- Whirlpoo
+- Wrench PC  ※パフェ派生あり
+- XZ砲（XZ Cannon）  ※パフェ派生あり
+- Yoshihiro SD Setups
+- Yoshihiro SD Setups その2（Yoshihiro SD Setups）
+- Yoshihiro SD Setups その3（Yoshihiro SD Setups）
+- You式メカニカルTSD（You's Mechanical TSD）  ※パフェ派生あり
+- Zaptor Stacking  ※パフェ派生あり
+
+# 2026-12-01 Hard Drop: Miscellaneous / Perfect Clear techniques / Perfect Clear openers / Combo techniques (テンプレ検索のみ、T-spin なし)
+Cat cannon (Cat cannon)
+Cat cannon その2 (Cat cannon)
+Cat cannon その3 (Cat cannon)
+Meteor's Path (Meteor's Path)
+Meteor's Path その2 (Meteor's Path)
+Meteor's Path その3 (Meteor's Path)
+Shape Openers (Shape Openers)
+Shape Openers その2 (Shape Openers)
+Shape Openers その3 (Shape Openers)
+Snail opener (Snail opener)
+Grace System (Grace System) PC
+Grace System その2 (Grace System) PC
+Jaws (Jaws) PC
+Luna special (Luna special) PC
+Perfect clear (Perfect clear) PC
+Perfect Clear Opener (Perfect Clear Opener) PC
+Perfect Clear Opener その2 (Perfect Clear Opener) PC
+Second Perfect Clear (Second Perfect Clear) PC
+Second Perfect Clear その2 (Second Perfect Clear) PC
+SDパフェ (SingleYou) PC
+Tetris Perfect Clear (Tetris Perfect Clear) PC
+Tetris Perfect Clear その2 (Tetris Perfect Clear) PC
+曇りのち晴れ (Cloudy and Later Sunny) PC
+Glass Shard Cannon (Glass Shard Cannon) PC
+Guardian Angel Spin (Guardian Angel Spin) PC
+Hardester Spin (Hardester Spin) PC
+Jigsaw PC Loop (Jigsaw PC Loop) PC
+JIT PC (JIT PC) PC
+Table Flip (Table Flip) PC
+Table Flip v2 (Table Flip v2) PC
+Table Flip v2 その2 (Table Flip v2) PC
+Duck Tss (Duck Tss) PC
+邪砲 (Evil Cannon) PC
+Fish Opener (Fish Opener)
+Fractal (Fractal)
+Horse Opener (Horse Opener)
+Koispin (Koispin) PC
+MD-PC (MD-PC) PC
+ST Spin (ST Spin) PC
+Setspin (Setspin) PC
+Sus Opener (Sus Opener)
+ZOSタワー (ZOS Tower) PC
