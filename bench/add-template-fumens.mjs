@@ -22,6 +22,16 @@ const sizeBefore = statSync(file).size;
 
 const exceptions = [];
 let pages = 0, lenSum = 0, lenMax = 0;
+// parent pointers identify the parent entry by its generated fumen
+// (bench/add-derived-parents.mjs); regeneration can change that fumen
+// (e.g. a typed startFrom base redraws a prefix segment), so resolve each
+// pointer to an entry index now and rewrite it after regeneration.
+const parentRefs = entries.map((e, idx) => {
+  if (!e.parent) return null;
+  const hits = entries.map((p, j) => [p, j]).filter(([p, j]) => j !== idx && p.fumen === e.parent.fumen);
+  if (hits.length !== 1) exceptions.push(`${e.name}: parent fumen resolves to ${hits.length} entries before regeneration`);
+  return hits.length === 1 ? hits[0][1] : null;
+});
 entries.forEach((e, idx) => {
   delete e.fumen; delete e.mirrorFumen;
   for (const mirror of [false, true]) {
@@ -36,6 +46,9 @@ entries.forEach((e, idx) => {
       exceptions.push(`${e.name}${mirror ? " [mirror]" : ""}: ${String(err).slice(0, 120)}`);
     }
   }
+});
+entries.forEach((e, idx) => {
+  if (parentRefs[idx] !== null) e.parent.fumen = entries[parentRefs[idx]].fumen;
 });
 if (exceptions.length) {
   console.error(`${exceptions.length} exception(s); file NOT written:`);

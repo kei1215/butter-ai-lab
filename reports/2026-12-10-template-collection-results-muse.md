@@ -1630,3 +1630,110 @@ own book — plus the hold/then/derived comments. **2,236/2,236 entries
 pass, 0 exceptions** (no piece's cells failed to match an SRS rotation).
 24,420 pages in total across both orientations; fumen length avg 73.9
 chars, max 360. File size 4,666,552 → 5,077,615 bytes (+411,063).
+
+## Update 2026-12-11 — derived-template `parent` / `startFrom`
+
+Request: `reports/2026-12-11-derived-templates-claude.md` (main) — for the
+derived templates excluded from the search site, identify the single parent
+template in the file and the typed board the derivation starts from, read
+from the original source fumen; list derivations whose parent is not in the
+collected data instead of forcing a match.
+
+Count correction first: in `wiki-templates.json`, entries whose
+`derivedFrom` states relation 派生 number **27 in total, of which 20 have a
+gray base** (`base:"gray"`); the other 7 have no pre-existing cells at all,
+so there is no starting board to continue from and no fields were added
+（グレートDDT [stage pages 3–4], ナズ砲２号, なんでもコメント欄/ログ ×2,
+弾丸TST, テンプレ投稿関連欄/ログ, SparkShade). グレートDDT is 2 entries
+in the file, 1 of them gray-base — not 6. The work below covers the 20
+gray-base entries.
+
+### Schema
+
+- `startFrom: {kind: "completed"|"afterFire", rows: [string, ...]}` — the
+  typed starting board, top row first, piece-type letters (`iotszjl`) and
+  `.` for empty, never gray. `completed` = parent shape as built (book
+  placed, not yet fired); `afterFire` = after the parent's `then` piece
+  fires and full rows clear. The cells are exactly the entry's
+  pre-existing (base) cells, with types read from the entry's own source
+  fumen (pages up to the stage's first page; field / field+operation /
+  after-clear boards whose positions are exactly the base cells).
+- `parent: {name, fumen}` — the single other entry in the file whose
+  completed/afterFire board equals `startFrom` cell-for-cell, types
+  included; identified uniquely by its generated `fumen`.
+- Generated `fumen`/`mirrorFumen` now draw the base typed (not gray) for
+  entries carrying `startFrom`.
+- Tooling: `bench/add-derived-parents.mjs` (recomputes the fields
+  idempotently, prints the resolved/unresolved table, refuses to write if a
+  resolved book fails checks 1–8 on top of its `startFrom`),
+  `bench/template-fumen.mjs` (schema helpers), check 10 in
+  `bench/check-templates.mjs` (startFrom cells == base cells, no gray;
+  book passes checks 1–8 on top of startFrom, mirror included; parent
+  resolves uniquely by fumen and its completed/afterFire board ==
+  startFrom cell-for-cell, mirrored too). `startFrom` without `parent` is
+  allowed and means the parent stage is not in the file.
+
+### Resolved: 3 of 20 gray-base entries carry `startFrom`; 1 also `parent`
+
+- **グレートDDT** (stage pages 6–7) — `parent` = the other グレートDDT
+  entry (stage pages 3–4), `startFrom.kind = "afterFire"` (8 cells, read
+  from source pages 3–4: the parent's TSD fires and the residue is the
+  base). Parent afterFire board == startFrom cell-for-cell, mirror too.
+  This is the entry whose generated fumen page 1 previously showed the
+  gray base after the parent prefix; the derived segment now starts from
+  the typed residue.
+- **にはち砲** — `startFrom` only (`afterFire`, 14 cells, source page 3
+  「3巡目」 after its T-spin clears). No entry in the file has this
+  completed/afterFire board: the parent stage exists only as earlier
+  pages of the same source fumen and was never adopted as an entry.
+- **くじらMTパフェ** — `startFrom` only (`afterFire`, 18 cells, source
+  page 1 「1巡目」 after clear). Same parent situation as にはち砲.
+
+Parent search was by board equality over all 2,236 entries (completed and
+afterFire boards), not by name — consistent with the request's finding
+that name lookup matches 0. Only グレートDDT matched.
+
+### Unresolved: 17 gray-base entries (parent/startFrom not established)
+
+For these, the source fumen does not establish the starting board typed:
+the residue is already gray when the fumen starts (earlier bags are not
+shown), so cell types would have to be guessed. No fields added; they stay
+out of the site for now. Types established / base cells, from the source
+fumen:
+
+| entry | typed / base | note |
+|---|---|---|
+| 開幕パフェ積み（中あけ型） | 18/34 | residue gray from page 1 |
+| カルデラ積み | 20/48 | fumen starts at 「2巡目終了時」, gray |
+| Mr. T-Spin's STD | 27/34 | 7 residue cells pre-grayed |
+| やにやに積み | 21/34 | 13 residue cells pre-grayed |
+| seicepsbuS enihcaM gniweS | 19/34 | page 1 is the gray residue board |
+| 塩焼き砲4号 | 0/26 | page 1 「2巡目終了時」 all gray |
+| 2(JT) ×2 | 0/26 | page 1 「2(JT)妥協形3巡目」 all gray |
+| 七篠積み | 27/44 | 17 residue cells pre-grayed |
+| ガムシロ積み | 0/26 | base positions never appear as a whole board in the source fumen (S-piece animation pages; gray subset only) |
+| 山岳積み2号 | 0/26 | 「2巡後 …の地形」 boards all gray |
+| Eliminated TST 2 | 20/24 | 4 residue cells pre-grayed |
+| Cherry Cross'em | 24/34 | 10 residue cells pre-grayed |
+| TTパフェ (pages 3–4) | 16/34 | 18 residue cells pre-grayed |
+| TTパフェ (pages 2–3) | 0/26 | page 1 all gray |
+| Rough Studio Stacking ×2 | 24/44, 19/44 | 8巡目 residue partly pre-grayed (earlier pages schematic/gray) |
+
+Archive check: the other fumens collected from the same wiki pages
+(`fumen-archive.jsonl`, 129 records for these pages) were also searched
+for a typed board on the base positions. None fully types any of the 17;
+the only improvement is 山岳積み2号 (another fumen on its page types
+17/26 cells, still 9 gray). Resolving the rest needs source material
+showing the earlier bags typed (e.g. the parent template's own build
+fumen), or adopting the parent stages as entries in their own right —
+neither was forced here.
+
+### Verification
+
+Full checker re-run after the change (`node bench/check-templates.mjs`,
+single process, check 1 active): **2,236/2,236 entries pass checks 1–10
+incl. mirrors; check 9 round-trip 2,236/2,236; check 10 (parent/startFrom)
+3/3 entries carrying the fields pass.** Regenerating fumens is idempotent
+(`add-derived-parents.mjs` then `add-template-fumens.mjs` reproduces the
+file byte-for-byte; the latter now rewrites `parent.fumen` pointers when a
+parent's generated fumen changes). File size 5,077,615 → 5,078,280 bytes.

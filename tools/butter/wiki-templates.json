@@ -379494,8 +379494,8 @@
     "note": "fumen label: 3巡パフェ派生"
    }
   ],
-  "fumen": "v115@UhA8FeD8BeC8KepIJvhF2JJK6IXAJsLJzHJFGYNAU9?sJElsCSASY9tCkAAAA9ggWIegWIehWxDEeQaDAAeAPCAQaJ?eXMYsAkIS5D2oSTAS4NXEvE98AwXHDBQzcRA1dc9BDYHDBQ?pHSA1ds2BY2xwCvhFSSYAAmHJxOJMFJTEJFLYNAU9sJElsC?SASY9tCkAAAA",
-  "mirrorFumen": "v115@XhA8DeC8BeD8JeJEJvhFSNJ++I0CJPLJzEJlGYNAU9?sJElsCSASY9tCkAAAAGhgHIegHQaEeBPhHQaCAwDAeDAJe0?KYsAkIS5D2oSTAS4NXEvE98AwXHDBQzcRA1dc9BDYHDBQpH?SA1ds2BY2xwCvhF2OYAACFJxRJvHJTIJlLYNAU9sJElsCSA?SY9tCkAAAA"
+  "fumen": "v115@UhAtFeRpBtBei0KepIJvhF2JJK6IXAJsLJzHJFGYNA?U9sJElsCSASY9tCkAAAA9ggWIegWIehWxDEeQaxSBPAeAPi?HQaJeXMYsAkIS5D2oSTAS4NXEvE98AwXHDBQzcRA1dc9BDY?HDBQpHSA1ds2BY2xwCvhFSSYAAmHJxOJMFJTEJFLYNAU9sJ?ElsCSASY9tCkAAAA",
+  "mirrorFumen": "v115@XhQ4DeilBeR4RpJeJEJvhFSNJ++I0CJPLJzEJlGYNA?U9sJElsCSASY9tCkAAAAGhgHIegHQaEeBPhHQaiWwDAexDx?SJe0KYsAkIS5D2oSTAS4NXEvE98AwXHDBQzcRA1dc9BDYHD?BQpHSA1ds2BY2xwCvhF2OYAACFJxRJvHJTIJlLYNAU9sJEl?sCSASY9tCkAAAA"
  },
  {
   "name": "グレートDDT",
@@ -379720,8 +379720,19 @@
     "note": "fumen label: 3巡パフェ派生"
    }
   ],
-  "fumen": "v115@vhGXMJSSJmHJxOJMFJTEJFLYNAU9sJElsCSASY9tCk?AAAAUhAtFexwBtBeilKepIYsAkIS5D2oSTAS4NXEvE98AwX?HDBQzcRA1dc9BDYHDBQpHSA1ds2BY2xwCvhF2JYAAK6IXAJ?sLJzHJFGYNAU9sJElsCSASY9tCkAAAA",
-  "mirrorFumen": "v115@vhG0KJ2OJCFJxRJvHJTIJlLYNAU9sJElsCSASY9tCk?AAAAXhwhDei0BexhxwJeJEYsAkIS5D2oSTAS4NXEvE98AwX?HDBQzcRA1dc9BDYHDBQpHSA1ds2BY2xwCvhFSNYAA++I0CJ?PLJzEJlGYNAU9sJElsCSASY9tCkAAAA"
+  "parent": {
+   "name": "グレートDDT",
+   "fumen": "v115@UhAtFeRpBtBei0KepIJvhF2JJK6IXAJsLJzHJFGYNA?U9sJElsCSASY9tCkAAAA9ggWIegWIehWxDEeQaxSBPAeAPi?HQaJeXMYsAkIS5D2oSTAS4NXEvE98AwXHDBQzcRA1dc9BDY?HDBQpHSA1ds2BY2xwCvhFSSYAAmHJxOJMFJTEJFLYNAU9sJ?ElsCSASY9tCkAAAA"
+  },
+  "startFrom": {
+   "kind": "afterFire",
+   "rows": [
+    "...z......",
+    "oozz..jjj."
+   ]
+  },
+  "fumen": "v115@vhNXMJSSJmHJxOJMFJTEJFLYNAU9sJElsCSASY9tCk?AAAApIYsAkIS5D2oSTAS4NXEvE98AwXHDBQzcRA1dc9BDYH?DBQpHSA1ds2BY2xwC2JYAAK6IXAJsLJzHJFGYNAU9sJElsC?SASY9tCkAAAA",
+  "mirrorFumen": "v115@vhN0KJ2OJCFJxRJvHJTIJlLYNAU9sJElsCSASY9tCk?AAAAJEYsAkIS5D2oSTAS4NXEvE98AwXHDBQzcRA1dc9BDYH?DBQpHSA1ds2BY2xwCSNYAA++I0CJPLJzEJlGYNAU9sJElsC?SASY9tCkAAAA"
  },
  {
   "name": "すり鉢TSD",
@@ -383843,8 +383854,18 @@
     "note": "fumen label: 2巡目IO→L → 高火力5巡目パフェ派生 (3巡目4巡目不確定)"
    }
   ],
-  "fumen": "v115@8gA8IeA8IeA8BeB8AeA8AeA8AeA8CeA8AeE8JeM5Iv?hDTAJJGJaIJ2OJogAtHeAtJeAtBeRpwhBeglgWHegWBeg0A?exwAeA8AeA8Ceg0gWCeA8Aeg0KevEJogAtHeAtJeAtQ4AeR?pwhBeglgWBeQ4EegWBeQaAexwAeA8AeA8CeQagWCeA8Aeg0?KeFHYNAU9sJElsCSASY9tCkAAAA",
-  "mirrorFumen": "v115@zgA8IeA8IeA8IeA8AeA8AeA8AeB8BeE8AeA8Mev1Iv?hDTCJpGJuEJSSJfgQ4JeQ4HewhJeQag0BewhRpDegHIeA8A?eA8AexwAeglAeglAeA8CegHglKeMIJfgQ4JeQ4HewhJeQag?0BewhRpAeAtBegHEeAtCeA8AeA8AexwAegWAeglAeA8CegH?gWKelFYNAU9sJElsCSASY9tCkAAAA"
+  "startFrom": {
+   "kind": "afterFire",
+   "rows": [
+    ".........i",
+    ".........i",
+    ".........i",
+    "..ll.j.z.i",
+    "...l.jzzss"
+   ]
+  },
+  "fumen": "v115@8gwhIewhIewhBehlAeg0AeAtAewhCeglAeg0BtR4Je?M5IvhDTAJJGJaIJ2OJogAtHeAtJewSBeRpwhBeglgWHegWB?eg0AeRaAeg0AeAtCeg0AtCeAtAewwg0JevEJogAtHeAtJew?SQ4AeRpwhBeglgWBeQ4EegWBeQaAeRaAeg0AeAtCeQaAtCe?AtAewwg0JeFHYNAU9sJElsCSASY9tCkAAAA",
+  "mirrorFumen": "v115@zgwhIewhIewhIewhAeQ4AeglAeh0BeBtR4glAeg0Me?v1IvhDTCJpGJuEJSSJfgQ4JeQ4HegHJeQag0BewhRpDegHI?eQ4AeglAeRpAeglQpgWAeQ4CeAPglKeMIJfgQ4JeQ4HegHJ?eQag0BewhRpAeAtBegHEeAtCeQ4AeglAeRpAegWQpgWAeQ4?CeAPgWKelFYNAU9sJElsCSASY9tCkAAAA"
  },
  {
   "name": "AT砲",
@@ -402423,8 +402444,17 @@
     "note": "fumen label: 派生一覧 2巡目特殊屋根TST → 3巡目パフェ率90.56%"
    }
   ],
-  "fumen": "v115@FhB8GeC8AeA8DeD8AeA8AeG8Jex9IvhFT0IXCJOJJi?6IUGJNKYNAU9sJElsCSASY9tC0AAAA",
-  "mirrorFumen": "v115@9gB8HeC8GeD8DeA8AeG8AeA8Kex6IvhFTwI0AJ6NJG?+I3GJ9MYNAU9sJElsCSASY9tC0AAAA"
+  "startFrom": {
+   "kind": "afterFire",
+   "rows": [
+    "........ss",
+    ".......ssi",
+    ".j....llli",
+    ".j.tzzlooi"
+   ]
+  },
+  "fumen": "v115@FhR4GeR4whAeg0DeilwhAeg0AewwBtglRpwhJex9Iv?hFT0IXCJOJJi6IUGJNKYNAU9sJElsCSASY9tC0AAAA",
+  "mirrorFumen": "v115@9gBtHewhBtGewhi0DeglAewhRpg0R4wwAeglKex6Iv?hFTwI0AJ6NJG+I3GJ9MYNAU9sJElsCSASY9tC0AAAA"
  },
  {
   "name": "SparkShade",

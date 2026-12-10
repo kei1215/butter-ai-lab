@@ -17,7 +17,8 @@
 //     board (986 entries have full rows after the book).
 //   - Pre-existing cells (rows cells covered by neither book nor then — the
 //     gray base of base:"gray" entries, and the pre-existing stack of the few
-//     hand-authored mid forms) are drawn gray from page 1.
+//     hand-authored mid forms) are drawn gray from page 1, except entries
+//     carrying a typed startFrom (see below), whose base is drawn typed.
 //   - Fumen has no hold slot: the entry's `hold` is recorded as a page comment
 //     "hold: L" on page 1 (the hold happens before the first placement).
 //     Comments are explicitly cleared on the next page (fumen comments
@@ -52,7 +53,27 @@
 // type to reproduce the expected cumulative board cell-for-cell — parent
 // prefix pages against the parent's book, the entry's own pages against its
 // own book.
-import { boardFromStrLines, mirrorType } from "./fumen-lib.mjs";
+//
+// Derived-template parent/startFrom (Claude Code request, 2026-12-11,
+// reports/2026-12-11-derived-templates-claude.md): an entry whose derivation
+// starting board is established by its source fumen carries
+//   startFrom: {kind: "completed"|"afterFire", rows: [string, ...]}
+// where rows is the typed starting board, top row first, piece-type letters
+// (iotszjl) and "." for empty — never gray. "completed" = the parent shape
+// as built (book placed, not yet fired); "afterFire" = after the parent's
+// `then` piece fires and full rows clear. The startFrom cells are exactly
+// the entry's pre-existing (base) cells, with types. When the parent
+// template itself is in the file, the entry also carries
+//   parent: {name, fumen}
+// naming the single parent entry (identified uniquely by its generated
+// fumen); check 10 of bench/check-templates.mjs verifies that the parent's
+// completed/afterFire board equals startFrom cell-for-cell (mirror too) and
+// that the derived book passes checks 1-8 on top of startFrom. Entries
+// whose starting board the source fumen does not establish typed (residue
+// already gray when the fumen starts) carry neither field; they are listed
+// in the collection report, never guessed. When startFrom is present, the
+// generated fumen draws the base typed instead of gray.
+import { boardFromStrLines, clearFullRows, mirrorBoard, mirrorType } from "./fumen-lib.mjs";
 
 const ROTATIONS = ["spawn", "right", "reverse", "left"];
 const DERIVATION_RELATIONS = new Set(["派生", "亜種", "組み換え", "別形", "派生/補完", "逆バージョン", "Lホールド版", "Oホールド版"]);
@@ -70,7 +91,60 @@ export function baseCellsOf(e) {
   return base;
 }
 
+// ---------- parent / startFrom boards ----------
+// Typed starting board of an entry carrying startFrom, as a Map "x,y" -> type.
+// Returns null when the entry has no startFrom; throws on a malformed one.
+export function startFromBoard(e) {
+  if (!e.startFrom) return null;
+  const { kind, rows } = e.startFrom;
+  if (kind !== "completed" && kind !== "afterFire") throw new Error(`startFrom.kind ${JSON.stringify(kind)} is not completed/afterFire`);
+  if (!Array.isArray(rows) || !rows.length || rows.some((r) => typeof r !== "string" || r.length !== 10)) {
+    throw new Error("startFrom.rows must be an array of 10-character strings, top row first");
+  }
+  const board = new Map();
+  rows.forEach((row, i) => {
+    const y = rows.length - 1 - i;
+    for (let x = 0; x < 10; x++) {
+      const ch = row[x];
+      if (ch === ".") continue;
+      if (!"iotszjl".includes(ch)) throw new Error(`startFrom cell ${x},${y} is ${JSON.stringify(ch)}, not a piece type (gray/unknown is not allowed)`);
+      board.set(x + "," + y, ch);
+    }
+  });
+  return board;
+}
+// Board -> startFrom rows (top row first, "." empty). Height = highest cell + 1.
+export function boardRows(board) {
+  let maxY = -1;
+  for (const k of board.keys()) maxY = Math.max(maxY, Number(k.split(",")[1]));
+  const rows = [];
+  for (let y = maxY; y >= 0; y--) {
+    let row = "";
+    for (let x = 0; x < 10; x++) row += board.get(x + "," + y) || ".";
+    rows.push(row);
+  }
+  return rows;
+}
+// An entry's completed board: pre-existing cells (typed startFrom when
+// present, gray "x" otherwise) + book. With `then`, plus the firing pieces.
+export function completedBoardOf(e, withThen = false) {
+  const board = startFromBoard(e) || new Map(baseCellsOf(e).map(([x, y]) => [x + "," + y, "x"]));
+  for (const p of e.book) for (const [x, y] of p.c) board.set(x + "," + y, p.t);
+  if (withThen) for (const p of e.then || []) for (const [x, y] of p.c) board.set(x + "," + y, p.t);
+  return board;
+}
+// Board after the entry fires its `then` piece(s) and full rows clear.
+export function afterFireBoardOf(e) {
+  return clearFullRows(completedBoardOf(e, true)).board;
+}
+export function parentBoardOf(parent, kind, mirror = false) {
+  const board = kind === "afterFire" ? afterFireBoardOf(parent) : completedBoardOf(parent, false);
+  return mirror ? mirrorBoard(board) : board;
+}
+
 // The entry reduced to what a fumen needs, in the requested orientation.
+// base is [[x, y, type], ...]: typed from startFrom when present, gray "x"
+// otherwise.
 export function oriented(e, mirror = false) {
   const mx = ([x, y]) => (mirror ? [9 - x, y] : [x, y]);
   const mt = (t) => (mirror ? mirrorType(t) : t);
@@ -81,7 +155,11 @@ export function oriented(e, mirror = false) {
       rot: mirror && t.rot !== undefined ? (t.rot === 1 ? 3 : t.rot === 3 ? 1 : t.rot) : t.rot,
     })),
   ];
-  return { base: baseCellsOf(e).map(mx), pieces, hold: e.hold ? mt(e.hold) : null };
+  const typed = startFromBoard(e);
+  const base = typed
+    ? [...typed].map(([k, t]) => { const [x, y] = k.split(",").map(Number); const [mx2, my] = mx([x, y]); return [mx2, my, mt(t)]; })
+    : baseCellsOf(e).map(([x, y]) => { const [mx2, my] = mx([x, y]); return [mx2, my, "x"]; });
+  return { base, pieces, hold: e.hold ? mt(e.hold) : null };
 }
 
 // ---------- derivation parents ----------
@@ -208,7 +286,7 @@ export function buildPages(entries, idx, fumenMod, mirror = false) {
   let board = null, boardEntry = null;
   return plan.map((pg) => {
     if (pg.entryIndex !== boardEntry) {
-      board = new Map(pg.o.base.map(([x, y]) => [x + "," + y, "x"]));
+      board = new Map(pg.o.base.map(([x, y, t]) => [x + "," + y, t]));
       boardEntry = pg.entryIndex;
     }
     const field = fumenMod.Field.create();
@@ -252,7 +330,7 @@ export function verifyGenerated(entries, idx, code, fumenMod, mirror = false) {
     const want = plan[i];
     if (!want) return;
     if (want.entryIndex !== boardEntry) {
-      board = new Map(want.o.base.map(([x, y]) => [x + "," + y, "x"]));
+      board = new Map(want.o.base.map(([x, y, t]) => [x + "," + y, t]));
       boardEntry = want.entryIndex;
     }
     let field;

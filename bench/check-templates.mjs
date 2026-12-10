@@ -26,6 +26,18 @@
 //      file). Decoding must reproduce every page's cumulative board
 //      cell-for-cell, piece types included. Skipped with a note when
 //      tetris-fumen is not installed.
+//  10. Derived-template parent/startFrom (bench/template-fumen.mjs schema,
+//      bench/add-derived-parents.mjs): an entry carrying `startFrom` must
+//      have its typed cells exactly on its pre-existing (base) cells, no
+//      gray/unknown cells, and its book must pass checks 1-8 on top of
+//      startFrom (mirror included, via fumen-lib checkEntryWithMirror). An
+//      entry carrying `parent` must also carry startFrom, the parent must
+//      resolve to exactly one other entry by its generated fumen (name
+//      matching), and the parent's completed board (kind "completed") or
+//      afterFire board (kind "afterFire": completed + then, rows cleared)
+//      must equal startFrom cell-for-cell, types included — mirrored too.
+//      startFrom without parent is allowed (parent stage not in the file;
+//      listed in the collection report).
 // Usage: node bench/check-templates.mjs [path-to-wiki-templates.json]
 // Exit code 0 = all adopted checks pass.
 import { createRequire } from "node:module";
@@ -33,7 +45,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as lib from "./fumen-lib.mjs";
-import { verifyGenerated } from "./template-fumen.mjs";
+import { verifyGenerated, startFromBoard, parentBoardOf, baseCellsOf } from "./template-fumen.mjs";
 
 const require = createRequire(import.meta.url);
 const QUIZ = require(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "tools", "ai-coach", "quiz", "quiz-core.js"));
@@ -231,7 +243,46 @@ function mirrorEntry(e) {
   return m;
 }
 
-let allOk = true, passed = 0, check9Passed = 0;
+// check 10: derived-template parent/startFrom (see header). Returns fails[].
+function check10(e, idx) {
+  const fails = [];
+  if (!e.startFrom && !e.parent) return fails;
+  if (e.parent && !e.startFrom) fails.push("check10: parent present but startFrom missing");
+  let start = null;
+  try { start = startFromBoard(e); } catch (err) { fails.push("check10: " + String(err.message || err)); }
+  if (start) {
+    const basePos = new Set(baseCellsOf(e).map(([x, y]) => x + "," + y));
+    if (start.size !== basePos.size || [...start.keys()].some((k) => !basePos.has(k))) {
+      fails.push(`check10: startFrom cells (${start.size}) are not exactly the entry's base cells (${basePos.size})`);
+    }
+    // book passes checks 1-8 on top of startFrom (mirror included)
+    const expected = new Map(start);
+    for (const p of e.book) for (const [x, y] of p.c) expected.set(x + "," + y, p.t);
+    for (const p of e.then || []) for (const [x, y] of p.c) expected.set(x + "," + y, p.t);
+    for (const f of lib.checkEntryWithMirror(e, { startBoard: start, expectedBoard: expected })) {
+      fails.push("check10 (book on startFrom): " + f);
+    }
+  }
+  if (e.parent && start) {
+    const hits = entries.map((p, j) => [p, j]).filter(([p, j]) => j !== idx && p.fumen === e.parent.fumen);
+    if (hits.length !== 1) {
+      fails.push(`check10: parent fumen resolves to ${hits.length} entries, expected exactly 1`);
+    } else {
+      const [parent] = hits[0];
+      if (parent.name !== e.parent.name) fails.push(`check10: parent name ${JSON.stringify(e.parent.name)} != resolved entry name ${JSON.stringify(parent.name)}`);
+      for (const mirror of [false, true]) {
+        const want = mirror ? lib.mirrorBoard(start) : start;
+        const got = parentBoardOf(parent, e.startFrom.kind, mirror);
+        if (got.size !== want.size || [...want].some(([k, v]) => got.get(k) !== v)) {
+          fails.push(`check10${mirror ? " [mirror]" : ""}: parent ${e.startFrom.kind} board != startFrom cell-for-cell`);
+        }
+      }
+    }
+  }
+  return fails;
+}
+
+let allOk = true, passed = 0, check9Passed = 0, check10Count = 0, check10Passed = 0;
 entries.forEach((e, idx) => {
   const r1 = checkEntry(e, e.name), r2 = checkEntry(mirrorEntry(e), e.name + " [mirror]");
   // check 9: generated fumen / mirrorFumen round-trip (needs the whole entry
@@ -247,11 +298,15 @@ entries.forEach((e, idx) => {
     }
     if (ok9) check9Passed++;
   }
-  const okE = r1.ok && r2.ok && ok9;
+  // check 10: parent/startFrom where present
+  const fails10 = check10(e, idx);
+  if (e.startFrom || e.parent) { check10Count++; if (!fails10.length) check10Passed++; }
+  const okE = r1.ok && r2.ok && ok9 && !fails10.length;
   if (okE) passed++; else allOk = false;
   console.log(`${okE ? "PASS" : "FAIL"}  ${e.name}`);
-  for (const n of [...r1.notes, ...r2.notes.map((n) => "[mirror] " + n), ...notes9]) console.log("    " + n);
+  for (const n of [...r1.notes, ...r2.notes.map((n) => "[mirror] " + n), ...notes9, ...fails10]) console.log("    " + n);
 });
 console.log(`\n${passed}/${entries.length} entries pass (incl. mirror checks)`);
 if (fumenMod) console.log(`check9 (generated fumen round-trip): ${check9Passed}/${entries.length} entries pass`);
+console.log(`check10 (parent/startFrom): ${check10Passed}/${check10Count} entries carrying parent/startFrom pass`);
 process.exit(allOk ? 0 : 1);
