@@ -59,6 +59,20 @@ function checkEntry(e, label) {
   const fail = (m) => { ok = false; notes.push("FAIL: " + m); };
   const then = e.then || [];
   const base = baseOf(e), book = e.book, H = e.rows.length;
+  // gray-base entries (owner rule: gray = free-fill foundation): the base must
+  // exist, and the gray region must have no gaps (no empty cell enclosed
+  // within/under it) in the completed board.
+  if (e.base === "gray") {
+    if (!base.length) fail("base is 'gray' but the entry has no base cells");
+    const occ = new Map();
+    base.forEach(([x, y]) => occ.set(x + "," + y, "x"));
+    book.forEach((p) => p.c.forEach(([x, y]) => occ.set(x + "," + y, p.t)));
+    then.forEach((t) => t.c.forEach(([x, y]) => occ.set(x + "," + y, t.t)));
+    const gaps = lib.grayGaps(occ);
+    if (gaps.length) fail(`gray base has enclosed gaps at ${gaps.slice(0, 4).map((c) => c.join(",")).join(" ")} (${gaps.length})`);
+  } else if (e.base !== undefined) {
+    fail(`unknown base kind: ${e.base}`);
+  }
   // check 2
   const seen = new Map();
   const put = (cells, tag) => { for (const [x, y] of cells) { const k = x + "," + y; if (seen.has(k)) fail(`overlap at ${k} (${seen.get(k)} vs ${tag})`); seen.set(k, tag); } };
@@ -151,7 +165,7 @@ function checkEntry(e, label) {
         book.forEach((p) => p.c.forEach(([x, y]) => mine.set(x + "," + y, p.t)));
         then.forEach((t) => t.c.forEach(([x, y]) => mine.set(x + "," + y, t.t)));
         const mismatchOf = (expected) => {
-          for (const [k, v] of expected) { const mv = mine.get(k); if (mv === undefined) return "missing " + k; if (mv !== "x" && mv !== v) return `type at ${k}: fumen ${v} vs entry ${mv}`; }
+          for (const [k, v] of expected) { const mv = mine.get(k); if (mv === undefined) return "missing " + k; if (e.base === "gray" ? mv !== v : (mv !== "x" && mv !== v)) return `type at ${k}: fumen ${v} vs entry ${mv}`; }
           if (mine.size !== expected.size) return `cell count ${mine.size} vs fumen ${expected.size}`;
           return null;
         };

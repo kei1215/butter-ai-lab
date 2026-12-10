@@ -23,6 +23,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { decoder, Mino } from 'tetris-fumen';
 import * as lib from './fumen-lib.mjs';
+import { createArchiver, archiveRecord, normalizeFumen } from './fumen-archive.mjs';
 
 const WORK = process.env.TPL_WORK || (process.env.HOME + '/workspace/template-collect-work');
 const REPO = new URL('..', import.meta.url).pathname;
@@ -39,7 +40,7 @@ const bodyOf = (url) => { const r = man.get(url); if (!r) return null; try { ret
 const CAND_CACHE = WORK + '/state/candidates.json';
 let candidates = null;
 if (process.env.BUILD_CANDIDATES === '1' || !existsSync(CAND_CACHE)) {
-const FUMEN_RE = /[vmd]1(?:15|05|10)@[A-Za-z0-9+/=]+(?:\?[A-Za-z0-9+/=]+)*/g;
+const FUMEN_RE = /[vmdD]1(?:15|05|10)@[A-Za-z0-9+/=]+(?:\?[A-Za-z0-9+/=]+)*/g;
 const fumenCands = new Map(); // clean fumen -> {names: [{name, page}], fumen}
 const boardCands = new Map(); // rows key -> {names: [{name, page}], rows}
 function addFumen(name, page, fumen) {
@@ -169,24 +170,56 @@ function findOrder(pieces, startBoard) {
   }
   return dfs(new Map(startBoard)) ? order : null;
 }
+// Gray-base fix-up (owner rule): gray cells are a free-fill foundation, kept
+// as pre-existing base — recorded in `rows` (cells covered by neither book nor
+// then) and flagged with base: "gray" so the class stays visible in the data.
+function applyBase(entry, base) {
+  if (!base || !base.size) return entry;
+  entry.base = 'gray';
+  const rows = [...(entry.rows || [])];
+  for (const [k] of base) {
+    const y = Number(k.split(',')[1]);
+    while (rows.length <= y) rows.push(0);
+    rows[y] |= 1 << Number(k.split(',')[0]);
+  }
+  entry.rows = rows;
+  // `empty` must stay the same length as `rows` (the checker recomputes it at
+  // rows length); a base taller than the book would otherwise truncate it.
+  const empty = [...(entry.empty || [])];
+  while (empty.length < rows.length) empty.push(0);
+  entry.empty = empty;
+  return entry;
+}
 function entryFromBoard(board, meta) {
-  const gray = [...board.entries()].filter(([, v]) => v === 'x');
-  if (gray.length) return { error: `gray terrain cells (${gray.length}) are not expressible in the entry format` };
-  if (board.size > 120) return { error: `board too large (${board.size} cells) for partition analysis` };
+  // gray cells = free-fill base (owner rule); only the colored cells are book
+  const { base, colored } = lib.splitBase(board);
+  if (base.size) {
+    const gaps = lib.grayGaps(board);
+    if (gaps.length) return { error: `gray base has enclosed gaps (${gaps.length})` };
+  }
+  if (colored.size > 120) return { error: `board too large (${colored.size} cells) for partition analysis` };
   const ctl = {};
-  const parts = partitions(board, 2, ctl);
+  const parts = partitions(colored, 2, ctl);
   if (ctl.exhausted) return { error: 'partition search space too large to prove uniqueness' };
   if (!parts.length) return { error: 'board does not partition into tetrominoes' };
   if (parts.length > 1) return { error: 'piece partition is ambiguous (more than one valid partition)' };
   const pieces = parts[0];
   if (pieces.length < 2) return { error: 'fewer than 2 pieces' };
-  const order = findOrder(pieces, new Map());
+  const order = findOrder(pieces, base);
   if (!order) return { error: 'no placement order passes support + reachability' };
-  const stage = { startBoard: new Map(), placements: order.map((i) => pieces[i]), clearPiece: null, startPage: 0, endPage: 0 };
-  return lib.entryFromStage(stage, meta);
+  const stage = { startBoard: base, placements: order.map((i) => pieces[i]), clearPiece: null, startPage: 0, endPage: 0 };
+  const out = lib.entryFromStage(stage, meta);
+  if (out.entry) applyBase(out.entry, base);
+  return out;
 }
 
 // ---------- conversion ----------
+// Parsed-fumen archive (owner rule): every fumen we decode is also saved in
+// fully parsed form to $TPL_WORK/fumen-archive.jsonl, with the canonical
+// v115-normalized string (original mode letter kept as `origMode` metadata).
+const archiver = createArchiver(WORK + '/fumen-archive.jsonl');
+let archivedNew = 0;
+const hostOf = (u) => { try { return new URL(u).hostname; } catch { return null; } };
 const SLICE = process.env.SLICE || null;
 const MERGE_ONLY = process.env.MERGE_ONLY === '1';
 let candList = candidates;
@@ -219,53 +252,70 @@ for (const cand of candList) {
       else emit(entry);
       continue;
     }
+    const canonN = normalizeFumen(cand.fumen);
+    const canon = canonN ? canonN.fumen : cand.fumen;
     let pages;
-    try { pages = decoder.decode(cand.fumen); }
+    try { pages = decoder.decode(canon); }
     catch (e) {
-      if (/Unsupported/.test(String(e))) { fumenUnsupported++; needsCheck.push({ name: first.name, page: first.page, reason: 'fumen version not supported by tetris-fumen (' + cand.fumen.slice(0, 5) + '...)', fumen: cand.fumen.slice(0, 60) }); }
-      else { fumenDecodeFail++; needsCheck.push({ name: first.name, page: first.page, reason: 'fumen decode failed: ' + String(e).slice(0, 60), fumen: cand.fumen.slice(0, 60) }); }
+      if (/Unsupported/.test(String(e))) { fumenUnsupported++; needsCheck.push({ name: first.name, page: first.page, reason: 'fumen version not supported by tetris-fumen (' + canon.slice(0, 5) + '...)', fumen: canon.slice(0, 60) }); }
+      else { fumenDecodeFail++; needsCheck.push({ name: first.name, page: first.page, reason: 'fumen decode failed: ' + String(e).slice(0, 60), fumen: canon.slice(0, 60) }); }
       continue;
     }
-    if (pages.length > 80) { needsCheck.push({ name: first.name, page: first.page, reason: `fumen too long (${pages.length} pages)`, fumen: cand.fumen.slice(0, 60) }); continue; }
+    if (archiver.add(archiveRecord({ site: hostOf(first.page), page: first.page, name: first.name }, cand.fumen, pages, { hold: meta.hold, origMode: cand.origMode }))) archivedNew++;
+    if (pages.length > 80) { needsCheck.push({ name: first.name, page: first.page, reason: `fumen too long (${pages.length} pages)`, fumen: canon.slice(0, 60) }); continue; }
     if (pages.length === 1) {
       const board = lib.boardFromStrLines(pages[0].field.str({ reduced: false }).split('\n'));
-      meta.source = { page: first.page, fumen: cand.fumen, pages: [1, 1] };
+      meta.source = { page: first.page, fumen: canon, pages: [1, 1] };
       const { entry, error } = entryFromBoard(board, meta);
-      if (error) { needsCheck.push({ name: first.name, page: first.page, reason: 'single-page fumen: ' + error, fumen: cand.fumen.slice(0, 60) }); continue; }
+      if (error) { needsCheck.push({ name: first.name, page: first.page, reason: 'single-page fumen: ' + error, fumen: canon.slice(0, 60) }); continue; }
       const fails = lib.checkEntryWithMirror(entry, { startBoard: new Map(), expectedBoard: board });
       if (fails.length) needsCheck.push({ name: first.name, page: first.page, reason: 'check failed: ' + fails[0] });
       else emit(entry);
       continue;
     }
     const { stages, needsCheck: stageNc } = lib.fumenStages(pages, Mino);
-    for (const nc of stageNc) needsCheck.push({ name: first.name, page: first.page, reason: 'fumen pages ' + nc.pages.join('-') + ': ' + nc.reason, fumen: cand.fumen.slice(0, 60) });
-    if (!stages.length && !stageNc.length) needsCheck.push({ name: first.name, page: first.page, reason: 'fumen produced no stages', fumen: cand.fumen.slice(0, 60) });
+    for (const nc of stageNc) needsCheck.push({ name: first.name, page: first.page, reason: 'fumen pages ' + nc.pages.join('-') + ': ' + nc.reason, fumen: canon.slice(0, 60) });
+    if (!stages.length && !stageNc.length) needsCheck.push({ name: first.name, page: first.page, reason: 'fumen produced no stages', fumen: canon.slice(0, 60) });
     stages.forEach((st, si) => {
       let stage = st;
       if (st.startBoard.size) {
-        const gray = [...st.startBoard.values()].filter((v) => v === 'x').length;
-        if (gray) { needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1}: fumen stage starts from a pre-drawn board with ${gray} gray terrain cells (not expressible)`, fumen: cand.fumen.slice(0, 60) }); return; }
-        if (st.startBoard.size > 120) { needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1}: pre-drawn board too large (${st.startBoard.size} cells)`, fumen: cand.fumen.slice(0, 60) }); return; }
-        const ctl2 = {};
-        const parts = partitions(st.startBoard, 2, ctl2);
-        if (ctl2.exhausted) { needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1}: pre-drawn board partition search space too large`, fumen: cand.fumen.slice(0, 60) }); return; }
-        if (parts.length !== 1) { needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1}: pre-drawn board partition ${parts.length === 0 ? 'impossible' : 'ambiguous'}`, fumen: cand.fumen.slice(0, 60) }); return; }
-        const order = findOrder(parts[0], new Map());
-        if (!order) { needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1}: pre-drawn board has no valid placement order`, fumen: cand.fumen.slice(0, 60) }); return; }
-        stage = { ...st, startBoard: new Map(), placements: [...order.map((i) => parts[0][i]), ...st.placements] };
+        // gray cells in the stage's starting board = free-fill base (owner
+        // rule); gray that sequential graying resolved from earlier pages'
+        // operations is already colored again in the resolved start board.
+        const { base, colored } = lib.splitBase(st.startBoard);
+        if (base.size) {
+          const fb = new Map(st.startBoard);
+          for (const p of st.placements) for (const [x, y] of p.c) fb.set(x + ',' + y, p.t);
+          if (st.clearPiece) for (const [x, y] of st.clearPiece.c) fb.set(x + ',' + y, st.clearPiece.t);
+          const gaps = lib.grayGaps(fb);
+          if (gaps.length) { needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1}: gray base has enclosed gaps (${gaps.length})`, fumen: canon.slice(0, 60) }); return; }
+        }
+        if (colored.size > 120) { needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1}: pre-drawn board too large (${colored.size} cells)`, fumen: canon.slice(0, 60) }); return; }
+        if (colored.size) {
+          const ctl2 = {};
+          const parts = partitions(colored, 2, ctl2);
+          if (ctl2.exhausted) { needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1}: pre-drawn board partition search space too large`, fumen: canon.slice(0, 60) }); return; }
+          if (parts.length !== 1) { needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1}: pre-drawn board partition ${parts.length === 0 ? 'impossible' : 'ambiguous'}`, fumen: canon.slice(0, 60) }); return; }
+          const order = findOrder(parts[0], base);
+          if (!order) { needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1}: pre-drawn board has no valid placement order`, fumen: canon.slice(0, 60) }); return; }
+          stage = { ...st, startBoard: base, placements: [...order.map((i) => parts[0][i]), ...st.placements] };
+        } else {
+          stage = { ...st, startBoard: base };
+        }
       }
-      const m2 = { ...meta, source: { page: first.page, fumen: cand.fumen, pages: [stage.startPage + 1, stage.endPage + 1] } };
+      const m2 = { ...meta, source: { page: first.page, fumen: canon, pages: [stage.startPage + 1, stage.endPage + 1] } };
       const { entry, error } = lib.entryFromStage(stage, m2);
-      if (error) { needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1}: ` + error, fumen: cand.fumen.slice(0, 60) }); return; }
+      if (error) { needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1}: ` + error, fumen: canon.slice(0, 60) }); return; }
+      applyBase(entry, stage.startBoard);
       const fails = lib.checkEntryWithMirror(entry, { startBoard: entry._startBoard, expectedBoard: entry._expected });
-      if (fails.length) needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1} check failed: ` + fails[0], fumen: cand.fumen.slice(0, 60) });
+      if (fails.length) needsCheck.push({ name: first.name, page: first.page, reason: `stage ${si + 1} check failed: ` + fails[0], fumen: canon.slice(0, 60) });
       else emit(entry);
     });
   } catch (e) {
     needsCheck.push({ name: first.name, page: first.page, reason: 'conversion error: ' + String((e && e.message) || e).slice(0, 80) });
   }
 }
-console.log('adopted (pre-dedupe):', adopted.length, 'needsCheck:', needsCheck.length);
+console.log('adopted (pre-dedupe):', adopted.length, 'needsCheck:', needsCheck.length, 'archive records total:', archiver.size, '(new this run:', archivedNew + ')');
 const stripInternal = (e) => { const { _expected, _startBoard, ...rest } = e; return rest; };
 if (SLICE) {
   const [a, b] = SLICE.split('-').map(Number);
@@ -285,8 +335,13 @@ if (MERGE_ONLY) {
 // ---------- shape dedupe (names merged, shapes distinct) ----------
 const shapeKey = (e) => {
   const cells = [];
-  for (const p of e.book) for (const [x, y] of p.c) cells.push(x + ',' + y + ':' + p.t);
-  for (const p of e.then || []) for (const [x, y] of p.c) cells.push(x + ',' + y + ':' + p.t + '!');
+  const covered = new Set();
+  for (const p of e.book) for (const [x, y] of p.c) { cells.push(x + ',' + y + ':' + p.t); covered.add(x + ',' + y); }
+  for (const p of e.then || []) for (const [x, y] of p.c) { cells.push(x + ',' + y + ':' + p.t + '!'); covered.add(x + ',' + y); }
+  // base cells (rows bits covered by neither book nor then) are part of the
+  // shape identity for gray-base entries: same book on a different base is a
+  // different template.
+  (e.rows || []).forEach((bits, y) => { for (let x = 0; x < 10; x++) if ((bits >> x & 1) && !covered.has(x + ',' + y)) cells.push(x + ',' + y + ':x'); });
   return cells.sort().join(' ');
 };
 const byShape = new Map();
@@ -308,6 +363,7 @@ for (const group of byShape.values()) {
   const out = { name: first.name, names, stage: first.stage, source: first.source, mirror: true, book: first.book, then: first.then, rows: first.rows, empty: first.empty };
   if (first.en) out.en = first.en;
   if (first.hold) out.hold = first.hold;
+  if (first.base) out.base = first.base;
   finalEntries.push(out);
 }
 const nameCount = new Map();

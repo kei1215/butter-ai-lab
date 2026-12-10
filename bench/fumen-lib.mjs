@@ -373,6 +373,49 @@ export function checkEntryWithMirror(e, ctx = {}) {
   return fails;
 }
 
+// ---------- gray (base) helpers ----------
+// Owner rule: gray cells in a source diagram/fumen are a free-fill foundation
+// ("fill it flat with anything"), the same role as '#' in hd-mids — unless the
+// gray is sequential graying (see fumenStages), where the identity comes from
+// earlier pages' operations. A gray region is a valid foundation iff it has
+// no gaps: no empty cell enclosed within/under the gray region. A gap is an
+// empty cell that cannot be reached by flood-filling empty space from above
+// the board AND has a gray cell somewhere above it in its column.
+// board: Map "x,y" -> type ('x' = gray). Returns the list of gap cells [x,y].
+export function grayGaps(board) {
+  if (!board.size) return [];
+  let maxY = -1;
+  for (const k of board.keys()) { const y = Number(k.split(',')[1]); if (y > maxY) maxY = y; }
+  const seen = new Set();
+  const stack = [];
+  for (let x = 0; x < W; x++) stack.push([x, maxY + 1]);
+  while (stack.length) {
+    const [x, y] = stack.pop();
+    if (x < 0 || x >= W || y < 0 || y > maxY + 1) continue;
+    const k = key(x, y);
+    if (seen.has(k) || board.has(k)) continue;
+    seen.add(k);
+    stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+  }
+  const gaps = [];
+  for (let x = 0; x < W; x++) {
+    let grayAbove = false;
+    for (let y = maxY; y >= 0; y--) {
+      const v = board.get(key(x, y));
+      if (v === 'x') { grayAbove = true; continue; }
+      if (v !== undefined) continue;
+      if (grayAbove && !seen.has(key(x, y))) gaps.push([x, y]);
+    }
+  }
+  return gaps;
+}
+// Split a board into its gray base cells and its colored cells.
+export function splitBase(board) {
+  const base = new Map(), colored = new Map();
+  for (const [k, v] of board) (v === 'x' ? base : colored).set(k, v);
+  return { base, colored };
+}
+
 // ---------- fumen -> stages ----------
 // pages: tetris-fumen decoded pages. Returns {stages, needsCheck: [{pages, reason}]}
 // A stage = {startBoard, placements: [{t, c}], clearPiece: {t,c}|null, pageRange: [a,b]}
@@ -384,45 +427,80 @@ export function fumenStages(pages, Mino) {
   } catch (e) {
     // some fumens (e.g. multi-solution sets from newer editors) contain page fields
     // tetris-fumen cannot render; nothing about them is derivable -> needsCheck
-    return { stages: [], needsCheck: [{ pages: [1, pages.length], reason: 'fumen page field not readable by tetris-fumen (' + String(e).slice(0, 60) + ')' }] };
+    return { stages: [], needsCheck: [{ pages: [1, pages.length], reason: 'fumen page field not readable by tetris-fumen (' + String(e).slice(0, 60) + ')' }], grayResolved: 0 };
+  }
+  // Sequential graying (owner rule): later pages often re-draw earlier steps'
+  // pieces in gray (color removed for display). A cell that turns gray keeps
+  // the identity given by the earlier operation that placed it — it is a book
+  // piece, not free-fill base. Only gray present on the first page of a stage
+  // with no operation history is free-fill base. `resolved[i]` is page i's
+  // board with graying undone; transitions are validated against the raw page
+  // modulo graying (a raw 'x' accepts any resolved color at that cell).
+  let grayResolved = 0;
+  const matchModuloGraying = (cand, raw) => {
+    let grayed = 0;
+    for (const [k, v] of raw) {
+      const cv = cand.get(k);
+      if (cv === undefined) return -1;
+      if (v === 'x') { if (cv !== 'x') grayed++; }
+      else if (cv !== v) return -1;
+    }
+    for (const k of cand.keys()) if (!raw.has(k)) return -1;
+    return grayed;
+  };
+  const resolved = [boards[0]];
+  const trans = []; // per page i: {piece, lines} | null
+  for (let i = 0; i < pages.length - 1; i++) {
+    const B = resolved[i], N = boards[i + 1];
+    const op = pages[i].operation;
+    let piece = null, ok = false, lines = 0, candidate = null;
+    const tryCandidate = (placed, pc) => {
+      const g0 = matchModuloGraying(placed, N);
+      if (g0 >= 0) { candidate = placed; grayResolved += g0; return true; }
+      const cleared = clearFullRows(placed);
+      if (cleared.lines) {
+        const g1 = matchModuloGraying(cleared.board, N);
+        if (g1 >= 0) { candidate = cleared.board; lines = cleared.lines; grayResolved += g1; return true; }
+      }
+      return false;
+    };
+    if (op) {
+      try {
+        const cells = Mino.from(op).positions().map((p) => [p.x, p.y]);
+        const placed = new Map(B); for (const [x, y] of cells) placed.set(key(x, y), op.type.toLowerCase());
+        if (tryCandidate(placed)) { piece = { t: op.type.toLowerCase(), c: cells }; ok = true; }
+      } catch { /* fall through to diff */ }
+    }
+    if (!ok) {
+      // diff-based: added cells must be exactly one piece; cells that merely
+      // turned gray are neither added nor removed (identity from history)
+      const added = [], removed = [];
+      for (const [k, v] of N) {
+        if (!B.has(k)) { if (v !== 'x') added.push([k, v]); else removed.push([k, v]); }
+        else if (B.get(k) !== v && v !== 'x') removed.push([k, v]);
+      }
+      for (const [k, v] of B) if (!N.has(k)) removed.push([k, v]);
+      if (added.length === 4 && new Set(added.map(([, v]) => v)).size === 1) {
+        const placed = new Map(B);
+        for (const [k, v] of added) placed.set(k, v);
+        const pc = { t: added[0][1], c: added.map(([k]) => k.split(',').map(Number)) };
+        if (tryCandidate(placed, pc)) { piece = pc; ok = true; }
+      }
+    }
+    trans.push(ok ? { piece, lines } : null);
+    resolved.push(ok ? candidate : N);
   }
   const stages = [], needsCheck = [];
   let cur = null; // {startBoard, startPage, placements}
-  const openStage = (i) => { cur = { startBoard: boards[i], startPage: i, placements: [] }; };
+  const openStage = (i) => { cur = { startBoard: resolved[i], startPage: i, placements: [] }; };
   const closeStage = (endPage, clearPiece, lines) => {
     if (cur && (cur.placements.length || clearPiece)) stages.push({ ...cur, endPage, clearPiece: clearPiece || null, lines: lines || 0 });
     cur = null;
   };
   openStage(0);
   for (let i = 0; i < pages.length - 1; i++) {
-    const B = boards[i], N = boards[i + 1];
-    const op = pages[i].operation;
-    let piece = null, ok = false, lines = 0;
-    if (op) {
-      try {
-        const cells = Mino.from(op).positions().map((p) => [p.x, p.y]);
-        const placed = new Map(B); for (const [x, y] of cells) placed.set(key(x, y), op.type.toLowerCase());
-        if (boardsEqual(placed, N)) { piece = { t: op.type.toLowerCase(), c: cells }; ok = true; }
-        else {
-          const cleared = clearFullRows(placed);
-          if (cleared.lines && boardsEqual(cleared.board, N)) { piece = { t: op.type.toLowerCase(), c: cells }; ok = true; lines = cleared.lines; }
-        }
-      } catch { /* fall through to diff */ }
-    }
-    if (!ok) {
-      // diff-based: added cells must be exactly one piece; removed must be exactly the cleared rows
-      const added = [], removed = [];
-      for (const [k, v] of N) if (!B.has(k)) added.push([k, v]);
-      for (const [k, v] of B) if (!N.has(k)) removed.push([k, v]);
-      if (added.length === 4 && new Set(added.map(([, v]) => v)).size === 1 && added[0][1] !== 'x') {
-        const placed = new Map(B);
-        for (const [k, v] of added) placed.set(k, v);
-        const cleared = clearFullRows(placed);
-        if (!removed.length && boardsEqual(placed, N)) { piece = { t: added[0][1], c: added.map(([k]) => k.split(',').map(Number)) }; ok = true; }
-        else if (cleared.lines && boardsEqual(cleared.board, N)) { piece = { t: added[0][1], c: added.map(([k]) => k.split(',').map(Number)) }; ok = true; lines = cleared.lines; }
-      }
-    }
-    if (!ok) {
+    const tr = trans[i];
+    if (!tr) {
       // messy transition: close any open run as needsCheck (positions not derivable)
       if (cur && cur.placements.length) needsCheck.push({ pages: [cur.startPage, i + 1], reason: 'page transition is not a single-piece placement (multiple pieces changed, animation frame, or branch)' });
       cur = null;
@@ -431,15 +509,15 @@ export function fumenStages(pages, Mino) {
       continue;
     }
     if (!cur) openStage(i);
-    if (lines) {
-      closeStage(i + 1, piece, lines);
+    if (tr.lines) {
+      closeStage(i + 1, tr.piece, tr.lines);
       openStage(i + 1);
     } else {
-      cur.placements.push(piece);
+      cur.placements.push(tr.piece);
     }
   }
   if (cur && cur.placements.length) closeStage(pages.length - 1, null, 0);
-  return { stages, needsCheck };
+  return { stages, needsCheck, grayResolved };
 }
 
 // Build a spec-format entry from a stage. Returns {entry} or {error}.
