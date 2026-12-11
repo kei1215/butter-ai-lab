@@ -85,7 +85,12 @@ const BLITZ_WS = { ...V3, midRe: "LST", noPC: true, allSpin: -200, clear: [0, -7
 // v5.47 (user 2026-12-08: 新しいチャンピオンパッチに入れておいて / ベータを上書き): vbeta-weights.json = round 103 (the champion,
 // data/champ.json; it beat round 89 68.0%; check avg 72.3%: orig Butter 79.7, CC1 65.6, MisaMino 90.6, rush 57.8). Adds gWellOpen/gWellCov/offsetN.
 const VBETA = { ...V3, ...VB };
-const VARIANTS = EMBED ? [[EMBED.id, EMBED.label, {}, true]] : [["va-tree", "Butter v1", {}, false], ["va-tree-v2", "Butter v2", V2, false], ["va-tree-v3", "Butter v3", V3, true], ["va-tree-vbeta", "Butter vβ", VBETA, true], ["va-tree-40l", "Butter 40L", {}, false], ["va-tree-40l-pc", "Butter 40L 10PC", { pc40: true }, false], ["va-tree-blitz-pc", "Butter vBlitz PC", BLITZ_PC, true], ["va-tree-blitz-ws", "Butter vBlitz wabisabi", BLITZ_WS, true]];
+// 2026-12-11 (user: より勝率が高くなるおまかせでv2 betaを強化して欲しい): Butter v2 also uses vβ's self-play weights (the
+// evaluation and the danger-phase knobs, without the template keys: v2 plays no templates). On top of V2 so the vβ value
+// wins where both set one (bench/match.mjs, 100 seeds = 200 games vs the v2 baseline: 78.0%, attack per piece 0.964 vs 0.904)
+const VB2 = Object.fromEntries(Object.entries(VB).filter(([k]) => !/^tpl/.test(k)));
+const V2B = { ...V2, ...VB2 };
+const VARIANTS = EMBED ? [[EMBED.id, EMBED.label, {}, true]] : [["va-tree", "Butter v1", {}, false], ["va-tree-v2", "Butter v2", V2B, false], ["va-tree-v3", "Butter v3", V3, true], ["va-tree-vbeta", "Butter vβ", VBETA, true], ["va-tree-40l", "Butter 40L", {}, false], ["va-tree-40l-pc", "Butter 40L 10PC", { pc40: true }, false], ["va-tree-blitz-pc", "Butter vBlitz PC", BLITZ_PC, true], ["va-tree-blitz-ws", "Butter vBlitz wabisabi", BLITZ_WS, true]];
 if (TP.setTemplates) TP.setTemplates(MIDS.filter((m) => !BAN.test(m[0])));
 // v5.31 (user 2026-11-29 coach TTR: 見えて組めるんだったら最後まで組んでほしい): mid-game templates as piece books. The tree
 // only aimed at them (a bonus per cell) and switched target nearly every move, so they were never finished. Each template
