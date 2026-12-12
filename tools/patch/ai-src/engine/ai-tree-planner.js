@@ -800,7 +800,11 @@
    // opener searches, which run once when it is done or stopped
    // (an app Worker takes this interim move when the PPS clock runs out and never asks for the final one: the tree is
    // kept here too, so the next move can start from it)
-   result:()=>{if(done)return best;if(WS)wsync();else if(P.reuse)REUSE.set(P.reuseKey,{root:rootNode,seq,sig});const l=(rootNode.children||[]).filter(c=>!c.dead);return l.length?out(l[0]):null},get done(){return done},get tpl(){return TPLT&&TPLT.length?TPLT[0].t.name:null},get spent(){return spent},get nodes(){return nodes},
+   result:()=>{if(done)return best;if(WS)wsync();else if(P.reuse)REUSE.set(P.reuseKey,{root:rootNode,seq,sig});const l=(rootNode.children||[]).filter(c=>!c.dead);return l.length?out(l[0]):null},get done(){return done},
+   // 2026-12-12 (user: Butterの悪手を自分で採点するツール, tools/grader): every root move with its value, read only, for the
+   // grader that compares a played move with a deeper search. It changes no move (after the search the list is already synced).
+   roots:()=>{if(WS&&!done)wsync();return (rootNode.children||[]).map(c=>({...c.move,eval:c.eval,dead:!!c.dead}))},
+   get tpl(){return TPLT&&TPLT.length?TPLT[0].t.name:null},get spent(){return spent},get nodes(){return nodes},
    stop(){if(!done){done=true;best=result()}return best},
   };
  }
