@@ -19,6 +19,7 @@ Owner: kei1215. Work here is reviewed by the owner and ported back to the main (
 | `bench/room.json` | The room rules used for the games (TETRA LEAGUE options only, no player data). |
 | `bench/baseline.js` | The Butter build to beat (the owner's current version). Do not edit. |
 | `bench/match.mjs` | Candidate (`dist/butter.js`) vs baseline, every seed played twice with the sides swapped. |
+| `bench/ttrm.mjs` | One Butter vs Butter game (default Butter v3 vs Butter vβ from `baseline.js`) written as a TETR.IO replay (`.ttrm`), for replay viewers and analysis tools. `bench/ttrm-check.mjs` replays the file with the bench engine and checks it ends the same way. |
 
 ## Run
 
