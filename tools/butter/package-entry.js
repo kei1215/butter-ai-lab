@@ -84,12 +84,22 @@ const BLITZ_WS = { ...V3, midRe: "LST", noPC: true, allSpin: -200, clear: [0, -7
 // Same as v3 + __BUTTER_OVR = the weights (checked move for move in the tuner's harness).
 // v5.47 (user 2026-12-08: 新しいチャンピオンパッチに入れておいて / ベータを上書き): vbeta-weights.json = round 103 (the champion,
 // data/champ.json; it beat round 89 68.0%; check avg 72.3%: orig Butter 79.7, CC1 65.6, MisaMino 90.6, rush 57.8). Adds gWellOpen/gWellCov/offsetN.
-const VBETA = { ...V3, ...VB };
+// 2026-12-12 (user: トップ勢のリプレイを元に強化 / owner rule TASKS.md 0: 倒せそうだからっていうので送るのやめてほしい): vβ no
+// longer cashes its B2B because the opponent looks killable (cashAt 999: the oppRoom "it kills" break is off; breaking in danger,
+// breakSafe, stays). In 27 X+ top-30 league replays (both players, 18,718 positions) the players break B2B with a plain clear on
+// about 4% of pieces at every B2B level, never more at high levels; vβ broke on 18% at B2B 8+ (40% with 4-7 lines of garbage
+// waiting). bench/match.mjs vs main vβ, seeds 1-100: 110-78 (12 draws) 58.5%, attack per piece 1.081 vs 1.046, top B2B 10.9 vs 7.6.
+const VBETA = { ...V3, ...VB, cashAt: 999 };
 // 2026-12-11 (user: より勝率が高くなるおまかせでv2 betaを強化して欲しい): Butter v2 also uses vβ's self-play weights (the
 // evaluation and the danger-phase knobs, without the template keys: v2 plays no templates). On top of V2 so the vβ value
 // wins where both set one (bench/match.mjs, 100 seeds = 200 games vs the v2 baseline: 78.0%, attack per piece 0.964 vs 0.904)
 const VB2 = Object.fromEntries(Object.entries(VB).filter(([k]) => !/^tpl/.test(k)));
-const V2B = { ...V2, ...VB2 };
+// 2026-12-12 (user: butterの強化 / tetrioのルールから強い動きも): v2 values a Quad at 300 instead of vβ's -40. v2 plays no
+// templates, so its attack comes from the stack itself, and under TL rules a Quad sends 4 (5 with B2B), keeps B2B and digs a
+// garbage well in one clear. vβ's -40 was tuned for a T-spin template player. bench/match.mjs vs the v2 of 2026-12-11:
+// 100 seeds = 200 games 58.0% (116-84), attack per piece 1.036 vs 1.006; seeds 101-120 (40 games): Quad 150 60%, 300 72.5%,
+// 450 27.5%. The same change on vβ lost (35%, 40 games), so vβ keeps -40.
+const V2B = { ...V2, ...VB2, clear: [...VB.clear.slice(0, 4), 300] };
 const VARIANTS = EMBED ? [[EMBED.id, EMBED.label, {}, true]] : [["va-tree", "Butter v1", {}, false], ["va-tree-v2", "Butter v2", V2B, false], ["va-tree-v3", "Butter v3", V3, true], ["va-tree-vbeta", "Butter vβ", VBETA, true], ["va-tree-40l", "Butter 40L", {}, false], ["va-tree-40l-pc", "Butter 40L 10PC", { pc40: true }, false], ["va-tree-blitz-pc", "Butter vBlitz PC", BLITZ_PC, true], ["va-tree-blitz-ws", "Butter vBlitz wabisabi", BLITZ_WS, true]];
 if (TP.setTemplates) TP.setTemplates(MIDS.filter((m) => !BAN.test(m[0])));
 // v5.31 (user 2026-11-29 coach TTR: 見えて組めるんだったら最後まで組んでほしい): mid-game templates as piece books. The tree
