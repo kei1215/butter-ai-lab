@@ -370,6 +370,9 @@ for (const [ID, LABEL, EXTRA, TPLS] of VARIANTS) LocalExternalAI.register({
           get done() { return !job || job.done; }, get spent() { return spent; },
           step(ms = 4) { if (!job) return true; const t0 = performance.now(); const d = job.step(ms); spent += performance.now() - t0; return d; },
           stop() { if (job) job.stop(); },
+          // 2026-12-12 (user: Butterの悪手を自分で採点するツール, tools/grader): the search's root moves with their values, in the
+          // same cells as result(); null when the move came from an opener / template book. Read only, changes no move.
+          roots() { if (fixed || !job || !job.roots) return null; return job.roots().map((p) => ({ ...conv(p), value: p.eval, dead: p.dead })); },
           result() { if (fixed) return fixed; const r = job ? conv(job.result()) : null; if (r && job.tpl) r.tpl = job.tpl; if (r && midKeep && !fixed) r.tpl = "途中: " + midKeep; if (r && live && v3open) r.tpl = "開幕: " + v3open.name; keepTpl = job ? job.tpl || null : null; return r; },   // tpl: the template v3 aims at (shown in vAR)
         };
       },
