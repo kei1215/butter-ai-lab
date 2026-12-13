@@ -22,7 +22,9 @@ export const DEFAULTS = {
   offStyle: -400000,              // a clear that keeps B2B but is not a TSD / TST / garbage Quad
   breakB2B: -1e7,                 // a plain clear (breaks B2B, or is not a T-spin at the start)
   dead: -1e8,
-  wastedT: -120,                  // a T placed without a T-spin
+  wastedT: -1e6,                  // a T used for anything but a TSD / TST (2026-12-13, user: Tミノを無駄にするのも禁止 /
+                                  // TSDまたはTSTを作れないTを作った時点でアウト): counted as a loss, the same as topping out
+  tstOnly: false,                 // (user: TSTのみでやるのはどう?) a TSD counts as an off-style clear: only TSTs are aimed at
   tsdSlot: 320, tstSlot: 900,     // ready slots on the board at the end of the line
   slotNear: 0.45,                 // a slot one or two cells short counts this much (times 0.5 per missing cell)
   tInHand: 160,                   // a ready slot and a T in hold / current at the end of the line
@@ -30,6 +32,7 @@ export const DEFAULTS = {
   bump: -9, bumpSq: -2, height: -14, highSq: -3.5, highFrom: 6, danger: -400, dangerFrom: 16,
   well: -45,                      // each row of a 1-wide well past the first (+ squared past 3): only an I fits there
   tpl: 140,                       // a template piece placed exactly
+  shapeFill: 10, shapeBlock: -60, // mid-game template target: each of its cells filled / each of its open or T cells covered
   decay: 0.985,                   // later rewards count slightly less (they are less sure)
   widths: [24, 64, 160, 400, 900], // beam widths tried in order
   maxWork: 0,                     // stop after this many placements generated (0 = only the time budget); bench uses it
@@ -150,7 +153,7 @@ const PIECE = { t: 1, s: 2, z: 3, l: 4, j: 5, i: 6, o: 7 };
 export function* search(state, P0 = {}, out = {}) {
   const P = { ...DEFAULTS, ...P0 }, SH = SP.__shapes(), H = state.rows.length;
   const queue = (state.queue || []).filter((t) => SH[t]);
-  const root = { rows: state.rows, cur: state.cur, hold: state.hold || null, qi: 0, b2b: state.b2b | 0, g: state.g | 0, inc: state.incoming | 0, score: 0, first: null, mult: 1, tpl: state.tpl || null, val: 0 };
+  const root = { rows: state.rows, cur: state.cur, hold: state.hold || null, qi: 0, b2b: state.b2b | 0, g: state.g | 0, inc: state.incoming | 0, score: 0, first: null, mult: 1, tpl: state.tpl || null, shape: state.shape || null, val: 0 };
   const depthMax = 1 + queue.length;
   let work = 0; const t0 = now();
   out.best = null; out.passes = 0; out.depth = 0;
@@ -176,11 +179,12 @@ export function* search(state, P0 = {}, out = {}) {
             let rw = 0, b2b = node.b2b, g = node.g - res.gl, inc = node.inc;
             if (res.topCell < H - 21) rw += P.dead;   // locked above the field
             if (res.lines) {
-              if (full && res.lines >= 2) { rw += (res.lines === 3 ? P.tst : P.tsd) + P.b2bStep * mmin(b2b, 30); b2b++; inc = mmax(0, inc - (res.lines === 3 ? 6 : 4) - (b2b > 1 ? 1 : 0)); }
+              if (full && res.lines >= 2) { rw += (res.lines === 3 ? P.tst : P.tstOnly ? P.offStyle : P.tsd) + P.b2bStep * mmin(b2b, 30); b2b++; inc = mmax(0, inc - (res.lines === 3 ? 6 : 4) - (b2b > 1 ? 1 : 0)); }
               else if (res.lines === 4) { rw += res.gl >= 2 ? P.digQuad : P.offStyle; b2b++; inc = mmax(0, inc - 4 - (b2b > 1 ? 1 : 0)); }
               else if (p.spin) { rw += P.digSpin != null && res.gl >= 1 ? P.digSpin : P.offStyle; b2b++; }   // digSpin: off unless asked (test of a looser rule)
               else { rw += P.breakToLive ? P.breakB2B : P.dead * 10; b2b = 0; }   // breaking B2B: never (user: 切るのは禁止), worse than topping out
-            } else if (isT) rw += P.wastedT;
+            }
+            if (isT && !(full && res.lines >= 2)) rw += P.wastedT;   // a T that is not a TSD / TST: out
             // template pieces placed exactly
             let tpl = node.tpl;
             if (tpl && tpl.length && !res.lines) {
@@ -188,10 +192,14 @@ export function* search(state, P0 = {}, out = {}) {
               const i = tpl.findIndex((m) => m.t === type && key.every((k) => m.cells.has(k)));
               if (i >= 0) { rw += P.tpl; tpl = tpl.slice(0, i).concat(tpl.slice(i + 1)); }
             } else if (res.lines) tpl = null;
+            // mid-game template target (the shape fitted on the board now): its cells to fill and its open cells
+            let shapeT = node.shape;
+            if (shapeT && !res.lines) { for (const [cx, cy] of shape[p.r]) { const k = (p.y + cy) * W + p.x + cx; if (shapeT.fill.has(k)) rw += P.shapeFill; else if (shapeT.keep.has(k) && !full) rw += P.shapeBlock; } }
+            else if (res.lines) shapeT = null;
             let cur, nq = qi;
             if (held && !node.hold) { cur = queue[nq]; nq++; } else { cur = queue[nq]; nq++; }
             // after the move the piece in hand is the next of the queue (hold kept / swapped as chosen)
-            const child = { rows: res.rows, cur: cur || null, hold, qi: nq, b2b, g: mmax(0, g), inc, mult: node.mult * P.decay, tpl,
+            const child = { rows: res.rows, cur: cur || null, hold, qi: nq, b2b, g: mmax(0, g), inc, mult: node.mult * P.decay, tpl, shape: shapeT,
               score: node.score + rw * node.mult, first: node.first || { type, p, held, spin: p.spin, lines: res.lines } };
             const tHand = child.cur === "t" || child.hold === "t";
             child.val = child.score + (rw <= P.dead / 2 ? 0 : boardValue(child.rows, P, tHand, child.inc) * child.mult);

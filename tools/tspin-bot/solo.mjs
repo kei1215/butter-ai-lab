@@ -17,17 +17,21 @@ for (let n = 0; n < Number(N); n++) {
   const j = bot.begin({ board, current: cur, hold, queue: seq.slice(qi, qi + Number(QL)), b2b, combo: 0, incoming: [] });
   while (!j.step(50)); const r = j.result(); ms += performance.now() - t0;
   if (!r) { dead = true; break; }
+  if (r.tpl && r.tpl.startsWith("途中")) globalThis.__mid = (globalThis.__mid || 0) + 1;
   if (r.usedHold) { if (hold) { const h = hold; hold = cur; cur = h; } else { hold = cur; cur = seq[qi++]; } }
+  const tBad = r.piece === "t";   // checked after the clear below: a T that is not a TSD / TST is out (user rule)
   for (const [x, y] of r.cells) { if (y > 39 || board[y][x]) { dead = true; } else board[y][x] = r.piece; }
   if (dead) break;
   let lines = 0; for (let y = 39; y >= 0; y--) if (board[y].every(Boolean)) { board.splice(y, 1); board.push(Array(10).fill(null)); lines++; }
   if (lines) { const k = r.piece === "t" && r.spin === 2 ? (lines === 2 ? "TSD" : lines === 3 ? "TST" : "TSS") : lines === 4 ? "Quad" : r.spin ? r.piece.toUpperCase() + "-spin " + lines : "plain " + lines;
     clears[k] = (clears[k] || 0) + 1; if (!/^(TSD|TST)$/.test(k) && globalThis.__firstOff == null) globalThis.__firstOff = n + 1; if (/^(TSD|TST|TSS|Quad)$/.test(k) || r.spin) b2b++; else b2b = 0; maxB2B = Math.max(maxB2B, b2b); }
+  if (tBad && !(r.spin === 2 && lines >= 2) && globalThis.__wasteT == null) globalThis.__wasteT = n + 1;
   let h = 0; for (let y = 39; y >= 0; y--) if (board[y].some(Boolean)) { h = y + 1; break; } peak = Math.max(peak, h);
   if (h > 21) { dead = true; break; }
   if (process.env.SOLO_PRINT && (n + 1) % Number(process.env.SOLO_PRINT) === 0) { console.log(n + 1, "h", h, "b2b", b2b, JSON.stringify(clears)); if (process.env.SOLO_BOARD) for (let y = h - 1; y >= 0; y--) console.log("  " + board[y].map((c) => c || ".").join("")); }
+  if (process.env.SOLO_DUMP) fs.appendFileSync(process.env.SOLO_DUMP, JSON.stringify(board.map((r) => r.reduce((m, c, x) => m | (c ? 1 << x : 0), 0))) + "\n");
   cur = seq[qi++];
   globalThis.__last = { n: n + 1, h };
 }
 let h = 0; for (let y = 39; y >= 0; y--) if (board[y].some(Boolean)) { h = y + 1; break; }
-console.log(JSON.stringify({ seed: Number(seed), firstOff: globalThis.__firstOff ?? null, pieces: globalThis.__last?.n || 0, dead, height: h, peak, b2b, maxB2B, clears, msPerPiece: Math.round(ms / Math.max(1, globalThis.__last?.n || 1)) }));
+console.log(JSON.stringify({ seed: Number(seed), firstOff: globalThis.__firstOff ?? null, firstWasteT: globalThis.__wasteT ?? null, pieces: globalThis.__last?.n || 0, dead, height: h, peak, b2b, maxB2B, clears, mid: globalThis.__mid || 0, msPerPiece: Math.round(ms / Math.max(1, globalThis.__last?.n || 1)) }));

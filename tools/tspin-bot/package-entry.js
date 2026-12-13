@@ -8,6 +8,7 @@ import SH from "../butter/shapes.json";
 import KS from "../butter/kicks-srsplus.json";
 import QUIZ from "../ai-coach/quiz/quiz-core.js";
 import OPLIB from "../butter/opener-lib.json";
+import { fitShape } from "./mid-templates.js";
 
 const shapes = {}; for (const t of Object.keys(SH)) shapes[t] = SH[t].map((r) => r.map(([x, y]) => [x, y]));
 const c = [[0, 0, 0, 3], [2, 0, 0, 1], [2, 2, 1, 2], [0, 2, 2, 3]];
@@ -16,7 +17,9 @@ const BAN = /ゴッドスピン|godspin|overfuture|オーバーフューチャ�
 const rev = (m) => { let r = 0; for (let x = 0; x < W; x++) if (m >> x & 1) r |= 1 << (W - 1 - x); return r; };
 const PM = { l: "j", j: "l", s: "z", z: "s" };
 // openers that fire only TSD / TST, both ways round
-const OPENERS = OPLIB.filter((o) => !BAN.test((o.name || "") + " " + (o.en || "")) && (o.then || []).length && (o.then || []).every((k) => k === "tspin2" || k === "tspin3") && (o.book || []).length)
+const OPENERS = OPLIB.filter((o) => !BAN.test((o.name || "") + " " + (o.en || "")) && (o.then || []).length && (o.then || []).every((k) => k === "tspin2" || k === "tspin3") && (o.book || []).length
+  // a book that places a T itself puts it down flat (no TSD / TST): out under the user's rule (TSDまたはTSTを作れないTを作った時点でアウト)
+  && !o.book.some((q) => q.t === "t"))
   .flatMap((o) => [o, { ...o, name: o.name + " (反転)", rows: o.rows.map(rev), empty: (o.empty || []).map(rev), book: o.book.map((q) => ({ t: PM[q.t] || q.t, c: q.c.map(([x, k]) => [W - 1 - x, k]) })) }]);
 
 const clock = typeof performance !== "undefined" ? performance.now.bind(performance) : Date.now;
@@ -25,7 +28,7 @@ LocalExternalAI.register({
   async create() {
     setTables(TABLES);
     const opts = { ...(globalThis.__BUTTER_OVR || {}) };   // Node tests: weights / beam widths / work budget
-    let expect = null, g = 0, tplLeft = null, tplName = null, lastCells = -1;
+    let expect = null, g = 0, tplLeft = null, tplName = null, lastCells = -1, lastMid = null;
     const pickOpener = (seq, hold) => {
       const order = OPENERS.slice().sort(() => Math.random() - 0.5);
       for (const o of order) { try { if (QUIZ.canBuild(o, seq, hold, true)) return o; } catch {} }
@@ -51,8 +54,16 @@ LocalExternalAI.register({
         if (tplLeft) tplLeft = tplLeft.filter((m) => ![...m.cells].every((kk) => rows[Math.floor(kk / W)] >> (kk % W) & 1));
         if (tplLeft && !tplLeft.length) tplLeft = null;
         lastCells = cells;
+        // no opener in progress: the mid-game template whose shape fits the board now (refitted every move, the last one preferred)
+        let midName = null, shape = null;
+        // off by default: on the bot's own solo games (12 seeds) it made the games shorter, see the report of 2026-12-13
+        if (!tplLeft && opts.mid && cells) {
+          const f = fitShape(rows.slice().reverse(), { maxTop: opts.midTop || 16, minFrac: opts.midFrac == null ? 0.5 : opts.midFrac, maxMiss: opts.midMiss || 8, prefer: lastMid });
+          if (f) { midName = f.name; shape = { fill: new Set(f.fill.map(([x, yb]) => (H - 1 - yb) * W + x)), keep: new Set((opts.midKeepAll ? f.keep : f.keepT).map(([x, yb]) => (H - 1 - yb) * W + x)) }; }
+        }
+        lastMid = midName;
         const inc = (input.incoming || []).reduce((a, n) => a + (Number(n) || 0), 0);
-        const state = { rows, cur, hold, queue, b2b: Number(input.b2b) || 0, combo: Number(input.combo) || 0, incoming: inc, g: Math.min(g, H), tpl: tplLeft, holdAllowed: input.holdAllowed !== false };
+        const state = { rows, cur, hold, queue, b2b: Number(input.b2b) || 0, combo: Number(input.combo) || 0, incoming: inc, g: Math.min(g, H), tpl: tplLeft, shape, holdAllowed: input.holdAllowed !== false };
         const out = {}, gen = search(state, opts, out);
         let done = false, result = null;
         const finish = () => {
@@ -63,7 +74,7 @@ LocalExternalAI.register({
           const kept = nr.filter((m) => m !== (1 << W) - 1), cleared = nr.length - kept.length; while (kept.length < H) kept.unshift(0);
           let gl = 0; for (let y = H - g; y < H; y++) if (nr[y] === (1 << W) - 1) gl++;
           expect = kept; g = Math.max(0, g - gl);
-          return { piece: b.type, usedHold: !!b.held, cells: cs.map(([x, y]) => [x, H - 1 - y]), spin: b.spin | 0, tpl: tplName ? "テンプレ: " + tplName : undefined,
+          return { piece: b.type, usedHold: !!b.held, cells: cs.map(([x, y]) => [x, H - 1 - y]), spin: b.spin | 0, tpl: tplName ? "テンプレ: " + tplName : midName ? "途中: " + midName : undefined,
             info: { depth: out.depth, width: out.width, work: out.work, cleared, g: state.g, value: Math.round(out.value) } };
         };
         return {

@@ -27,11 +27,12 @@ function run(j) {
       const line = o.split("\n").find((l) => l.startsWith('{"seed"')); if (!line) return ok(null);
       const r = JSON.parse(line), me = j.tsIsA ? "A" : "B", clears = {};
       let locks = []; try { locks = readFileSync(log, "utf8").trim().split("\n").map(JSON.parse).filter((l) => l.who === me); } catch {}
-      let breaks = 0, prev = -1;
+      let breaks = 0, prev = -1, wasteT = 0;   // wasteT: a T that is not a TSD / TST (the user's rule: out)
       for (const l of locks) { if (l.lines) { const k = l.mino === "t" && l.spin === "normal" && l.lines >= 2 ? (l.lines === 3 ? "TST" : "TSD") : l.lines === 4 ? "Quad" : l.spin !== "none" ? "other spin" : "plain " + l.lines; clears[k] = (clears[k] || 0) + 1; }
+        if (l.mino === "t" && !(l.spin === "normal" && l.lines >= 2)) wasteT++;
         if (prev >= 1 && l.b2b < 0) breaks++; prev = l.b2b; }
       rmSync(log, { force: true });
-      ok({ ...j, winner: r.winner, ts: r[me], butter: r[me === "A" ? "B" : "A"], clears, breaks, maxB2B: Math.max(0, ...locks.map((l) => l.b2b + 1)) });
+      ok({ ...j, winner: r.winner, ts: r[me], butter: r[me === "A" ? "B" : "A"], clears, breaks, wasteT, maxB2B: Math.max(0, ...locks.map((l) => l.b2b + 1)) });
     });
   });
 }
@@ -45,6 +46,6 @@ for (const r of res) { const me = r.tsIsA ? "A" : "B"; if (r.winner === me) win+
 const avg = (f) => +(res.reduce((a, r) => a + f(r), 0) / Math.max(1, res.length)).toFixed(3);
 if (process.env.MATCH_RAW) writeFileSync(process.env.MATCH_RAW, JSON.stringify(res, null, 1) + "\n");
 console.log(JSON.stringify({ pps: Number(process.env.PPS || 2), butter: BID, games: res.length, tspinWins: win, butterWins: lose, undecided: other,
-  tspinWinRate: win + lose ? +(win / (win + lose)).toFixed(3) : null, tspinClears: clears, b2bBreaks: res.reduce((a, r) => a + r.breaks, 0),
+  tspinWinRate: win + lose ? +(win / (win + lose)).toFixed(3) : null, tspinClears: clears, b2bBreaks: res.reduce((a, r) => a + r.breaks, 0), wastedT: res.reduce((a, r) => a + r.wasteT, 0), gamesWithWastedT: res.filter((r) => r.wasteT).length,
   tspin: { app: avg((r) => r.ts.app), apm: avg((r) => r.ts.apm), pieces: avg((r) => r.ts.pieces), maxB2B: avg((r) => r.maxB2B), msPerPiece: avg((r) => r.ts.msPerPiece) },
   butterStats: { app: avg((r) => r.butter.app), apm: avg((r) => r.butter.apm), pieces: avg((r) => r.butter.pieces) } }, null, 1));
