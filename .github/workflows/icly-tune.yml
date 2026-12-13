@@ -1,0 +1,98 @@
+# ICLY Butter auto-tune (2026-12-13, user: ICLYの特徴をメインにしたbutter / 自動学習システムでたまに様子見でいい).
+# Runs on GitHub's runners (free for this public repo), so the long matches need no chat session:
+#  1. screen: every candidate in icly/candidates.json (TREE_A overrides on Butter vβ) vs Butter vβ (main code),
+#     seeds 101-120 = 40 games, at 4 PPS and at 2 PPS (user: 早い設定のみで回さないでね).
+#  2. pick:   icly/pick.mjs keeps the best two that reach 50% at both speeds.
+#  3. confirm: those two, seeds 1-100 = 200 games per speed (5 shards each).
+#  4. report: icly-report.md in the job summary and the icly-report artifact.
+# Runs when icly/** changes on this branch (a new round = a new candidates.json), or by hand (Run workflow).
+name: ICLY tune
+
+on:
+  push:
+    branches: [claude/project-thread-4k0ekb]
+    paths: ["icly/**", ".github/workflows/icly-tune.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      cands: ${{ steps.c.outputs.cands }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: echo "cands=$(node -e 'console.log(JSON.stringify(Object.keys(require("./icly/candidates.json"))))')" >> "$GITHUB_OUTPUT"
+
+  screen:
+    needs: prep
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cand: ${{ fromJSON(needs.prep.outputs.cands) }}
+        pps: [4, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      # weights only: the committed WASM bytes are used (no Rust needed)
+      - run: npm install && NO_WASM=1 sh build.sh
+      - name: 40 games
+        run: |
+          TREE_A=$(node -e 'console.log(JSON.stringify(require("./icly/candidates.json")[process.argv[1]]))' "${{ matrix.cand }}")
+          BUTTER_ID=va-tree-vbeta CAND=dist/butter.js BASE=dist/butter.js TREE_A="$TREE_A" TREE_B='{}' PPS=${{ matrix.pps }} ITERS=400 \
+            MATCH_RAW=raw-${{ matrix.cand }}-p${{ matrix.pps }}-0.json node bench/match.mjs 20 4 101
+      - uses: actions/upload-artifact@v4
+        with: { name: "screen-${{ matrix.cand }}-p${{ matrix.pps }}", path: "raw-*.json" }
+
+  pick:
+    needs: screen
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "screen-*", merge-multiple: true, path: screen }
+      - id: p
+        run: echo "matrix=$(node icly/pick.mjs screen screen)" >> "$GITHUB_OUTPUT"
+
+  confirm:
+    needs: pick
+    if: ${{ !contains(needs.pick.outputs.matrix, '"none"') }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.pick.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install && NO_WASM=1 sh build.sh
+      - name: 40 games (one fifth of 200)
+        run: |
+          TREE_A=$(node -e 'console.log(JSON.stringify(require("./icly/candidates.json")[process.argv[1]]))' "${{ matrix.job.cand }}")
+          BUTTER_ID=va-tree-vbeta CAND=dist/butter.js BASE=dist/butter.js TREE_A="$TREE_A" TREE_B='{}' PPS=${{ matrix.job.pps }} ITERS=400 \
+            MATCH_RAW=raw-${{ matrix.job.cand }}-p${{ matrix.job.pps }}-${{ matrix.job.shard }}.json node bench/match.mjs 20 4 ${{ matrix.job.first }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "confirm-${{ matrix.job.cand }}-p${{ matrix.job.pps }}-${{ matrix.job.shard }}", path: "raw-*.json" }
+
+  report:
+    needs: [screen, confirm]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "screen-*", merge-multiple: true, path: screen }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { pattern: "confirm-*", merge-multiple: true, path: confirm }
+      - run: node icly/pick.mjs report screen confirm >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: icly-report, path: "icly-report.*" }
