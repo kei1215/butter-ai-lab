@@ -16,6 +16,8 @@
 #   build.sh, and FAILS if the WASM was not actually regenerated, so a PR that edits tree.rs is
 #   benched with the WASM built from that PR's code, not the committed bytes.
 name: Bench
+# 2026-12-13 (user: 自動学習システムでたまに様子見でいいのでは): a run shows its tag in the Actions list, so the tuner can find it
+run-name: ${{ inputs.tag || 'Bench' }}
 
 on:
   workflow_dispatch:
@@ -52,6 +54,25 @@ on:
         description: "Optional PR number to post the combined results on"
         type: string
         default: ""
+      # 2026-12-13 (user: 自動学習システムでたまに様子見でいいのでは / トークンの使用量減らせるものは減らしてみてほしい):
+      # base_self plays the candidate's own build on both sides (TREE_A vs TREE_B), butter_id picks the Butter variant,
+      # tag names the run, and tune_rounds > 0 runs the weight tuner (bench/tune.mjs) instead of one bench
+      base_self:
+        description: "Both sides use this branch's build (compare TREE_A vs TREE_B only)"
+        type: boolean
+        default: false
+      butter_id:
+        description: "Butter variant (empty = va-tree-v3)"
+        type: string
+        default: ""
+      tag:
+        description: "Run name shown in the Actions list"
+        type: string
+        default: ""
+      tune_rounds:
+        description: "0 = one bench; N > 0 = run the weight tuner for N rounds (bench/tune.mjs)"
+        type: number
+        default: 0
   pull_request:
     types: [labeled]
 
@@ -64,7 +85,7 @@ permissions:
 jobs:
   # Static matrices cannot depend on inputs, so compute the shard list here.
   prep:
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'bench'
+    if: (github.event_name == 'workflow_dispatch' && !(inputs.tune_rounds > 0)) || github.event.label.name == 'bench'
     runs-on: ubuntu-latest
     outputs:
       shards: ${{ steps.calc.outputs.shards }}
@@ -138,9 +159,14 @@ jobs:
           PPS: ${{ inputs.pps || 4 }}
           MAXF: ${{ inputs.maxf || 108000 }}
           MATCH_RAW: bench-raw-${{ matrix.shard }}.json
+          BUTTER_ID: ${{ inputs.butter_id || '' }}
+          BASE_SELF: ${{ inputs.base_self && '1' || '' }}
         # parallel=4: one game process per core of the runner. Stdout is the shard's own result
         # JSON (kept for reference); the raw per-game file is what gets aggregated.
-        run: node bench/match.mjs ${{ steps.range.outputs.n }} 4 ${{ steps.range.outputs.first }} > bench-shard-${{ matrix.shard }}.json
+        run: |
+          if [ -n "$BASE_SELF" ]; then export BASE="$PWD/dist/butter.js"; fi
+          if [ -z "$BUTTER_ID" ]; then unset BUTTER_ID; fi
+          node bench/match.mjs ${{ steps.range.outputs.n }} 4 ${{ steps.range.outputs.first }} > bench-shard-${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         with:
           name: bench-shard-${{ matrix.shard }}
@@ -190,3 +216,35 @@ jobs:
               body,
               event: 'COMMENT',
             });
+
+  # 2026-12-13 (user: 自動学習システムでたまに様子見でいいのでは): the tuner proposes weight changes for the chosen variant,
+  # benches each at PPS 4 and PPS 2 (user: 早い設定のみで回さないでね) by dispatching this workflow, keeps a change only when
+  # it wins over 55% at both speeds, and writes every result to the run summary and the tune-log artifact
+  tune:
+    if: github.event_name == 'workflow_dispatch' && inputs.tune_rounds > 0
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Tune
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref_name }}
+          ROUNDS: ${{ inputs.tune_rounds }}
+          BUTTER_ID: ${{ inputs.butter_id || 'va-tree-vbeta' }}
+          START: ${{ inputs.tree_a || '{}' }}
+          SEEDS: ${{ inputs.seeds || 100 }}
+          ITERS: ${{ inputs.iters || 400 }}
+        run: node bench/tune.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tune-log
+          path: tune-log.*
