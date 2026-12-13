@@ -1,0 +1,25 @@
+{
+ "games": 200,
+ "decided": 200,
+ "candidateWinRate": 0.58,
+ "candidate": {
+  "app": 1.036,
+  "apm": 242,
+  "topB2B": 8.1,
+  "breaksPerGame": 7.2,
+  "breakAvgLevel": 4.3,
+  "breakAtLevel1to3": "43%",
+  "breakBySingle": "71%",
+  "breakWithLowStack": "35%"
+ },
+ "baseline": {
+  "app": 1.006,
+  "apm": 235.2,
+  "topB2B": 7.8,
+  "breaksPerGame": 7.1,
+  "breakAvgLevel": 4.2,
+  "breakAtLevel1to3": "43%",
+  "breakBySingle": "73%",
+  "breakWithLowStack": "31%"
+ }
+}
