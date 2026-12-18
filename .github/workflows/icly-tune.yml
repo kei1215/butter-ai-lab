@@ -8,10 +8,8 @@
 # Runs when icly/** changes on this branch (a new round = a new candidates.json), or by hand (Run workflow).
 name: ICLY tune
 
+# 2026-12-18: round 1 is done (results in icly/README.md); later rounds run in icly-self-tune.yml, so no push trigger here
 on:
-  push:
-    branches: [claude/project-thread-4k0ekb]
-    paths: ["icly/**", ".github/workflows/icly-tune.yml"]
   workflow_dispatch:
 
 permissions:
