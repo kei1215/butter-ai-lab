@@ -30,10 +30,10 @@ function propose() {
   for (const k of ks) { const cur = best[k] ?? W[k]; d[k] = +(cur * rnd(0.6, 1.6)).toFixed(3); }
   return d;
 }
-async function bench(treeA, treeB, pps, tag) {
+async function bench(treeA, treeB, pps, tag, offset = 0) {
   await api("/actions/workflows/bench.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: REF, inputs: {
     tree_a: JSON.stringify(treeA), tree_b: JSON.stringify(treeB), seeds: String(SEEDS), shards: "10", iters: ITERS, pps: String(pps),
-    base_self: "true", butter_id: BUTTER_ID, tag } }) });
+    base_self: "true", butter_id: BUTTER_ID, tag, seed_offset: String(offset) } }) });
   let run = null;
   for (let i = 0; i < 60 && !run; i++) {
     await sleep(15000);
@@ -56,8 +56,8 @@ async function bench(treeA, treeB, pps, tag) {
 }
 function save() {
   writeFileSync("tune-log.json", JSON.stringify({ best, log }, null, 1) + "\n");
-  const md = ["| round | change | PPS 4 | PPS 2 | kept |", "|---|---|---|---|---|",
-    ...log.map((l) => `| ${l.round} | \`${JSON.stringify(l.delta)}\` | ${l.r4?.rate ?? "-"} (${l.r4?.decided ?? 0}) | ${l.r2?.rate ?? "-"} (${l.r2?.decided ?? 0}) | ${l.kept ? "yes" : ""} |`),
+  const md = ["| round | change | PPS 4 | PPS 2 | recheck 4 / 2 | kept |", "|---|---|---|---|---|---|",
+    ...log.map((l) => `| ${l.round} | \`${JSON.stringify(l.delta)}\` | ${l.r4?.rate ?? "-"} (${l.r4?.decided ?? 0}) | ${l.r2?.rate ?? "-"} (${l.r2?.decided ?? 0}) | ${l.v4 ? `${l.v4.rate} / ${l.v2.rate}` : ""} | ${l.kept ? "yes" : ""} |`),
     "", `best so far: \`${JSON.stringify(best)}\``, ""].join("\n");
   writeFileSync("tune-log.md", md);
   if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, `## Tune (${BUTTER_ID}, ITERS ${ITERS}, ${SEEDS * 2} games per speed)\n\n` + md);
@@ -73,9 +73,16 @@ for (let round = 1; round <= ROUNDS; round++) {
   }));
   // keep the change with the best worse-speed rate, if it passed at both speeds
   const ok = res.filter((r) => r.r4.rate > PASS && r.r2.rate > PASS).sort((a, b) => Math.min(b.r4.rate, b.r2.rate) - Math.min(a.r4.rate, a.r2.rate));
-  if (ok.length) { ok[0].kept = true; best = { ...best, ...ok[0].delta }; }
+  // 2026-12-18: the pick is the best of several, so it is benched again on new seeds (1001+, 100 more per round) and kept
+  // only if it still wins over 55% at both speeds there
+  if (ok.length) {
+    const c = ok[0], A = { ...best, ...c.delta }, off = 1000 + round * 100;
+    const [v4, v2] = await Promise.all([4, 2].map((pps) => bench(A, best, pps, `tune ${id} r${round} recheck pps${pps}`, off).catch((e) => ({ rate: null, err: String(e) }))));
+    c.v4 = v4; c.v2 = v2;
+    if (v4.rate > PASS && v2.rate > PASS) { c.kept = true; best = A; }
+  }
   log.push(...res); save();
-  console.log(`round ${round}: ${res.map((r) => `${JSON.stringify(r.delta)} ${r.r4.rate}/${r.r2.rate}`).join(" | ")} -> best ${JSON.stringify(best)}`);
+  console.log(`round ${round}: ${res.map((r) => `${JSON.stringify(r.delta)} ${r.r4.rate}/${r.r2.rate}${r.v4 ? ` recheck ${r.v4.rate}/${r.v2.rate}` : ""}`).join(" | ")} -> best ${JSON.stringify(best)}`);
 }
 save();
 // 2026-12-18 (user: こっちに聞かず自分で思案して成長していくようにして): start the next tune run from this run's best

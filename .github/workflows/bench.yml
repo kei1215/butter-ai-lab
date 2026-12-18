@@ -79,6 +79,11 @@ on:
         description: "Tune runs to start after this one, each from the previous best"
         type: number
         default: 0
+      # 2026-12-18: seeds start at seed_offset + 1, so the tuner can recheck a kept change on seeds it was not picked on
+      seed_offset:
+        description: "Seeds start at seed_offset + 1"
+        type: number
+        default: 0
   pull_request:
     types: [labeled]
 
@@ -126,7 +131,7 @@ jobs:
         run: |
           per=${{ needs.prep.outputs.seeds_per_shard }}
           total=${{ needs.prep.outputs.total_seeds }}
-          first=$(( ${{ matrix.shard }} * per + 1 ))
+          first=$(( ${{ matrix.shard }} * per + 1 + ${{ inputs.seed_offset || 0 }} ))
           n=$(( total - ${{ matrix.shard }} * per ))
           if [ "$n" -gt "$per" ]; then n=$per; fi
           if [ "$n" -lt 0 ]; then n=0; fi
