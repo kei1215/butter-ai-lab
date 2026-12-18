@@ -73,6 +73,12 @@ on:
         description: "0 = one bench; N > 0 = run the weight tuner for N rounds (bench/tune.mjs)"
         type: number
         default: 0
+      # 2026-12-18 (user: こっちに聞かず自分で思案して成長していくようにして): when a tune run ends it starts the next one
+      # from its best weights while chain > 0 (chain - 1 more runs), so tuning goes on without anyone starting it
+      chain:
+        description: "Tune runs to start after this one, each from the previous best"
+        type: number
+        default: 0
   pull_request:
     types: [labeled]
 
@@ -242,6 +248,7 @@ jobs:
           START: ${{ inputs.tree_a || '{}' }}
           SEEDS: ${{ inputs.seeds || 100 }}
           ITERS: ${{ inputs.iters || 400 }}
+          CHAIN: ${{ inputs.chain || 0 }}
         run: node bench/tune.mjs
       - uses: actions/upload-artifact@v4
         if: always()

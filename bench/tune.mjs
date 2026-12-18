@@ -78,3 +78,11 @@ for (let round = 1; round <= ROUNDS; round++) {
   console.log(`round ${round}: ${res.map((r) => `${JSON.stringify(r.delta)} ${r.r4.rate}/${r.r2.rate}`).join(" | ")} -> best ${JSON.stringify(best)}`);
 }
 save();
+// 2026-12-18 (user: こっちに聞かず自分で思案して成長していくようにして): start the next tune run from this run's best
+const CHAIN = Number(process.env.CHAIN || 0);
+if (CHAIN > 0) {
+  await api("/actions/workflows/bench.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: REF, inputs: {
+    tune_rounds: String(ROUNDS), chain: String(CHAIN - 1), tree_a: JSON.stringify(best), butter_id: BUTTER_ID, seeds: String(SEEDS), iters: ITERS,
+    tag: `tune-chain ${CHAIN - 1} left` } }) });
+  console.log(`started the next tune run (${CHAIN - 1} more after it) from ${JSON.stringify(best)}`);
+}
