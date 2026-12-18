@@ -25,9 +25,11 @@ const api = async (path, opt = {}) => {
 };
 const sleep = (ms) => new Promise((f) => setTimeout(f, ms));
 const rnd = (a, b) => a + Math.random() * (b - a);
+// 2026-12-18: 16 rounds of two small changes found nothing that held at both speeds, so half the proposals now move one
+// weight a long way (x0.4, x0.6, x1.7 or x2.5) to find which weights matter at all
 function propose() {
-  const d = {}, ks = [...KEYS].sort(() => Math.random() - 0.5).slice(0, 2);
-  for (const k of ks) { const cur = best[k] ?? W[k]; d[k] = +(cur * rnd(0.6, 1.6)).toFixed(3); }
+  const d = {}, single = Math.random() < 0.5, ks = [...KEYS].sort(() => Math.random() - 0.5).slice(0, single ? 1 : 2);
+  for (const k of ks) { const cur = best[k] ?? W[k]; d[k] = +(cur * (single ? [0.4, 0.6, 1.7, 2.5][Math.random() * 4 | 0] : rnd(0.6, 1.6))).toFixed(3); }
   return d;
 }
 async function bench(treeA, treeB, pps, tag, offset = 0) {
