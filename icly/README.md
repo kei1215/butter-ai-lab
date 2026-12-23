@@ -22,3 +22,19 @@
 
 Weights fitted to ICLY's placements lose at 2 PPS. From 2026-12-18 the habit knobs are tuned by themselves round after round:
 `.github/workflows/icly-self-tune.yml` + `tools/icly/tune-round.mjs` (start = traits).
+
+## Self-tune run 1 (run 50228175728, 2026-12-18, 8 rounds, vs Butter vβ lab main, ITERS 400, 200 games per speed on seeds 1-100)
+| Round | 確認した案 | 4 PPS | 2 PPS | |
+|---|---|---|---|---|
+| 1 | r1c0 (renSwitch 52, breakSafe 20) | 50.0% | 50.0% | チャンピオン |
+| 2 | r2c0 | 46.0% | 53.6% | |
+| 3 | r3c3 | 47.5% | 54.0% | |
+| 4 | r4c2 | 52.0% | 50.0% | |
+| 5 | r5c2 | 53.0% | 49.0% | |
+| 6 | r6c3 | 52.0% | 48.0% | |
+| 7 | r7c1 (+ comboW 114, clear1 -113) | 53.5% (107-93) | 60.1% (119-79) | チャンピオン |
+| 8 | (52.5% 以上の案なし) | | | |
+
+The champion was picked 8 times on the same 200 games, so run 2 (icly/state.json) first plays it again on fresh seeds.
+Note (2026-12-24): tetrio-hub-src main got a Butter update (its PR #46) that this lab copy does not have yet; numbers here are
+against the lab's vβ.

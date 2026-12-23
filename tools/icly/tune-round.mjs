@@ -10,7 +10,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const VB = require("../butter/vbeta-weights.json");
 const [cmd, roundS, a, b, c] = process.argv.slice(2), round = Number(roundS);
-const N_CAND = 6;
+const N_CAND = 6, RUN = Number(process.env.GITHUB_RUN_NUMBER || 1);
 // knobs: [name, min, max, step]. Directions from ICLY's replays (icly/README.md): takes garbage at mid height more
 // (tankMin down), REN less (comboW / renSwitch), breaks B2B with plain clears less (b2bBreak, cashAt), cancels with
 // singles less (clear1 more negative), keeps the middle columns lower (centerTilt: bonus for a well in columns 3-6).
@@ -41,18 +41,27 @@ if (cmd === "gen") {
     const picks = new Set(); while (picks.size < 2) picks.add(Math.floor(R() * KNOBS.length));
     for (const j of picks) { const [n, lo, hi, step] = KNOBS[j]; k[n] = Math.max(lo, Math.min(hi, +(k[n] + (R() < 0.5 ? -1 : 1) * step * (1 + Math.floor(R() * 2))).toFixed(2))); }
     cands[`r${round}c${i}`] = { knobs: k, tree: toTree(k) }; }
+  // 2026-12-24: a run that starts from a carried champion (icly/state.json) plays the champion again on fresh seeds first,
+  // because run 1 picked it on the same 200 confirm games 8 times (its 53.5% / 60.1% is likely a little high)
+  if (round === 1 && st.history.length) cands.r1champ = { knobs: st.champ, tree: toTree(st.champ) };
   fs.writeFileSync("cands.json", JSON.stringify(cands, null, 1));
-  const m = []; for (const n of Object.keys(cands)) for (const pps of [4, 2]) m.push({ cand: n, pps, first: 101 + 20 * ((round - 1) % 40), shard: 0 });
+  const m = []; for (const n of Object.keys(cands)) for (const pps of [4, 2]) m.push({ cand: n, pps, first: 101 + 20 * ((round - 1) % 40) + 1000 * (RUN - 1), shard: 0 });
   console.log(JSON.stringify(m));
 } else if (cmd === "pick") {
-  const S = count(a), best = Object.entries(S).sort((x, y) => low(y[1]) - low(x[1]))[0];
-  const m = []; if (best && low(best[1]) >= 0.525) for (const pps of [4, 2]) for (let s = 0; s < 5; s++) m.push({ cand: best[0], pps, first: 1 + 20 * s, shard: s });
+  const S = count(a), best = Object.entries(S).filter(([n]) => n !== "r1champ").sort((x, y) => low(y[1]) - low(x[1]))[0];
+  // confirm games: seeds 1-100 in run 1; from run 2 a fresh 100 per run (501-600, 1501-1600, ...)
+  const cf = (s) => (RUN === 1 ? 1 : 1000 * (RUN - 1) + 501) + 20 * s, names = [];
+  if (best && low(best[1]) >= 0.525) names.push(best[0]); if (S.r1champ) names.push("r1champ");
+  const m = []; for (const n of names) for (const pps of [4, 2]) for (let s = 0; s < 5; s++) m.push({ cand: n, pps, first: cf(s), shard: s });
   console.log(JSON.stringify(m.length ? m : [{ cand: "none", pps: 0, first: 0, shard: 0 }]));
 } else if (cmd === "decide") {
   const st = readState(c), S = count(a), C = count(b), cands = JSON.parse(fs.readFileSync("cands.json", "utf8"));
+  let md0 = "";
   const pct = (o) => (o ? (100 * o.rate).toFixed(1) + "%" : "-");
+  if (C.r1champ) { const r = C.r1champ; st.champLow = low(r); st.champRates = { 4: r[4].rate, 2: r[2].rate };
+    md0 = `チャンピオンを新しいシードで確かめ直し (200局ずつ): 4 PPS ${pct(r[4])}, 2 PPS ${pct(r[2])}\n\n`; delete C.r1champ; }
   const conf = Object.entries(C)[0], line = { round, screen: Object.fromEntries(Object.entries(S).map(([n, r]) => [n, { 4: r[4]?.rate, 2: r[2]?.rate, knobs: cands[n].knobs }])) };
-  let md = `### Round ${round}\n\n| 案 | 4 PPS (40局) | 2 PPS (40局) | 変えた値 |\n|---|---|---|---|\n`;
+  let md = `### Round ${round}\n\n${md0}| 案 | 4 PPS (40局) | 2 PPS (40局) | 変えた値 |\n|---|---|---|---|\n`;
   for (const [n, r] of Object.entries(S)) md += `| ${n} | ${pct(r[4])} | ${pct(r[2])} | ${Object.entries(cands[n].knobs).filter(([k, v]) => v !== st.champ[k]).map(([k, v]) => k + " " + v).join(", ")} |\n`;
   if (conf) { const [n, r] = conf; line.confirm = { cand: n, 4: r[4]?.rate, 2: r[2]?.rate, games: (r[4]?.games || 0) + (r[2]?.games || 0) };
     md += `\n確認 (200局ずつ): ${n} 4 PPS ${pct(r[4])} (${r[4]?.win}-${(r[4]?.decided || 0) - (r[4]?.win || 0)}), 2 PPS ${pct(r[2])} (${r[2]?.win}-${(r[2]?.decided || 0) - (r[2]?.win || 0)})\n`;

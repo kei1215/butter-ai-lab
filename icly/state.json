@@ -1,0 +1,3 @@
+{"champ":{"tankMin":3,"comboW":114,"renSwitch":52.42,"b2bBreak":368.16,"clear1":-112.75,"centerTilt":0,"breakSafe":20.05},
+ "champLow":0.535,"champRates":{"4":0.535,"2":0.601},
+ "history":[{"run":1,"note":"self-tune run 50228175728 (2026-12-18): r1c0 50.0/50.0 -> champ; r7c1 53.5 (107-93) / 60.1 (119-79) -> champ; 200 games per speed on seeds 1-100, vs Butter vbeta (lab main), ITERS 400"}]}
